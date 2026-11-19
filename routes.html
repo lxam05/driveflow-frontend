@@ -1042,6 +1042,7 @@ function gtag_report_conversion(url, transactionId) {
 <li><a href="/dun-laoghaire-routes.html">Dun Laoghaire driving test routes</a></li>
 <li><a href="/finglas-routes.html">Finglas</a></li>
 <li><a href="/killester-routes.html">Killester</a></li>
+<li><a href="/leixlip-routes.html">Leixlip</a></li>
 <li><a href="/mulhuddart-routes.html">Mulhuddart</a></li>
 <li><a href="/naas-routes.html">Naas</a></li>
 <li><a href="/raheny-routes.html">Raheny</a></li>
@@ -1527,6 +1528,7 @@ function gtag_report_conversion(url, transactionId) {
         { name: "Killarney", routes: 0 },
         { name: "Killester", routes: 5 },
         { name: "Kilrush", routes: 0 },
+        { name: "Leixlip", routes: 5 },
         { name: "Letterkenny", routes: 5 },
         { name: "Limerick – Castlemungret", routes: 0 },
         { name: "Longford", routes: 0 },
@@ -1794,6 +1796,10 @@ function gtag_report_conversion(url, transactionId) {
         }
         if (centre.name === "Kilrush") {
             window.location.href = 'kilrush-routes.html';
+            return;
+        }
+        if (centre.name === "Leixlip") {
+            window.location.href = 'leixlip-routes.html';
             return;
         }
         if (centre.name === "Letterkenny") {

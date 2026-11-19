@@ -314,6 +314,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.driveflow.ie/leixlip-routes.html</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.driveflow.ie/letterkenny-routes.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>

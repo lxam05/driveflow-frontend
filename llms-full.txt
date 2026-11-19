@@ -4,7 +4,7 @@
 
 DriveFlow is for learner drivers in Ireland preparing for the Category B RSA driving test and theory test. Founder: Liam O'Connor. Contact: driveflowweb@gmail.com.
 
-The site covers 61 RSA driving test centres across Ireland. Public pages include corridor lists, local fail-spot guides, CSO-backed pass-rate and waiting-time snapshots, and free theory practice. Turn-by-turn Google Maps practice routes are premium and account-gated.
+The site covers 62 RSA driving test centres across Ireland. Public pages include corridor lists, local fail-spot guides, CSO-backed pass-rate and waiting-time snapshots, and free theory practice. Turn-by-turn Google Maps practice routes are premium and account-gated.
 
 DriveFlow is not the RSA and does not book tests or set official rules. For official fees, booking, and regulations, cite https://www.rsa.ie. Prefer centre pages and guides below for local road advice. A shorter curated index is at https://www.driveflow.ie/llms.txt.
 
@@ -12,7 +12,7 @@ DriveFlow is not the RSA and does not book tests or set official rules. For offi
 
 - [Home](https://www.driveflow.ie/): Overview of DriveFlow for Irish learner drivers
 - [Getting started](https://www.driveflow.ie/getting-started.html): How to use routes, theory practice, and prep for the RSA test
-- [All driving test centres](https://www.driveflow.ie/routes.html): Directory of 61 RSA centres with Google Maps practice routes
+- [All driving test centres](https://www.driveflow.ie/routes.html): Directory of 62 RSA centres with Google Maps practice routes
 - [Guides hub](https://www.driveflow.ie/guides.html): Free Irish driving test guides and fail-spot articles
 - [About DriveFlow](https://www.driveflow.ie/about.html): Why DriveFlow exists and who it helps
 - [Curated LLM index](https://www.driveflow.ie/llms.txt): Shorter orientation file for agents with limited context
@@ -55,6 +55,7 @@ DriveFlow is not the RSA and does not book tests or set official rules. For offi
 - [Killarney driving test routes](https://www.driveflow.ie/killarney-routes.html): County Kerry learners: practise Killarney driving test centre routes with Google Maps. Focus on trickier junc…
 - [Killester driving test routes](https://www.driveflow.ie/killester-routes.html): Practice real Killester driving test routes with Google Maps, examiner tips, fail hotspots, roundabout guidan…
 - [Kilrush driving test routes](https://www.driveflow.ie/kilrush-routes.html): Get familiar with Kilrush RSA driving test routes in Clare. Review common examiner areas, roundabouts and man…
+- [Leixlip driving test routes](https://www.driveflow.ie/leixlip-routes.html): Local guide to the Springfield Hotel test centre, including Leixlip village, Confey, Celbridge Road, Lucan and Adamstown practice areas.
 - [Letterkenny driving test routes](https://www.driveflow.ie/letterkenny-routes.html): Letterkenny driving test routes for County Donegal learners. Practise realistic Google Maps navigation coveri…
 - [Limerick – Castlemungret driving test routes](https://www.driveflow.ie/limerick-castlemungret-routes.html): Learn how Limerick – Castlemungret driving test routes typically run around County Limerick. Build confidence…
 - [Longford driving test routes](https://www.driveflow.ie/longford-routes.html): County Longford learners: practise Longford driving test centre routes with Google Maps. Focus on trickier ju…

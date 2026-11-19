@@ -235,6 +235,15 @@
       "eircode": "V15 W025",
       "notes": null
     },
+    "leixlip": {
+      "slug": "leixlip",
+      "csvName": "Leixlip",
+      "displayName": "Leixlip",
+      "county": "Kildare",
+      "address": "Springfield Hotel, Dublin Road, Leixlip",
+      "eircode": "W23 W280",
+      "notes": "Temporary RSA test centre opened 1 September 2026"
+    },
     "letterkenny": {
       "slug": "letterkenny",
       "csvName": "Letterkenny",

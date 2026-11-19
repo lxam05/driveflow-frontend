@@ -80,6 +80,10 @@
   "kilrush": {
     "apiSlug": "kilrush"
   },
+  "leixlip": {
+    "apiSlug": "leixlip",
+    "centreName": "Leixlip"
+  },
   "letterkenny": {
     "apiSlug": "letterkenny"
   },

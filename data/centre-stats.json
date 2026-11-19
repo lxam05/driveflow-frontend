@@ -299,6 +299,16 @@
       "waitWeeks": 8,
       "abandoned": 7
     },
+    "leixlip": {
+      "slug": "leixlip",
+      "csoName": "Leixlip - Springfield Hotel, Co. Dublin",
+      "displayName": "Leixlip",
+      "url": "/leixlip-routes.html",
+      "region": "Dublin",
+      "passRate": 53.1,
+      "waitWeeks": 9,
+      "abandoned": 92
+    },
     "letterkenny": {
       "slug": "letterkenny",
       "csoName": "Letterkenny, Co. Donegal",

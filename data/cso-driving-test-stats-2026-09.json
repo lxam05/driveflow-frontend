@@ -423,10 +423,10 @@
     },
     {
       "csoName": "Leixlip - Springfield Hotel, Co. Dublin",
-      "slug": null,
-      "displayName": "Leixlip - Springfield Hotel",
-      "url": null,
-      "region": null,
+      "slug": "leixlip",
+      "displayName": "Leixlip",
+      "url": "/leixlip-routes.html",
+      "region": "Dublin",
       "passRate": 53.1,
       "waitWeeks": 9,
       "abandoned": 92,
@@ -1181,6 +1181,16 @@
       "waitWeeks": 8,
       "abandoned": 7
     },
+    "leixlip": {
+      "slug": "leixlip",
+      "csoName": "Leixlip - Springfield Hotel, Co. Dublin",
+      "displayName": "Leixlip",
+      "url": "/leixlip-routes.html",
+      "region": "Dublin",
+      "passRate": 53.1,
+      "waitWeeks": 9,
+      "abandoned": 92
+    },
     "letterkenny": {
       "slug": "letterkenny",
       "csoName": "Letterkenny, Co. Donegal",
@@ -1503,10 +1513,8 @@
     }
   },
   "meta": {
-    "unmappedCsoNames": [
-      "Leixlip - Springfield Hotel, Co. Dublin"
-    ],
+    "unmappedCsoNames": [],
     "driveflowSlugsWithoutCsoRow": [],
-    "mappedSlugCount": 61
+    "mappedSlugCount": 62
   }
 }
