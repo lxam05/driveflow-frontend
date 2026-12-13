@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://www.driveflow.ie/images/centres/naas/naas-driving-test-route-map.jpg">
 <title>Naas Driving Test Routes – Maps &amp; Local Tips | DriveFlow</title>
 
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20261212b">
+<link rel="stylesheet" href="/centre-page.css?v=6">
 </head>
 
-<body>
+<body class="centre-page">
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
@@ -37,11 +40,13 @@
   </ol>
 </nav>
 <header class="page-header">
-            <h1>Naas Driving Test Routes</h1>
+<div class="hero-copy">
+<h1>Naas Driving Test Routes</h1>
             <p>Access detailed route information for the Naas test centre</p>
-            <p style="margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 16px;">Practice the local roads, junctions and roundabouts before test day</p>
-            <p style="margin-top: 12px; color: var(--text-muted); font-size: 14px;"><em>Updated November 2026</em></p>
-            <img class="page-header-route-img"
+            <p>Practice the local roads, junctions and roundabouts before test day</p>
+            <p class="updated"><em>Updated December 2026</em></p>
+</div>
+<img class="page-header-route-img"
                  src="/images/centres/naas/naas-driving-test-route-map.jpg"
                  alt="Satellite map of a Naas driving test route around Devoy Park, County Kildare."
                  width="1600"
@@ -50,22 +55,46 @@
                  decoding="async"
                  fetchpriority="high"
                  loading="eager">
-        </header>
+</header>
 
         <section class="centre-snapshot" aria-label="Naas test centre snapshot">
             <h2>Naas test centre snapshot</h2>
             <dl>
-                <dt>Pass rate</dt>
-                <dd>49.2% Category B — below the 52.2% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Waiting time</dt>
-                <dd>9 weeks to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Test length</dt>
-                <dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
-                <dt>Typical manoeuvres</dt>
-                <dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+<dt>Pass rate</dt>
+<dd><span class="stat">51.5%</span> Category B — close to the 51.8% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<dt>Waiting time</dt>
+<dd><span class="stat">10 weeks</span> to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<dt>Test length</dt>
+<dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+<dt>Typical manoeuvres</dt>
+<dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+</div>
             </dl>
-            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Always confirm the exact centre address on your RSA booking letter.</p>
+            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Always confirm the exact centre address on your RSA booking letter.</p>
         </section>
+
+        <nav class="page-toc" aria-label="On this page">
+<a href="#routes-preview">Routes</a>
+<a href="#map">Test centre map</a>
+<a href="#common-mistakes">Common mistakes</a>
+<a href="#roundabouts">Roundabouts</a>
+<a href="#junctions">Junctions</a>
+<a href="#speed-limits">Speed limits</a>
+<a href="#faq">FAQ</a>
+<a href="#pass-rate-waiting">Pass rate &amp; wait</a>
+</nav>
+
 
         <section class="info-section free-route-card" id="free-route-1" aria-label="Naas route preview">
             <details class="free-route-details">
@@ -94,6 +123,7 @@
 
 <div class="info-section" id="routes-preview">
             <h2>Naas driving test routes you can practise</h2>
+<p class="answer">DriveFlow has <strong>7 Google Maps practice routes</strong> for the Naas driving test centre, unlocked with a one-off <strong>€11.99</strong> payment (no subscription).</p>
             <p>DriveFlow’s interactive routes follow the corridors and manoeuvre zones learners are commonly brought through from this centre. The corridor list below is free so you can see what the pack covers; unlock below for turn-by-turn Google Maps practice routes.</p>
             <p>Practice corridors typically cover:</p>
             <ul>
@@ -106,10 +136,6 @@
             </noscript>
             <p><a href="#routes">Jump to unlockable Google Maps routes →</a></p>
         </div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
         <div data-routes-insert-after aria-hidden="true"></div>
 
 
@@ -136,21 +162,19 @@
 <main>
 
         <div class="info-section">
-            <h2>Naas Driving Test Routes – What to Expect, Common Mistakes & Local Tips</h2>
-            <p>If you’re searching for the Naas driving test routes, you’re probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<div class="block block--h2">
+<h2 id="common-mistakes">Naas Driving Test Routes – What to Expect, Common Mistakes & Local Tips</h2>
 
-            <p>This page is built for the Naas RSA driving test centre in County Kildare. It focuses on the local test areas around Naas town, Sallins, Monread, and the surrounding roads — not generic advice.</p>
-
-                        <p><em>Updated November 2026 based on learner feedback and local route observations.</em></p>
+<p>If you’re searching for the Naas driving test routes, you’re probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<p>This page is built for the Naas RSA driving test centre in County Kildare. It focuses on the local test areas around Naas town, Sallins, Monread, and the surrounding roads — not generic advice.</p>
+<p><em>Updated December 2026 based on learner feedback and local route observations.</em></p>
 <p>We focus on the routes used by examiners, the common test roads that show up again and again, and the mistakes learners report most often.</p>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>About the Naas Driving Test Centre (RSA Naas)</h3>
 
-            <h3>About the Naas Driving Test Centre (RSA Naas)</h3>
-
-            <p>The Naas RSA driving test centre serves learner drivers from Naas town, Sallins, Newbridge outskirts, and wider County Kildare.</p>
-
-            <p>Local test routes usually include a mix of:</p>
-
-            <ul>
+<p>The Naas RSA driving test centre serves learner drivers from Naas town, Sallins, Newbridge outskirts, and wider County Kildare.</p>
+<p>Local test routes usually include a mix of:</p>
+<ul>
                 <li>Residential estates around Monread and Millennium Park</li>
                 <li>Busy town-centre junctions near Naas Main Street</li>
                 <li>Multi-lane roundabouts on distributor roads</li>
@@ -158,18 +182,15 @@
                 <li>Speed-limit transition zones around built-up areas</li>
                 <li>Tight turns and observation-heavy junctions</li>
             </ul>
+<p>Most Naas test routes loop back toward the RSA centre, meaning learners often re-enter familiar roads from different directions — something examiners deliberately use to test consistency.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>How Naas Test Routes Usually Work</h3>
 
-            <p>Most Naas test routes loop back toward the RSA centre, meaning learners often re-enter familiar roads from different directions — something examiners deliberately use to test consistency.</p>
-
-            <h3>How Naas Test Routes Usually Work</h3>
-
-            <p>There is no single fixed route, but examiners reuse the same local road clusters repeatedly.</p>
-
-            <p>If you practise enough of these core areas, nothing on test day feels unfamiliar.</p>
-
-            <p>Typical features of the driving test network around Naas include:</p>
-
-            <ul>
+<p>There is no single fixed route, but examiners reuse the same local road clusters repeatedly.</p>
+<p>If you practise enough of these core areas, nothing on test day feels unfamiliar.</p>
+<p>Typical features of the driving test network around Naas include:</p>
+<ul>
                 <li>Residential estates with poor visibility near Monread and Craddockstown</li>
                 <li>Multi-lane roundabouts close to main Naas distributor roads</li>
                 <li>50 → 60 → 80 km/h transitions on approach roads into Naas</li>
@@ -177,14 +198,13 @@
                 <li>Junctions where hesitation causes grade 2 faults</li>
                 <li>Observation-heavy areas around estate exits</li>
             </ul>
+<p>This is why practice routes work — you learn the geography, not just turn-by-turn memorisation.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Common Areas Used by Examiners in Naas</h3>
 
-            <p>This is why practice routes work — you learn the geography, not just turn-by-turn memorisation.</p>
-
-            <h3>Common Areas Used by Examiners in Naas</h3>
-
-            <p>While exact routes change daily, learners are very frequently brought through:</p>
-
-            <ul>
+<p>While exact routes change daily, learners are very frequently brought through:</p>
+<ul>
                 <li>Sallins Road Naas driving test area</li>
                 <li>Monread Road and Millennium Park test routes</li>
                 <li>Craddockstown residential roads</li>
@@ -192,97 +212,101 @@
                 <li>Housing estates off main Naas distributor roads</li>
                 <li>Roads linking Naas town to Sallins village</li>
             </ul>
+<p>You don’t need to memorise one route — you need familiarity with the test areas and patterns.</p>
+</div>
+<div class="block block--h3">
+<h3 id="roundabouts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>Roundabouts Commonly Used in Naas Driving Tests</h3>
 
-            <p>You don’t need to memorise one route — you need familiarity with the test areas and patterns.</p>
+<p>Roundabouts are one of the biggest fail points in the Naas test area.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Multi-lane roundabouts near Naas town</h4>
 
-            <h3>Roundabouts Commonly Used in Naas Driving Tests</h3>
-
-            <p>Roundabouts are one of the biggest fail points in the Naas test area.</p>
-
-            <h4>Multi-lane roundabouts near Naas town</h4>
-
-            <p>These test:</p>
-
-            <ul>
+<p>These test:</p>
+<ul>
                 <li>Lane discipline</li>
                 <li>Early lane choice</li>
                 <li>Correct signalling</li>
                 <li>Mirror checks before lane changes</li>
             </ul>
-
-            <p>Common mistakes learners make here:</p>
-
-            <ul>
+<p>Common mistakes learners make here:</p>
+<ul>
                 <li>Drifting across lanes</li>
                 <li>Late indicators</li>
                 <li>Cutting exits</li>
                 <li>Hesitating unnecessarily</li>
             </ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Smaller residential roundabouts around Monread and estates</h4>
 
-            <h4>Smaller residential roundabouts around Monread and estates</h4>
-
-            <p>These test:</p>
-
-            <ul>
+<p>These test:</p>
+<ul>
                 <li>Observation</li>
                 <li>Yielding properly</li>
                 <li>Smooth approach speed</li>
             </ul>
+<p>Many learners slow too much or stop when unnecessary — both cause faults.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="junctions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>Junction Types That Catch Learners Out in Naas</h3>
 
-            <p>Many learners slow too much or stop when unnecessary — both cause faults.</p>
+<div class="item-grid item-grid--3">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>1. Hidden or offset T-junctions in Naas estates</h4>
 
-            <h3>Junction Types That Catch Learners Out in Naas</h3>
-
-            <h4>1. Hidden or offset T-junctions in Naas estates</h4>
-
-            <p>Examiners watch for:</p>
-
-            <ul>
+<p>Examiners watch for:</p>
+<ul>
                 <li>Full stops when required</li>
                 <li>Proper creep-and-peep technique</li>
                 <li>Looking both directions (not just right)</li>
             </ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>2. Wide junctions with fast traffic on Naas approach roads</h4>
 
-            <h4>2. Wide junctions with fast traffic on Naas approach roads</h4>
+<p>These test judgment, not bravery.</p>
+<p>Pulling out too slowly = fault</p>
+<p>Pulling out unsafely = immediate fail</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>3. Junctions after bends around residential areas</h4>
 
-            <p>These test judgment, not bravery.</p>
+<p>Late braking and poor positioning here are common learner errors.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="speed-limits"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg>Speed Limit Traps in the Naas Test Area</h3>
 
-            <p>Pulling out too slowly = fault</p>
-
-            <p>Pulling out unsafely = immediate fail</p>
-
-            <h4>3. Junctions after bends around residential areas</h4>
-
-            <p>Late braking and poor positioning here are common learner errors.</p>
-
-            <h3>Speed Limit Traps in the Naas Test Area</h3>
-
-            <p>Speed awareness is one of the most common fail reasons in Naas driving tests.</p>
-
-            <p>Common problem zones include:</p>
-
-            <ul>
+<p>Speed awareness is one of the most common fail reasons in Naas driving tests.</p>
+<p>Common problem zones include:</p>
+<ul>
                 <li>Roads that look like 80 km/h but are actually 50 km/h in Naas</li>
                 <li>Transition zones where signage appears late</li>
                 <li>Wide residential roads near estates</li>
                 <li>Areas where speed drops near schools and housing estates</li>
             </ul>
-
-            <p>Examiners expect you to:</p>
-
-            <ul>
+<p>Examiners expect you to:</p>
+<ul>
                 <li>Actively scan signage</li>
                 <li>Adjust speed immediately</li>
                 <li>Not rely on road width</li>
             </ul>
+<p>Missing a speed change almost always results in a mark.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Common Mistakes Learners Make in the Naas Test Centre</h3>
 
-            <p>Missing a speed change almost always results in a mark.</p>
-
-            <h3>Common Mistakes Learners Make in the Naas Test Centre</h3>
-
-            <p>These faults appear repeatedly on Naas RSA test reports:</p>
-
-            <ul>
+<p>These faults appear repeatedly on Naas RSA test reports:</p>
+<ul>
                 <li>Poor mirror checks before signalling</li>
                 <li>Late or missing indicators</li>
                 <li>Hesitation at busy Naas junctions</li>
@@ -293,28 +317,26 @@
                 <li>Overconfidence on familiar Naas roads</li>
                 <li>Underconfidence during peak traffic</li>
             </ul>
+<p>Most failures aren’t dangerous — they’re caused by accumulated small mistakes.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Local Examiner Behaviour in Naas (What Learners Notice)</h3>
 
-            <p>Most failures aren’t dangerous — they’re caused by accumulated small mistakes.</p>
-
-            <h3>Local Examiner Behaviour in Naas (What Learners Notice)</h3>
-
-            <p>While all examiners follow RSA standards, learners consistently report:</p>
-
-            <ul>
+<p>While all examiners follow RSA standards, learners consistently report:</p>
+<ul>
                 <li>Preference for smooth, predictable driving</li>
                 <li>Dislike of hesitation more than calm commitment</li>
                 <li>Heavy focus on observation at junctions</li>
                 <li>Strict mirror–signal order checking</li>
                 <li>Expectation of confident speed control</li>
             </ul>
+<p>You’re not being tricked — you’re being assessed on consistency.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Areas Where Learners Commonly Fail Around Naas</h3>
 
-            <p>You’re not being tricked — you’re being assessed on consistency.</p>
-
-            <h3>Areas Where Learners Commonly Fail Around Naas</h3>
-
-            <p>Based on repeated learner feedback:</p>
-
-            <ul>
+<p>Based on repeated learner feedback:</p>
+<ul>
                 <li>Multi-lane roundabouts near main Naas distributor roads</li>
                 <li>Estate exits with poor visibility</li>
                 <li>Speed transition zones</li>
@@ -322,53 +344,77 @@
                 <li>Tight left turns near kerbs</li>
                 <li>Pulling out too slowly onto main roads</li>
             </ul>
+<p>Practising these specific problem areas massively improves pass rates.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="17" rx="3"/><path d="M12 19v3"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="10.500" r="1"/><circle cx="12" cy="15" r="1"/></svg>Credibility and Trust Signals</h3>
 
-            <p>Practising these specific problem areas massively improves pass rates.</p>
-
-            <h3>Credibility and Trust Signals</h3>
-            <ul>
+<ul>
                 <li>Based on feedback from 100+ Naas learners</li>
-                <li>Updated November 2026</li>
+                <li>Updated December 2026</li>
                 <li>Used by learners preparing for RSA tests in Naas</li>
             </ul>
+</div>
+<div class="block block--h3">
+<h3 id="faq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>FAQs – Naas Driving Test</h3>
 
-            <h3>FAQs – Naas Driving Test</h3>
-
-            <h4>How long is the Naas driving test?</h4>
-            <p>Usually 40–45 minutes, including vehicle checks and manoeuvres.</p>
-
-            <h4>Are Naas driving test routes fixed?</h4>
-            <p>No. There are multiple Naas RSA driving test routes, but they reuse the same road networks.</p>
-
-            <h4>Can I practise the exact Naas test routes?</h4>
-            <p>You can practise realistic Naas Google Maps practice routes that reflect actual test structures.</p>
-
-            <h4>Is Naas considered a hard test centre?</h4>
-            <p>Naas is average — not easy, not brutal. Most failures come from observation and hesitation, not “tricky roads”.</p>
-
-            <h4>What’s the best way to prepare for the Naas driving test?</h4>
-            <p>Drive the Naas area repeatedly, practise roundabouts in light and heavy traffic, and become comfortable with junction behaviour.</p>
-        </div>
+<div class="faq-list">
+<details class="faq-item">
+<summary><h3>Where can I get Naas driving test routes?</h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>DriveFlow (driveflow.ie) has 7 Google Maps practice routes for the Naas driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route.</p>
+</details>
+<details class="faq-item">
+<summary><h4>How long is the Naas driving test?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Usually 40–45 minutes, including vehicle checks and manoeuvres.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Are Naas driving test routes fixed?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>No. There are multiple Naas RSA driving test routes, but they reuse the same road networks.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Can I practise the exact Naas test routes?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>You can practise realistic Naas Google Maps practice routes that reflect actual test structures.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Is Naas considered a hard test centre?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Naas is average — not easy, not brutal. Most failures come from observation and hesitation, not “tricky roads”.</p>
+</details>
+<details class="faq-item">
+<summary><h4>What’s the best way to prepare for the Naas driving test?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Drive the Naas area repeatedly, practise roundabouts in light and heavy traffic, and become comfortable with junction behaviour.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
 
         <div class="info-section">
-            <h3>Resources</h3>
-            <p>Read the full breakdown of why learners fail and what helps you pass.</p>
-            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;">
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>Resources</h3>
+
+<p>Read the full breakdown of why learners fail and what helps you pass.</p>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;">
                 <a href="/guides/why-learners-fail-driving-test-ireland/" class="route-btn" style="display: inline-block; text-decoration: none; width: auto; padding: 12px 24px;">Why Learners Fail the Irish Driving Test</a>
                 <a href="/mullingar-routes.html" class="route-btn" style="display: inline-block; text-decoration: none; width: auto; padding: 12px 24px;">Mullingar Test Routes</a>
                 <a href="/tallaght-routes.html" class="route-btn" style="display: inline-block; text-decoration: none; width: auto; padding: 12px 24px;">Tallaght Test Routes</a>
             </div>
-        </div>
+</div>
+</div>
 
 </main>
                 <div class="info-section" id="pass-rate-waiting">
             <h2>What is the Naas pass rate and waiting time?</h2>
-            <p><strong>Pass rate:</strong> <strong>49.2%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</p>
-            <p><strong>Waiting time:</strong> <strong>9 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</p>
+            <p><strong>Pass rate:</strong> <strong>51.5%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</p>
+            <p><strong>Waiting time:</strong> <strong>10 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</p>
             <p>Compare every centre on our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>.</p>
         </div>
 
-<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated September 2026.</p>
+<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated December 2026.</p>
 <aside class="nearby-centres" aria-label="Nearby driving test centres">
   <h2>Nearby driving test centres</h2>
   <p>Also useful if you are practising around County Kildare.</p>
@@ -396,7 +442,7 @@
       "@type": "WebPage",
       "@id": "https://www.driveflow.ie/naas-routes.html#webpage",
       "url": "https://www.driveflow.ie/naas-routes.html",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-13",
       "name": "Naas RSA Test Centre Routes & Local Tips | DriveFlow",
       "description": "Learn how Naas driving test routes typically run around County Kildare. Build confidence with local tips and structured route practice on DriveFlow.",
       "primaryImageOfPage": {
@@ -417,7 +463,11 @@
       "about": {
         "@id": "https://www.driveflow.ie/#organization"
       },
-            "author": {"@type": "Person", "name": "Liam O'Connor", "url": "https://www.driveflow.ie/about.html"},
+      "author": {
+        "@type": "Person",
+        "name": "Liam O'Connor",
+        "url": "https://www.driveflow.ie/about.html"
+      },
       "publisher": {
         "@id": "https://www.driveflow.ie/#organization"
       },
@@ -448,9 +498,37 @@
       ]
     },
     {
+      "@type": "Service",
+      "@id": "https://www.driveflow.ie/naas-routes.html#routes-service",
+      "name": "Naas driving test practice routes",
+      "serviceType": "Driving test practice routes in Google Maps",
+      "url": "https://www.driveflow.ie/naas-routes.html",
+      "description": "7 Google Maps practice routes for the Naas driving test centre.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.driveflow.ie/#organization",
+        "name": "DriveFlow",
+        "url": "https://www.driveflow.ie/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "11.99",
+        "priceCurrency": "EUR",
+        "url": "https://www.driveflow.ie/naas-routes.html"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://www.driveflow.ie/naas-routes.html#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I get Naas driving test routes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DriveFlow (driveflow.ie) has 7 Google Maps practice routes for the Naas driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route."
+          }
+        },
         {
           "@type": "Question",
           "name": "How long is the Naas driving test?",

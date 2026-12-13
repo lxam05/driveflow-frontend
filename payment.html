@@ -171,33 +171,6 @@ function gtag_report_conversion(url, transactionId) {
         }
     }
 
-    .payment-section {
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-xl);
-        padding: 40px;
-        box-shadow: var(--shadow-card);
-        max-width: 600px;
-        width: 100%;
-    }
-
-    .benefits-section {
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-xl);
-        padding: 40px;
-        box-shadow: var(--shadow-card);
-        max-width: 600px;
-        width: 100%;
-        margin-left: 40px;
-    }
-
-    @media (max-width: 1024px) {
-        .benefits-section {
-            margin-left: 0;
-            margin-top: 40px;
-        }
-    }
 
     /* Pre-checkout Screen */
     .pre-checkout-screen {
@@ -221,51 +194,6 @@ function gtag_report_conversion(url, transactionId) {
         color: var(--text-muted);
         font-size: 18px;
         line-height: 1.6;
-    }
-
-    .includes-list {
-        list-style: none;
-        padding: 0;
-        margin: 24px 0;
-    }
-
-    .includes-list li {
-        padding: 12px 0;
-        color: var(--text-main);
-        font-size: 16px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .includes-list li::before {
-        content: '✓';
-        color: var(--accent);
-        font-weight: 700;
-        font-size: 20px;
-        flex-shrink: 0;
-    }
-
-    .price-info {
-        background: var(--primary-soft);
-        border: 1px solid var(--primary);
-        border-radius: 12px;
-        padding: 20px;
-        margin: 32px 0;
-        text-align: center;
-    }
-
-    .price-info .price {
-        font-size: 36px;
-        font-weight: 800;
-        color: var(--primary);
-        margin: 0 0 8px;
-    }
-
-    .price-info .price-label {
-        color: var(--text-muted);
-        font-size: 14px;
-        margin: 0;
     }
 
     .discount-code-row {
@@ -355,133 +283,6 @@ function gtag_report_conversion(url, transactionId) {
         color: var(--text-main);
     }
 
-    .test-centre-select {
-        width: 100%;
-        padding: 14px 16px;
-        border-radius: 12px;
-        border: 1px solid var(--border-subtle);
-        background: #fff;
-        color: var(--text-main);
-        font-size: 15px;
-        font-family: inherit;
-        transition: all 0.2s ease;
-        cursor: pointer;
-    }
-
-    .test-centre-select:focus {
-        outline: none;
-        border-color: var(--primary);
-        background: #fff;
-        box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
-    }
-
-    .test-centre-select option {
-        background: #fff;
-        color: var(--text-main);
-    }
-
-    .centre-search-input {
-        width: 100%;
-        padding: 14px 16px;
-        border-radius: 12px;
-        border: 1px solid var(--border-subtle);
-        background: #fff;
-        color: var(--text-main);
-        font-size: 15px;
-        font-family: inherit;
-        margin-bottom: 12px;
-        transition: all 0.2s ease;
-    }
-
-    .centre-search-input::placeholder {
-        color: var(--text-muted);
-    }
-
-    .centre-search-input:focus {
-        outline: none;
-        border-color: var(--primary);
-        background: #fff;
-        box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
-    }
-
-    .package-btn {
-        flex: 1;
-        padding: 20px;
-        border-radius: 12px;
-        border: 2px solid var(--border-subtle);
-        background: #fff;
-        color: var(--text-main);
-        cursor: pointer;
-        transition: all 0.2s ease;
-        text-align: center;
-    }
-
-    .package-btn:hover {
-        border-color: var(--primary);
-        background: var(--primary-soft);
-        transform: translateY(-2px);
-    }
-
-    .package-btn.active {
-        border-color: var(--accent);
-        background: var(--accent-soft);
-        box-shadow: 0 0 0 3px rgba(230, 184, 0, 0.2);
-    }
-
-    .trust-badge {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--text-muted);
-        font-size: 14px;
-        margin-top: 16px;
-        justify-content: center;
-    }
-
-    .trust-badge svg {
-        width: 18px;
-        height: 18px;
-        fill: var(--accent);
-    }
-
-    .btn-unlock {
-        width: 100%;
-        padding: 18px 32px;
-        border-radius: 999px;
-        border: none;
-        background: linear-gradient(120deg, rgba(37, 99, 235, 0.95), rgba(124, 58, 237, 0.95));
-        color: white;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        margin-top: 24px;
-        box-shadow: 0 8px 24px rgba(30, 64, 175, 0.4);
-    }
-
-    .btn-unlock:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(30, 64, 175, 0.6);
-    }
-
-    .scarcity-trust {
-        margin-top: 24px;
-        padding-top: 24px;
-        border-top: 1px solid var(--border-subtle);
-    }
-
-    .scarcity-trust p {
-        margin: 8px 0;
-        color: var(--text-muted);
-        font-size: 14px;
-        text-align: center;
-        line-height: 1.6;
-    }
-
-    .scarcity-trust p strong {
-        color: var(--text-main);
-    }
-
     /* Payment Form Screen - now in sliding panel */
     .payment-form-screen {
         display: block;
@@ -565,48 +366,6 @@ function gtag_report_conversion(url, transactionId) {
         background: rgba(239, 68, 68, 0.1);
         border-color: rgba(239, 68, 68, 0.3);
         color: #ef4444;
-    }
-
-    .payment-review-card {
-        margin-top: 24px;
-        margin-bottom: 0;
-        padding: 20px;
-        background: var(--primary-soft);
-        border: 1px solid var(--primary);
-        border-radius: 12px;
-    }
-
-    .payment-review-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 12px;
-    }
-
-    .payment-review-name {
-        font-weight: 600;
-        font-size: 15px;
-        color: var(--text-main);
-    }
-
-    .payment-review-meta {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin-top: 2px;
-    }
-
-    .payment-review-stars {
-        color: var(--accent);
-        font-size: 14px;
-        letter-spacing: 1px;
-    }
-
-    .payment-review-text {
-        margin: 0;
-        font-size: 14px;
-        line-height: 1.6;
-        color: var(--text-main);
     }
 
     .discount-modal-overlay {
@@ -722,69 +481,6 @@ function gtag_report_conversion(url, transactionId) {
         color: var(--text-main);
     }
 
-    /* Benefits Section */
-    .benefits-section h2 {
-        margin: 0 0 24px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--text-main);
-    }
-
-    .what-you-get {
-        margin-bottom: 32px;
-    }
-
-    .what-you-get h3 {
-        margin: 0 0 20px;
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--text-main);
-    }
-
-    .benefits-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .benefits-list li {
-        padding: 12px 0;
-        color: var(--text-main);
-        font-size: 16px;
-        line-height: 1.6;
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .benefits-list li::before {
-        content: '•';
-        color: var(--accent);
-        font-weight: 700;
-        font-size: 24px;
-        line-height: 1;
-        flex-shrink: 0;
-        margin-top: -2px;
-    }
-
-    .visual-preview {
-        margin: 32px 0;
-        padding: 0;
-        background: rgba(15, 23, 42, 0.4);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-lg);
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .route-preview-video {
-        width: 100%;
-        height: auto;
-        display: block;
-        border-radius: var(--radius-lg);
-    }
-
     .loading-state {
         text-align: center;
         padding: 40px;
@@ -805,110 +501,159 @@ function gtag_report_conversion(url, transactionId) {
         0% { transform: rotate(0deg); }
         100% { transform: rotate(360deg); }
     }
+    /* Checkout column with reviews either side. Only reviews, packages and the picker are boxed. */
+    .checkout-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 260px) minmax(0, 520px) minmax(0, 260px);
+        gap: 48px;
+        justify-content: center;
+        align-items: start;
+        width: 100%;
+    }
+    .payment-section { grid-column: 2; grid-row: 1; width: 100%; }
+    .payment-section .review { margin-top: 28px; }
+    .pre-checkout-screen h1 { text-align: left; margin: 0 0 24px; }
+
+    .side-reviews { display: flex; flex-direction: column; gap: 28px; }
+    .side-reviews.left { grid-column: 1; grid-row: 1; padding-top: 70px; }
+    .side-reviews.right { grid-column: 3; grid-row: 1; padding-top: 170px; }
+
+    .review { margin: 0; padding: 18px; background: #fff; border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08); }
+    .side-reviews .review:nth-child(odd) { transform: rotate(-1.2deg); }
+    .side-reviews .review:nth-child(even) { transform: rotate(1.2deg); }
+    .review-stars { color: var(--accent); font-size: 17px; letter-spacing: 2px; }
+    .review blockquote { margin: 10px 0 14px; font-size: 14px; line-height: 1.6; }
+    .review figcaption { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+    .review figcaption strong { display: block; color: var(--text-main); font-size: 14px; }
+    .review-avatar { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 700; }
+
+    .plan-note { margin: 6px 0 0; text-align: center; font-size: 14px; color: #8a8a8a; }
+    .step-title { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+    .step-title span { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+    .packages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+    .package-btn { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 20px; border: 2px solid var(--border-strong); border-radius: 16px; background: #fff; color: var(--text-main); font-family: inherit; text-align: left; cursor: pointer; }
+    .package-btn:hover { border-color: #999; }
+    .package-btn.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .package-name { font-size: 15px; font-weight: 600; }
+    .package-price { font-size: 28px; font-weight: 800; }
+    .package-detail { font-size: 13px; }
+    .package-detail s { color: var(--text-muted); }
+    .ribbon { position: absolute; top: -2px; right: 14px; width: 54px; padding: 8px 4px 16px; background: var(--accent); color: var(--text-main); font-size: 12px; font-weight: 800; line-height: 1.25; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
+
+    .picker { border: 1px solid var(--border-strong); border-radius: 16px; background: #fff; overflow: hidden; }
+    .picker.invalid { border-color: var(--accent-red); }
+    .picker input { width: 100%; padding: 15px 16px; border: 0; border-bottom: 1px solid var(--border-subtle); font-family: inherit; font-size: 16px; outline: none; }
+    .picker input:focus { border-bottom-color: var(--primary); }
+    .picked { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 12px 0; }
+    .picked:empty { display: none; }
+    .picked button { padding: 7px 12px; border: 0; border-radius: 999px; background: var(--primary); color: #fff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .centre-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; max-height: 232px; overflow-y: auto; padding: 12px; }
+    .centre-option { padding: 11px 12px; border: 1px solid var(--border-subtle); border-radius: 10px; background: #fafafa; color: var(--text-main); font-family: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+    .centre-option:hover { border-color: var(--primary); }
+    .centre-option[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+    .centre-option:disabled { opacity: 0.4; cursor: default; }
+    .centre-empty { grid-column: 1 / -1; margin: 0; padding: 8px; font-size: 14px; color: var(--text-muted); }
+    .picker-error { margin: 8px 0 0; color: var(--accent-red); font-size: 13px; }
+
+    .discount-note { margin-top: 6px; text-align: center; font-size: 13px; font-weight: 600; }
+    #discountCodeGroup { margin-top: 12px; }
+
+    .btn-unlock { width: 100%; margin-top: 18px; padding: 18px 32px; border: 0; border-radius: 999px; background: var(--primary); color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+    .btn-unlock:hover { background: var(--primary-blue-dark); }
+    /* Plain text on purpose: a box here reads as a second button */
+    .stripe-badge { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 14px 0 0; font-size: 14px; }
+    .stripe-badge svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .stripe-badge strong { color: #635bff; font-size: 21px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .payment-form-screen .stripe-badge { justify-content: flex-start; margin: -16px 0 20px; }
+    .assurance { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--text-muted); }
+    .includes-list { list-style: none; margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid var(--border-strong); }
+    .includes-list li { display: flex; gap: 10px; padding: 6px 0; font-size: 14px; }
+    .includes-list li::before { content: '✓'; color: var(--accent); font-weight: 800; }
+    .small-print { margin: 20px 0 0; text-align: center; font-size: 12px; line-height: 1.6; color: var(--text-muted); }
+
+    /* Not enough room for side columns: reviews go under the checkout */
+    @media (max-width: 1180px) {
+        .main-content { padding: 24px 16px; }
+        .package-btn { padding: 52px 14px 18px; } /* keeps the ribbon off the name */
+        .ribbon { right: 10px; }
+        .checkout-grid { grid-template-columns: minmax(0, 520px); gap: 28px; }
+        .payment-section, .side-reviews.left, .side-reviews.right { grid-column: 1; grid-row: auto; }
+        .side-reviews { gap: 16px; }
+        .side-reviews.left, .side-reviews.right { padding-top: 0; }
+        .side-reviews .review:nth-child(n) { transform: none; }
+    }
 </style>
 <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body>
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 
 <div class="payment-container">
     <div class="payment-layout">
         <!-- Main Content -->
         <div class="main-content" id="mainContent">
-            <div style="display: flex; gap: 40px; width: 100%; max-width: 1400px; justify-content: center; flex-wrap: wrap;">
-                <!-- Payment Section (Left) -->
+            <div class="checkout-grid">
                 <div class="payment-section">
                     <!-- Pre-checkout Screen -->
                     <div class="pre-checkout-screen" id="preCheckoutScreen">
                         <h1>Pass the Driving Test With Confidence</h1>
-                        <p class="subtitle">Everything you need to practise your test area properly</p>
-                        <p style="margin: 0 0 16px; color: var(--text-main); font-size: 15px; line-height: 1.6;">Full Google Maps routes covering the roads, junctions<br>and manoeuvre areas used in real driving tests.</p>
-                        <p style="margin: 12px 0 8px; font-size: 14px; color: var(--text-muted);">Includes 5–7 routes per centre</p>
-                        <p style="margin: 0 0 20px; font-size: 14px; color: var(--text-muted);">Instant access after purchase — no subscription</p>
-                        <div class="payment-review-card" style="margin-bottom: 24px;">
-                            <div class="payment-review-header">
-                                <div>
-                                    <div class="payment-review-name">Mark</div>
-                                    <div class="payment-review-meta">Naas</div>
-                                </div>
-                                <div class="payment-review-stars">★★★★★</div>
-                            </div>
-                            <p class="payment-review-text" style="margin: 0; margin-top: 12px;">"I was really nervous before my test but these routes made a huge difference. I recognised most of the tricky areas on the day and passed first time."</p>
+
+                        <h2 class="step-title">Choose your package</h2>
+                        <div class="packages">
+                            <button type="button" id="singlePackageBtn" class="package-btn active" aria-pressed="true" onclick="selectPackage('single')">
+                                <span class="package-name">Single Centre</span>
+                                <span class="package-price">€11.99</span>
+                                <span class="package-detail">1 test centre</span>
+                            </button>
+                            <button type="button" id="bundlePackageBtn" class="package-btn" aria-pressed="false" onclick="selectPackage('bundle')">
+                                <span class="ribbon">SAVE<br>47%</span>
+                                <span class="package-name">Bundle Deal</span>
+                                <span class="package-price">€18.99</span>
+                                <span class="package-detail">3 test centres · <s>€35.97</s></span>
+                            </button>
                         </div>
 
-                        <div class="form-group">
-                            <label>Choose Your Package</label>
-                            <div style="display: flex; gap: 12px; margin-bottom: 20px;">
-                                <button type="button" id="singlePackageBtn" class="package-btn active" onclick="selectPackage('single')">
-                                    <div style="font-weight: 700; font-size: 18px;">Single Centre</div>
-                                    <div style="font-size: 24px; font-weight: 800; color: var(--accent); margin: 8px 0;">€11.99</div>
-                                    <div style="font-size: 13px; color: var(--text-muted);">1 test centre</div>
-                                </button>
-                                <button type="button" id="bundlePackageBtn" class="package-btn" onclick="selectPackage('bundle')">
-                                    <div style="font-weight: 700; font-size: 18px;">Bundle Deal</div>
-                                    <div style="font-size: 24px; font-weight: 800; color: var(--accent); margin: 8px 0;">€18.99</div>
-                                    <div style="font-size: 13px; color: var(--text-muted);">3 test centres</div>
-                                    <div style="font-size: 12px; color: var(--accent); margin-top: 4px; font-weight: 600;">Save €10.98</div>
-                                </button>
-                            </div>
+                        <h2 class="step-title"><label for="centreSearch" id="pickerTitle">Select your test centre</label><span id="pickerCount"></span></h2>
+                        <div class="picker" id="centrePicker">
+                            <input type="search" id="centreSearch" placeholder="Type your test centre…" autocomplete="off" oninput="renderPicker()">
+                            <div class="picked" id="pickedCentres"></div>
+                            <div class="centre-list" id="centreList"><p class="centre-empty">Loading test centres…</p></div>
+                        </div>
+                        <p class="picker-error" id="pickerError" role="alert" hidden></p>
+                        <!-- The picker stores its choice in these; checkout reads them -->
+                        <div hidden>
+                            <select id="testCentreSelect"><option value=""></option></select>
+                            <select id="bundleCentre1"><option value=""></option></select>
+                            <select id="bundleCentre2"><option value=""></option></select>
+                            <select id="bundleCentre3"><option value=""></option></select>
                         </div>
 
-                        <div class="form-group" id="singleCentreGroup">
-                            <label for="testCentreSelect">Select Test Centre</label>
-                            <input type="text" id="singleCentreSearch" class="centre-search-input" placeholder="Search test centres..." oninput="filterSingleCentres()">
-                            <select id="testCentreSelect" class="test-centre-select">
-                                <option value="">-- Choose a test centre --</option>
-                            </select>
+                        <div id="priceInfo">
+                            <div class="discount-note" id="discountMessage" style="display: none;">🎉 50% Off - Returning Customer Discount!</div>
+                            <div class="discount-note" id="codeDiscountMessage" style="display: none;"></div>
                         </div>
 
-                        <div class="form-group" id="bundleCentresGroup" style="display: none;">
-                            <label>Select 3 Test Centres</label>
-                            <input type="text" id="bundleCentreSearch" class="centre-search-input" placeholder="Search test centres..." oninput="filterBundleCentres()">
-                            <select id="bundleCentre1" class="test-centre-select" style="margin-bottom: 12px;">
-                                <option value="">-- Choose first centre --</option>
-                            </select>
-                            <select id="bundleCentre2" class="test-centre-select" style="margin-bottom: 12px;">
-                                <option value="">-- Choose second centre --</option>
-                            </select>
-                            <select id="bundleCentre3" class="test-centre-select">
-                                <option value="">-- Choose third centre --</option>
-                            </select>
-                            <p id="bundleError" style="color: #ef4444; font-size: 13px; margin-top: 8px; display: none;">Please select 3 different test centres</p>
-                        </div>
-
-                        <div class="price-info" id="priceInfo">
-                            <div style="display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-bottom: 8px;">
-                                <div class="price" id="currentPrice" style="margin: 0;">€11.99</div>
-                                <div id="originalPrice" style="color: var(--text-muted); font-size: 20px; text-decoration: line-through; opacity: 0.6; display: none;">€14.00</div>
-                            </div>
-                            <div class="price-label" id="priceLabel">per test centre</div>
-                            <div id="discountMessage" style="color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 8px; display: none;">
-                                🎉 50% Off - Returning Customer Discount!
-                            </div>
-                            <div id="codeDiscountMessage" style="color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 8px; display: none;"></div>
-                        </div>
-
-                        <div class="form-group" id="discountCodeGroup">
-                            <label for="discountCodeInput">Discount code</label>
+                        <div id="discountCodeGroup">
                             <div class="discount-code-row">
-                                <input type="text" id="discountCodeInput" class="discount-code-input" placeholder="Enter code" autocomplete="off">
+                                <input type="text" id="discountCodeInput" class="discount-code-input" placeholder="Discount code" autocomplete="off" aria-label="Discount code">
                                 <button type="button" class="btn-apply-discount" id="applyDiscountBtn" onclick="applyDiscountCode()">Apply</button>
                             </div>
                             <div id="discountCodeMessage" class="discount-code-message"></div>
                         </div>
 
-                        <div class="trust-badge">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                                <path d="M9 12l2 2 4-4"/>
-                            </svg>
-                            <span>Trusted, secure payment by Stripe</span>
-                        </div>
-
                         <button class="btn-unlock" id="unlockBtn" onclick="showPaymentForm()">
                             Unlock Routes (€11.99)
                         </button>
+                        <p class="stripe-badge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Secure payment powered by <strong>stripe</strong>
+                        </p>
+                        <p class="assurance">Instant access · 3 months</p>
+                        <p class="plan-note">5–7 routes per centre – no subscription</p>
 
-                        <ul class="includes-list" style="margin-top: 16px; margin-bottom: 24px;">
+                        <ul class="includes-list">
                             <li>Drive the same roads examiners commonly use</li>
                             <li>Turn-by-turn navigation that follows you in real time</li>
                             <li>Practise difficult roundabouts and junctions beforehand</li>
@@ -916,58 +661,43 @@ function gtag_report_conversion(url, transactionId) {
                             <li>Works instantly on your phone — no app needed</li>
                         </ul>
 
-                        <div class="scarcity-trust">
-                            <p><strong>Practice the local roads, junctions and roundabouts before test day</strong></p>
-                            <p>Failing the test costs €85 — get the routes for less</p>
-                            <p><strong>3 month access.</strong></p>
-                        </div>
+                    <figure class="review">
+                        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                        <blockquote>“I was really nervous before my test but these routes made a huge difference. I recognised most of the tricky areas on the day and passed first time.”</blockquote>
+                        <figcaption><span class="review-avatar" aria-hidden="true">M</span><span><strong>Mark</strong><span>Naas</span></span></figcaption>
+                    </figure>
 
-                        <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-subtle);">
-                            <p style="margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.6; text-align: center;">
-                                <strong style="color: var(--text-muted);">For clarity:</strong> Routes are for practice and familiarity only, are not official, and may change.
-                            </p>
-                            <div class="payment-review-card" style="margin-top: 16px;">
-                                <div class="payment-review-header">
-                                    <div>
-                                        <div class="payment-review-name">Abhishek</div>
-                                        <div class="payment-review-meta">Dun Laoghaire Test Centre</div>
-                                    </div>
-                                    <div class="payment-review-stars">★★★★★</div>
-                                </div>
-                                <p class="payment-review-text" style="margin: 0; margin-top: 12px;">"Passed first time in Dun Laoghaire. DriveFlow was incredibly helpful for both theory questions and real test routes. I've already recommended it to friends — best resource in one place."</p>
-                            </div>
-                        </div>
+                        <p class="small-print">Failing the test costs €85 — get the routes for less.<br>Routes are for practice and familiarity only, are not official, and may change.</p>
 
                         <a href="routes.html" class="btn-back" id="backToRoutesBtn">← Back to Routes</a>
                     </div>
                 </div>
 
-                <!-- What You'll Get Section (Right) -->
-                <div class="benefits-section">
-                    <h2>What You'll Get</h2>
-                    
-                    <div style="padding: 20px; background: var(--primary-soft); border: 1px solid var(--primary); border-radius: 12px; margin-bottom: 32px; text-align: center;">
-                        <p style="margin: 0; color: var(--accent); font-weight: 700; font-size: 16px;">Practice the local roads, junctions and roundabouts before test day</p>
-                    </div>
-                    
-                    <div class="what-you-get">
-                        <h3>Driving Test Routes (Full Access)</h3>
-                        <ul class="benefits-list">
-                            <li>5-7 routes used by real examiners</li>
-                            <li>Includes roundabouts, speed zones, tricky turns</li>
-                            <li>Each route 100% accurate</li>
-                            <li>Updated weekly</li>
-                            <li>Pass-focused structure</li>
-                        </ul>
-                    </div>
+                <aside class="side-reviews left" aria-label="Customer reviews">
+                    <figure class="review">
+                        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                        <blockquote>“Passed first time in Dun Laoghaire. DriveFlow was incredibly helpful for both theory questions and real test routes. I've already recommended it to friends — best resource in one place.”</blockquote>
+                        <figcaption><span class="review-avatar" aria-hidden="true">A</span><span><strong>Abhishek</strong><span>Dun Laoghaire Test Centre</span></span></figcaption>
+                    </figure>
+                    <figure class="review">
+                        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                        <blockquote>“Really helpful for learning the routes around my test centre. I knew exactly what to expect on the day. Highly recommend.”</blockquote>
+                        <figcaption><span class="review-avatar" aria-hidden="true">J</span><span><strong>James K.</strong></span></figcaption>
+                    </figure>
+                </aside>
 
-                    <div class="visual-preview">
-                        <video controls autoplay muted loop class="route-preview-video">
-                            <source src="screenrecording.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                </div>
+                <aside class="side-reviews right" aria-label="Customer reviews">
+                    <figure class="review">
+                        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                        <blockquote>“Clear, simple, and actually works. I tried a few apps before and this one was the one that got me through.”</blockquote>
+                        <figcaption><span class="review-avatar" aria-hidden="true">E</span><span><strong>Emma L.</strong></span></figcaption>
+                    </figure>
+                    <figure class="review">
+                        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                        <blockquote>“The route planning feature is brilliant. I practiced all the common test routes and felt so confident on my actual test day.”</blockquote>
+                        <figcaption><span class="review-avatar" aria-hidden="true">M</span><span><strong>Michael R.</strong></span></figcaption>
+                    </figure>
+                </aside>
             </div>
         </div>
 
@@ -992,6 +722,10 @@ function gtag_report_conversion(url, transactionId) {
             <div class="payment-form-screen">
                 <h2>Complete Your Purchase</h2>
                 <p class="subtitle">Enter your payment details below</p>
+                <p class="stripe-badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Secure payment powered by <strong>stripe</strong>
+                </p>
 
                 <div id="loadingState" class="loading-state" style="display: none;">
                     <div class="spinner"></div>
@@ -1014,12 +748,17 @@ function gtag_report_conversion(url, transactionId) {
 </div>
 
 <script>
-    const API_URL = 'https://driving-test-backend-production.up.railway.app';
+    const API_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
+      ? "http://localhost:8080"
+      : "https://driving-test-backend-production.up.railway.app";
     let stripe = null;
     let elements = null;
     let paymentElement = null;
     let currentPaymentIntentId = null;
     let paymentInitialized = false;
+    let paymentKey = null;      // what the payment on screen was created for
+    let paymentRequest = 0;     // newest request wins if the choice changes mid-load
+    let paymentSubmitting = false;
     let selectedCentre = null;
     let selectedCentres = [];
     let currentPackage = 'single'; // 'single' or 'bundle'
@@ -1032,30 +771,27 @@ function gtag_report_conversion(url, transactionId) {
         currentPackage = packageType;
         const singleBtn = document.getElementById('singlePackageBtn');
         const bundleBtn = document.getElementById('bundlePackageBtn');
-        const singleGroup = document.getElementById('singleCentreGroup');
-        const bundleGroup = document.getElementById('bundleCentresGroup');
         const priceInfo = document.getElementById('priceInfo');
-        const priceLabel = document.getElementById('priceLabel');
         const unlockBtn = document.getElementById('unlockBtn');
 
         if (packageType === 'single') {
             singleBtn.classList.add('active');
             bundleBtn.classList.remove('active');
-            singleGroup.style.display = 'block';
-            bundleGroup.style.display = 'none';
-            document.getElementById('currentPrice').textContent = '€11.99';
-            priceLabel.textContent = 'per test centre';
             unlockBtn.textContent = 'Unlock Routes (€11.99)';
         } else {
             bundleBtn.classList.add('active');
             singleBtn.classList.remove('active');
-            singleGroup.style.display = 'none';
-            bundleGroup.style.display = 'block';
-            document.getElementById('currentPrice').textContent = '€18.99';
-            priceLabel.textContent = 'for 3 test centres';
             unlockBtn.textContent = 'Unlock Bundle (€18.99)';
         }
         
+        singleBtn.setAttribute('aria-pressed', packageType === 'single');
+        bundleBtn.setAttribute('aria-pressed', packageType === 'bundle');
+        // A centre chosen under Single carries over to an empty Bundle
+        const first = document.getElementById('bundleCentre1');
+        if (packageType === 'bundle' && !first.value) first.value = document.getElementById('testCentreSelect').value;
+        showPickerError('');
+        renderPicker();
+
         // Hide discount messages when switching packages
         document.getElementById('discountMessage').style.display = 'none';
         document.getElementById('codeDiscountMessage').style.display = 'none';
@@ -1086,6 +822,7 @@ function gtag_report_conversion(url, transactionId) {
                 allCentres = sortCentres(data.centres);
                 
                 populateSelects(allCentres);
+                renderPicker();
                 
                 // Pre-select centre from URL param (e.g. from route page "Get Access" click)
                 const urlParams = new URLSearchParams(window.location.search);
@@ -1099,6 +836,7 @@ function gtag_report_conversion(url, transactionId) {
                         if (select) {
                             select.value = match;
                             checkDiscount();
+                            renderPicker();
                         }
                     }
                 }
@@ -1153,62 +891,69 @@ function gtag_report_conversion(url, transactionId) {
         });
     }
     
-    // Filter single centre dropdown
-    function filterSingleCentres() {
-        const searchInput = document.getElementById('singleCentreSearch');
-        const searchTerm = searchInput.value.toLowerCase().trim();
-        const select = document.getElementById('testCentreSelect');
-        const currentSelection = select.value;
-        
-        // Filter centres based on search
-        const filteredCentres = searchTerm 
-            ? allCentres.filter(centre => centre.toLowerCase().includes(searchTerm))
-            : allCentres;
-        
-        // Repopulate with filtered results
-        select.innerHTML = '<option value="">-- Choose a test centre --</option>';
-        filteredCentres.forEach(centre => {
-            const option = document.createElement('option');
-            option.value = centre;
-            option.textContent = centre;
-            if (centre === currentSelection) {
-                option.selected = true;
-            }
-            select.appendChild(option);
-        });
+    // Centre picker: one searchable list for both packages
+    function pickedCentres() {
+        const ids = currentPackage === 'single' ? ['testCentreSelect'] : ['bundleCentre1', 'bundleCentre2', 'bundleCentre3'];
+        return ids.map(id => document.getElementById(id).value).filter(Boolean);
     }
-    
-    // Filter bundle centre dropdowns
-    function filterBundleCentres() {
-        const searchInput = document.getElementById('bundleCentreSearch');
-        const searchTerm = searchInput.value.toLowerCase().trim();
-        const bundle1 = document.getElementById('bundleCentre1');
-        const bundle2 = document.getElementById('bundleCentre2');
-        const bundle3 = document.getElementById('bundleCentre3');
-        
-        const currentSelections = [bundle1.value, bundle2.value, bundle3.value];
-        
-        // Filter centres based on search
-        const filteredCentres = searchTerm 
-            ? allCentres.filter(centre => centre.toLowerCase().includes(searchTerm))
-            : allCentres;
-        
-        // Repopulate all bundle selects with filtered results
-        [bundle1, bundle2, bundle3].forEach((bundleSelect, index) => {
-            const placeholder = index === 0 ? '-- Choose first centre --' : index === 1 ? '-- Choose second centre --' : '-- Choose third centre --';
-            const currentSelection = currentSelections[index];
-            
-            bundleSelect.innerHTML = `<option value="">${placeholder}</option>`;
-            filteredCentres.forEach(centre => {
-                const option = document.createElement('option');
-                option.value = centre;
-                option.textContent = centre;
-                if (centre === currentSelection) {
-                    option.selected = true;
-                }
-                bundleSelect.appendChild(option);
-            });
+
+    function toggleCentre(centre) {
+        let picked = pickedCentres();
+        if (picked.includes(centre)) {
+            picked = picked.filter(c => c !== centre);
+        } else if (currentPackage === 'single') {
+            picked = [centre];
+        } else if (picked.length < 3) {
+            picked.push(centre);
+        }
+
+        if (currentPackage === 'single') {
+            document.getElementById('testCentreSelect').value = picked[0] || '';
+            checkDiscount();
+        } else {
+            [1, 2, 3].forEach(n => { document.getElementById('bundleCentre' + n).value = picked[n - 1] || ''; });
+        }
+        document.getElementById('centreSearch').value = '';
+        showPickerError('');
+        renderPicker();
+    }
+
+    function showPickerError(text) {
+        const error = document.getElementById('pickerError');
+        error.textContent = text;
+        error.hidden = !text;
+        document.getElementById('centrePicker').classList.toggle('invalid', !!text);
+    }
+
+    function renderPicker() {
+        const bundle = currentPackage === 'bundle';
+        const picked = pickedCentres();
+        const term = document.getElementById('centreSearch').value.toLowerCase().trim();
+        const matches = allCentres.filter(c => c.toLowerCase().includes(term));
+        const chip = (text, className, onClick) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = className;
+            button.textContent = text;
+            button.onclick = onClick;
+            return button;
+        };
+
+        document.getElementById('pickerTitle').textContent = bundle ? 'Select your 3 test centres' : 'Select your test centre';
+        document.getElementById('pickerCount').textContent = bundle ? `${picked.length} of 3 chosen` : '';
+        document.getElementById('pickedCentres').replaceChildren(
+            ...picked.map(c => chip(c + '  ✕', '', () => toggleCentre(c))));
+
+        const options = matches.map(c => {
+            const button = chip(c, 'centre-option', () => toggleCentre(c));
+            button.setAttribute('aria-pressed', picked.includes(c));
+            button.disabled = bundle && picked.length === 3 && !picked.includes(c);
+            return button;
         });
+        const empty = document.createElement('p');
+        empty.className = 'centre-empty';
+        empty.textContent = allCentres.length ? 'No centre matches that.' : 'Loading test centres…';
+        document.getElementById('centreList').replaceChildren(...(options.length ? options : [empty]));
     }
 
     // Load centres when page loads
@@ -1216,25 +961,6 @@ function gtag_report_conversion(url, transactionId) {
         loadTestCentres();
         
         // Add event listener to check discount when centre is selected (single only)
-        const select = document.getElementById('testCentreSelect');
-        if (select) {
-            select.addEventListener('change', checkDiscount);
-        }
-        
-        // Clear bundle errors when centres are selected
-        const bundle1 = document.getElementById('bundleCentre1');
-        const bundle2 = document.getElementById('bundleCentre2');
-        const bundle3 = document.getElementById('bundleCentre3');
-        const bundleError = document.getElementById('bundleError');
-        
-        [bundle1, bundle2, bundle3].forEach(sel => {
-            if (sel) {
-                sel.addEventListener('change', () => {
-                    if (bundleError) bundleError.style.display = 'none';
-                });
-            }
-        });
-
         const discountInput = document.getElementById('discountCodeInput');
         if (discountInput) {
             discountInput.addEventListener('keydown', (event) => {
@@ -1412,59 +1138,21 @@ function gtag_report_conversion(url, transactionId) {
         await validateDiscountCode(code);
     }
 
-    // Update price display
+    // Update price display (the pay button carries the price)
     function updatePriceDisplay(priceInCents, hasDiscount, originalPriceInCents = null, discountSource = null) {
-        const priceElement = document.getElementById('currentPrice');
-        const originalPriceElement = document.getElementById('originalPrice');
-        const discountMessage = document.getElementById('discountMessage');
-        const codeDiscountMessage = document.getElementById('codeDiscountMessage');
-        const unlockBtn = document.getElementById('unlockBtn');
-        const priceLabel = document.getElementById('priceLabel');
-        
-        if (!priceElement) return;
-        
         const price = (priceInCents / 100).toFixed(2);
-        priceElement.textContent = `€${price}`;
-        
-        // Update based on package type
-        if (currentPackage === 'bundle') {
-            if (priceLabel) priceLabel.textContent = 'for 3 test centres';
-            if (unlockBtn) unlockBtn.textContent = `Unlock Bundle (€${price})`;
-            if (originalPriceElement) originalPriceElement.style.display = 'none';
-            if (discountMessage) discountMessage.style.display = 'none';
-            if (codeDiscountMessage) {
-                if (discountSource === 'code') {
-                    codeDiscountMessage.textContent = `💸 ${appliedDiscountPercent}% Off - Code Applied`;
-                    codeDiscountMessage.style.display = 'block';
-                } else {
-                    codeDiscountMessage.style.display = 'none';
-                }
-            }
-        } else {
-            if (priceLabel) priceLabel.textContent = 'per test centre';
-            if (hasDiscount && originalPriceInCents) {
-                const originalPrice = (originalPriceInCents / 100).toFixed(2);
-                originalPriceElement.textContent = `€${originalPrice}`;
-                originalPriceElement.style.display = 'block';
-                if (discountMessage) discountMessage.style.display = discountSource === 'returning' ? 'block' : 'none';
-                if (codeDiscountMessage) {
-                    if (discountSource === 'code') {
-                        codeDiscountMessage.textContent = `💸 ${appliedDiscountPercent}% Off - Code Applied`;
-                        codeDiscountMessage.style.display = 'block';
-                    } else {
-                        codeDiscountMessage.style.display = 'none';
-                    }
-                }
-            } else {
-                if (originalPriceElement) originalPriceElement.style.display = 'none';
-                if (discountMessage) discountMessage.style.display = 'none';
-                if (codeDiscountMessage) codeDiscountMessage.style.display = 'none';
-            }
-            if (unlockBtn) unlockBtn.textContent = `Unlock Routes (€${price})`;
-        }
+        const bundle = currentPackage === 'bundle';
+        document.getElementById('unlockBtn').textContent = `Unlock ${bundle ? 'Bundle' : 'Routes'} (€${price})`;
+
+        const returning = !bundle && hasDiscount && discountSource === 'returning';
+        document.getElementById('discountMessage').style.display = returning ? 'block' : 'none';
+        const codeMessage = document.getElementById('codeDiscountMessage');
+        codeMessage.textContent = `💸 ${appliedDiscountPercent}% Off - Code Applied`;
+        codeMessage.style.display = (bundle || hasDiscount) && discountSource === 'code' ? 'block' : 'none';
     }
 
     function hidePaymentForm() {
+        if (paymentSubmitting) return; // don't let the order change while it's being charged
         // Slide payment panel out and main content back
         document.getElementById('paymentFormPanel').classList.remove('show');
         document.getElementById('mainContent').classList.remove('slide-left');
@@ -1479,8 +1167,8 @@ function gtag_report_conversion(url, transactionId) {
             selectedCentres = [];
             
             if (!selectedCentre) {
-                alert('Please select a test centre first');
-                select.focus();
+                showPickerError('Please select a test centre first');
+                document.getElementById('centrePicker').scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
         } else {
@@ -1488,22 +1176,12 @@ function gtag_report_conversion(url, transactionId) {
             const centre1 = document.getElementById('bundleCentre1').value;
             const centre2 = document.getElementById('bundleCentre2').value;
             const centre3 = document.getElementById('bundleCentre3').value;
-            const bundleError = document.getElementById('bundleError');
-            
             if (!centre1 || !centre2 || !centre3) {
-                bundleError.textContent = 'Please select all 3 test centres';
-                bundleError.style.display = 'block';
+                showPickerError('Please select all 3 test centres');
+                document.getElementById('centrePicker').scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
-            
-            // Check for duplicates
-            if (centre1 === centre2 || centre1 === centre3 || centre2 === centre3) {
-                bundleError.textContent = 'Please select 3 different test centres';
-                bundleError.style.display = 'block';
-                return;
-            }
-            
-            bundleError.style.display = 'none';
+
             selectedCentres = [centre1, centre2, centre3];
             selectedCentre = null;
         }
@@ -1513,8 +1191,10 @@ function gtag_report_conversion(url, transactionId) {
         document.getElementById('paymentFormPanel').classList.add('show');
         document.getElementById('paymentBackdrop').classList.add('show');
 
-        // Initialize payment if not already done
-        if (!paymentInitialized) {
+        // Make a new payment whenever the package, centres or code have changed
+        const key = JSON.stringify([currentPackage, selectedCentre, selectedCentres, appliedDiscountCode]);
+        if (!paymentInitialized || key !== paymentKey) {
+            paymentKey = key;
             await initializePayment();
         }
     }
@@ -1533,6 +1213,16 @@ function gtag_report_conversion(url, transactionId) {
             return;
         }
 
+        // Throw away any earlier payment so it can't be submitted
+        const request = ++paymentRequest;
+        if (paymentElement) paymentElement.destroy();
+        paymentElement = null;
+        elements = null;
+        currentPaymentIntentId = null;
+        paymentInitialized = false;
+        document.getElementById('payment-errors').style.display = 'none';
+
+        document.getElementById('loadingState').innerHTML = '<div class="spinner"></div><p>Loading payment form...</p>';
         document.getElementById('loadingState').style.display = 'block';
         document.getElementById('paymentFormContainer').style.display = 'none';
 
@@ -1570,6 +1260,7 @@ function gtag_report_conversion(url, transactionId) {
             }
 
             const data = await response.json();
+            if (request !== paymentRequest) return;
             
             if (!data.clientSecret || !data.paymentIntentId) {
                 throw new Error('Invalid response from server');
@@ -1603,6 +1294,7 @@ function gtag_report_conversion(url, transactionId) {
             paymentInitialized = true;
 
         } catch (err) {
+            if (request !== paymentRequest) return;
             console.error('Payment initialization error:', err);
             let errorMessage = err.message || 'Failed to initialize payment';
             let helpText = 'Please try refreshing the page or contact support.';
@@ -1631,6 +1323,7 @@ function gtag_report_conversion(url, transactionId) {
 
         const submitBtn = document.getElementById('submitPaymentBtn');
         submitBtn.disabled = true;
+        paymentSubmitting = true;
         document.getElementById('submitPaymentText').style.display = 'none';
         document.getElementById('submitPaymentSpinner').style.display = 'inline';
         document.getElementById('payment-errors').style.display = 'none';
@@ -1648,6 +1341,7 @@ function gtag_report_conversion(url, transactionId) {
                 document.getElementById('payment-errors').textContent = error.message;
                 document.getElementById('payment-errors').style.display = 'block';
                 submitBtn.disabled = false;
+                paymentSubmitting = false;
                 document.getElementById('submitPaymentText').style.display = 'inline';
                 document.getElementById('submitPaymentSpinner').style.display = 'none';
             } else {
@@ -1685,6 +1379,7 @@ function gtag_report_conversion(url, transactionId) {
             document.getElementById('payment-errors').textContent = err.message || 'Payment failed. Please try again.';
             document.getElementById('payment-errors').style.display = 'block';
             submitBtn.disabled = false;
+            paymentSubmitting = false;
             document.getElementById('submitPaymentText').style.display = 'inline';
             document.getElementById('submitPaymentSpinner').style.display = 'none';
         }

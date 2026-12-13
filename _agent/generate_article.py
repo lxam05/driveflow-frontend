@@ -18,6 +18,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from site_header import apply_site_header
+
 AGENT_DIR = Path(__file__).resolve().parent
 SITE_ROOT = AGENT_DIR.parent
 KNOWLEDGE_FILE = AGENT_DIR / "site-knowledge.md"
@@ -632,6 +634,7 @@ def main():
     html_content = html_content.replace("—", ", ")
 
     html_content = ensure_seo_tags(html_content, published_url, row.get("topic", "").strip())
+    html_content = apply_site_header(html_content)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(html_content, encoding="utf-8")

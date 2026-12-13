@@ -14,178 +14,174 @@
 <title>Contact — DriveFlow | Get in Touch</title>
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
-    :root {
-        --bg-main: #fafafa;
-        --bg-main-pattern: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-        --bg-elevated: #f9f9f9;
-        --bg-card: #f9f9f9;
-        --bg-card-soft: #fafafa;
-        --bg-card-smaller: #f5f5f5;
-        --border-subtle: #eee;
-        --border-strong: #ddd;
-        --primary: #1a1a1a;
-        --primary-soft: rgba(26, 26, 26, 0.08);
-        --accent: #e6b800;
-        --accent-soft: rgba(230, 184, 0, 0.15);
-        --accent-orange: #f97316;
-        --accent-red: #ef4444;
-        --text-main: #1a1a1a;
-        --text-muted: #666;
-        --text-soft: #555;
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
-        --radius-lg: 22px;
-        --radius-xl: 26px;
-        --blur: 18px;
-        --button-bg: #1a1a1a;
-        --primary-blue: #1a1a1a;
-        --primary-blue-dark: #333;
-        --accent-purple: #e6b800;
-        --text-dark: #1a1a1a;
-        --text-light: #666;
-        --bg-glass: rgba(255, 255, 255, 0.95);
-        --shadow-lg: 0 2px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
+    :root { --ink: #151515; --soft: #3d3d3a; --muted: #6b6b66; --line: #e6e6e3; --accent: #e6b800; }
+    * { box-sizing: border-box; }
     body {
         margin: 0;
-        padding: 0;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
         -webkit-font-smoothing: antialiased;
-        min-height: 100vh;
+        color: var(--ink);
+        background-color: #fafafa;
+        background-image:
+            linear-gradient(90deg, rgba(250,250,250,0) 0, #fafafa calc(50% - 33rem), #fafafa calc(50% + 33rem), rgba(250,250,250,0) 100%),
+            radial-gradient(circle, rgba(0,0,0,.16) 1px, transparent 1px);
+        background-size: 100% 100%, 20px 20px;
     }
+    main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
+    a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; margin: 0 0 16px; }
+    h2 { font-size: clamp(22px, 3vw, 28px); letter-spacing: -.025em; line-height: 1.2; margin: 0 0 8px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+    p { font-size: 16px; line-height: 1.65; color: var(--soft); margin: 0 0 12px; }
+    .ico { display: block; width: 28px; height: 28px; margin-bottom: 14px; }
 
-    .container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px;
-    }
+    .top { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 40px 0 56px; align-items: start; }
+    .email { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .email a { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
 
-    .page-header {
-        background: linear-gradient(135deg, rgba(11, 19, 43, 0.85) 0%, rgba(28, 37, 65, 0.9) 100%);
-        backdrop-filter: blur(20px);
-        border-radius: 16px;
-        padding: 32px;
-        margin-bottom: 40px;
-        text-align: center;
-        box-shadow: var(--shadow-lg);
+    label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+    input, textarea {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff;
+        border: 1px solid #d8d8d4; border-radius: 12px; padding: 13px 14px; margin-bottom: 18px;
     }
+    textarea { min-height: 170px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+    button {
+        font: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #1a1a1a;
+        border: 0; border-radius: 999px; padding: 14px 28px; cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: default; }
+    #status { margin: 14px 0 0; font-weight: 600; }
+    #status.error { color: #b42318; }
+    #status.success { color: #146c2e; }
 
-    .page-header h1 {
-        margin: 0 0 12px;
-        color: white;
-        font-size: 36px;
-        font-weight: 800;
-    }
+    section.help { border-top: 1px solid var(--line); padding: 56px 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; margin-top: 32px; }
+    .grid p { font-size: 15px; margin: 0; }
+    .legal { border-top: 1px solid var(--line); padding-top: 28px; }
+    .legal p { font-size: 14px; color: var(--muted); }
 
-    .content-section {
-        background: var(--bg-glass);
-        backdrop-filter: blur(20px);
-        border-radius: 20px;
-        padding: 32px;
-        margin-bottom: 24px;
-        box-shadow: var(--shadow-lg);
-        border: 1px solid rgba(255, 255, 255, 0.4);
+    @media (max-width: 800px) {
+        .top { grid-template-columns: 1fr; gap: 36px; padding-top: 24px; }
+        .grid { grid-template-columns: 1fr 1fr; }
     }
-
-    .content-section h2 {
-        margin: 0 0 20px;
-        font-size: 28px;
-        font-weight: 800;
-        color: var(--text-dark);
-    }
-
-    .content-section p {
-        margin: 0 0 16px;
-        color: var(--text-light);
-        line-height: 1.8;
-        font-size: 16px;
-    }
-
-    .content-section p:last-child {
-        margin-bottom: 0;
-    }
-
-    .info-box {
-        background: rgba(37, 99, 235, 0.1);
-        border-left: 4px solid var(--primary-blue);
-        border-radius: 8px;
-        padding: 20px;
-        margin: 20px 0;
-    }
-
-    .info-box p {
-        margin: 0;
-        color: var(--text-dark);
-        line-height: 1.6;
-    }
-
-    .btn-back {
-        display: inline-block;
-        margin-top: 20px;
-        background: var(--primary-blue);
-        color: white;
-        padding: 12px 24px;
-        border-radius: 12px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-
-    .btn-back:hover {
-        background: var(--primary-blue-dark);
-        transform: translateY(-2px);
-    }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } button { width: 100%; } }
 </style>
 </head>
 <body>
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 
-<div class="container">
-    <div class="page-header">
-        <h1>Contact Us</h1>
-    </div>
-
-    <div class="content-section">
-        <h2>Get in Touch</h2>
-        <p>We'd love to hear from you! Whether you have questions, feedback, or suggestions for improving DriveFlow, please don't hesitate to reach out.</p>
-    </div>
-
-    <div class="content-section">
-        <h2>Feedback & Suggestions</h2>
-        <p>Your feedback helps us improve. If you notice any errors, have suggestions for new features, or want to report issues, please contact us.</p>
-    </div>
-
-    <div class="content-section">
-        <h2>Questions About the Test</h2>
-        <p>For official questions about the theory test, booking, test centres, or regulations, please contact the Road Safety Authority (RSA) directly:</p>
-        <div class="info-box">
-            <p><strong>RSA Website:</strong> <a href="https://www.rsa.ie" target="_blank" style="color: var(--primary-blue);">www.rsa.ie</a><br>
-            <strong>RSA Contact:</strong> Check the RSA website for current contact information and opening hours.</p>
+<main>
+    <div class="top">
+        <div>
+            <h1>Contact Us</h1>
+            <p>Questions about your test routes, a problem with your account, or something on the site that looks wrong? Send a message and we'll reply by email.</p>
+            <p>If it's about a purchase, tell us the email on your account and which test centre you bought.</p>
+            <div class="email">
+                <h3>Prefer email?</h3>
+                <a href="mailto:liam@driveflow.ie">liam@driveflow.ie</a>
+            </div>
         </div>
+
+        <form id="contactForm" novalidate>
+            <label for="email">Your email</label>
+            <input type="email" id="email" autocomplete="email" required>
+            <label for="message">Your message</label>
+            <textarea id="message" maxlength="5000" required></textarea>
+            <button type="submit">Send message</button>
+            <p id="status" role="status" aria-live="polite"></p>
+        </form>
     </div>
 
-    <div class="content-section">
-        <h2>Technical Support</h2>
-        <p>If you're experiencing technical issues with the website, please describe the problem and we'll do our best to help.</p>
-    </div>
+    <section class="help">
+        <h2>Quick answers</h2>
+        <div class="grid">
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a4 4 0 0 0 0-8H8a3 3 0 0 1 0-6h8"/></svg>
+                <h3>Test routes and prices</h3>
+                <p>Routes cost €11.99 per test centre, with no monthly payments, and any purchase after your first is 50% off. <a href="/routes.html">Find your centre</a>.</p>
+            </div>
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <h3>How long access lasts</h3>
+                <p>You get access for over 90 days after purchase, so you can practise as often as you need before your test.</p>
+            </div>
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+                <h3>Refunds</h3>
+                <p>Purchases are final once access has been granted. If something isn't working, contact us and we'll try to fix it. <a href="/terms-of-use.html">Terms of use</a>.</p>
+            </div>
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                <h3>Your account and data</h3>
+                <p>To delete your account, or to see, correct or remove your data, email us. <a href="/privacy.html">Privacy policy</a>.</p>
+            </div>
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+                <h3>Just sat your test?</h3>
+                <p>Tell us the main landmarks you were taken past. It helps us keep the routes accurate for the next learner.</p>
+            </div>
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16"/></svg>
+                <h3>Booking your driving test</h3>
+                <p>DriveFlow is not the RSA and can't book or move tests. Use <a href="https://www.myroadsafety.ie" target="_blank" rel="noopener">MyRoadSafety</a> or <a href="https://www.rsa.ie" target="_blank" rel="noopener">rsa.ie</a>.</p>
+            </div>
+        </div>
+    </section>
 
-    <div class="info-box">
-        <p><strong>Note:</strong> This is a free educational resource. Response times may vary, but we aim to respond to all inquiries.</p>
+    <div class="legal">
+        <p>DriveFlow is an independent preparation service built in Ireland by Liam O'Connor. <a href="/about.html">About DriveFlow</a>.</p>
     </div>
+</main>
 
-    <div style="text-align: center;">
-        <a href="index.html" class="btn-back">← Back to Home</a>
-    </div>
-</div>
+<script>
+(function () {
+    var API = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+        ? 'http://localhost:8080'
+        : 'https://driving-test-backend-production.up.railway.app';
+    var form = document.getElementById('contactForm');
+    var email = document.getElementById('email');
+    var message = document.getElementById('message');
+    var status = document.getElementById('status');
+    var button = form.querySelector('button');
+    var token = localStorage.getItem('auth_token');
 
+    function say(text, type) {
+        status.textContent = text;
+        status.className = type || '';
+    }
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var address = email.value.trim().toLowerCase();
+        var text = message.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) { say('Please enter a valid email address.', 'error'); email.focus(); return; }
+        if (!text) { say('Please enter a message.', 'error'); message.focus(); return; }
+
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        say('');
+        try {
+            var headers = { 'Content-Type': 'application/json' };
+            if (token) headers.Authorization = 'Bearer ' + token;
+            var res = await fetch(API + '/contact/send', {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({ email: address, message: text })
+            });
+            var data = await res.json().catch(function () { return {}; });
+            if (!res.ok) throw new Error(data.error || '');
+            message.value = '';
+            say("Message sent. We'll reply to " + address + '.', 'success');
+        } catch (err) {
+            say((err.message && err.name === 'Error' ? err.message : "Your message didn't send.") + ' You can email liam@driveflow.ie instead.', 'error');
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Send message';
+        }
+    });
+})();
+</script>
 </body>
 </html>
-

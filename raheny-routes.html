@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://www.driveflow.ie/images/centres/raheny/raheny-driving-test-route-map.jpg">
 <title>Raheny Driving Test Routes – Maps &amp; Local Tips | DriveFlow</title>
 
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20261212b">
+<link rel="stylesheet" href="/centre-page.css?v=6">
 </head>
 
-<body>
+<body class="centre-page">
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
@@ -37,11 +40,17 @@
   </ol>
 </nav>
 <header class="page-header">
-            <h1>Raheny Driving Test Routes</h1>
+<div class="hero-copy">
+<h1>Raheny Driving Test Routes</h1>
             <p>Maps, examiner tips, fail hotspots &amp; junction walkthroughs for the Raheny RSA test centre</p>
-            <p style="margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 16px;">Practice the local roads, junctions and roundabouts before test day</p>
-            <p style="margin-top: 12px; color: var(--text-muted); font-size: 14px;"><em>Updated November 2026</em></p>
-            <img class="page-header-route-img"
+            <p>Practice the local roads, junctions and roundabouts before test day</p>
+            <p class="updated"><em>Updated December 2026</em></p>
+            
+            <div class="hero-cta" style="margin-top: 20px;">
+                <a href="#routes">View Real Raheny Test Routes ↓</a>
+            </div>
+</div>
+<img class="page-header-route-img"
                  src="/images/centres/raheny/raheny-driving-test-route-map.jpg"
                  alt="Satellite map of a Raheny driving test route in north Dublin."
                  width="1600"
@@ -50,25 +59,47 @@
                  decoding="async"
                  fetchpriority="high"
                  loading="eager">
-            <div class="hero-cta" style="margin-top: 20px;">
-                <a href="#routes" style="display:inline-block; background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 15px;">View Real Raheny Test Routes ↓</a>
-            </div>
-        </header>
+</header>
 
         <section class="centre-snapshot" aria-label="Raheny test centre snapshot">
             <h2>Raheny test centre snapshot</h2>
             <dl>
-                <dt>Pass rate</dt>
-                <dd>52% Category B — close to the 52.2% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Waiting time</dt>
-                <dd>Invite waiting time not published for this centre in the September 2026 CSO release. Check MyRoadSafety for live slots. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</dd>
-                <dt>Test length</dt>
-                <dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
-                <dt>Typical manoeuvres</dt>
-                <dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+<dt>Pass rate</dt>
+<dd>Category B pass rate not published for this centre in the November 2026 CSO release. The last published figure was 52% (September 2026). Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<dt>Waiting time</dt>
+<dd><span class="stat">5 weeks</span> to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<dt>Test length</dt>
+<dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+<dt>Typical manoeuvres</dt>
+<dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+</div>
             </dl>
-            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Always confirm the exact centre address on your RSA booking letter.</p>
+            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Always confirm the exact centre address on your RSA booking letter.</p>
         </section>
+
+        <nav class="page-toc" aria-label="On this page">
+<a href="#routes-preview">Routes</a>
+<a href="#map">Test centre map</a>
+<a href="#tips">Local tips</a>
+<a href="#roundabouts">Roundabouts</a>
+<a href="#junctions">Junctions</a>
+<a href="#speed-limits">Speed limits</a>
+<a href="#common-mistakes">Common mistakes</a>
+<a href="#faq">FAQ</a>
+<a href="#pass-rate-waiting">Pass rate &amp; wait</a>
+</nav>
+
 
         <section class="info-section free-route-card" id="free-route-1" aria-label="Raheny route preview">
             <details class="free-route-details">
@@ -97,6 +128,7 @@
 
 <div class="info-section" id="routes-preview">
             <h2>Raheny driving test routes you can practise</h2>
+<p class="answer">DriveFlow has <strong>5 Google Maps practice routes</strong> for the Raheny driving test centre, unlocked with a one-off <strong>€11.99</strong> payment (no subscription).</p>
             <p>DriveFlow’s interactive routes follow the corridors and manoeuvre zones learners are commonly brought through from this centre. The corridor list below is free so you can see what the pack covers; unlock below for turn-by-turn Google Maps practice routes.</p>
             <p>Practice corridors typically cover:</p>
             <ul>
@@ -110,10 +142,6 @@
             </noscript>
             <p><a href="#routes">Jump to unlockable Google Maps routes →</a></p>
         </div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
         <div data-routes-insert-after aria-hidden="true"></div>
 
 
@@ -140,17 +168,21 @@
 <main>
 
         <div class="info-section">
-            <h2>Raheny Driving Test Routes – What to Expect, Common Fail Areas &amp; Local Tips</h2>
-            <p>If you're searching for Raheny driving test routes, you're probably trying to figure out where examiners bring learners, which junctions catch people out, and how to avoid easy fails.</p>
-            <p>This page is built specifically for the Raheny RSA driving test centre in north County Dublin. It focuses on real local test patterns around Raheny village, Harmonstown, Kilbarrack, Donaghmede, Coolock, Clontarf edge roads and coastal routes near St Anne's Park — not generic advice.</p>
-                        <p><em>Updated November 2026 based on learner feedback and local route observations.</em></p>
-<p>We break down the actual roads examiners reuse, the junctions learners fail on most often, and the mistakes that repeatedly show up on Raheny test reports.</p>
-            <p><em>Reviewed by an Approved Driving Instructor (ADI) – Dublin. Updated November 2026 based on learner feedback and local route observations.</em></p>
+<div class="block block--h2">
+<h2 id="tips">Raheny Driving Test Routes – What to Expect, Common Fail Areas &amp; Local Tips</h2>
 
-            <h2>About the Raheny Driving Test Centre</h2>
-            <p>The Raheny test centre serves learners from Raheny, Harmonstown, Kilbarrack, Donaghmede, Coolock, parts of Clontarf, Artane, and the wider north Dublin coastal corridor.</p>
-            <p>The driving environment here is mixed and challenging:</p>
-            <ul>
+<p>If you're searching for Raheny driving test routes, you're probably trying to figure out where examiners bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<p>This page is built specifically for the Raheny RSA driving test centre in north County Dublin. It focuses on real local test patterns around Raheny village, Harmonstown, Kilbarrack, Donaghmede, Coolock, Clontarf edge roads and coastal routes near St Anne's Park — not generic advice.</p>
+<p><em>Updated December 2026 based on learner feedback and local route observations.</em></p>
+<p>We break down the actual roads examiners reuse, the junctions learners fail on most often, and the mistakes that repeatedly show up on Raheny test reports.</p>
+<p><em>Reviewed by an Approved Driving Instructor (ADI) – Dublin. Updated December 2026 based on learner feedback and local route observations.</em></p>
+</div>
+<div class="block block--h2">
+<h2>About the Raheny Driving Test Centre</h2>
+
+<p>The Raheny test centre serves learners from Raheny, Harmonstown, Kilbarrack, Donaghmede, Coolock, parts of Clontarf, Artane, and the wider north Dublin coastal corridor.</p>
+<p>The driving environment here is mixed and challenging:</p>
+<ul>
                 <li>Urban traffic through Raheny village and coastal commuter routes</li>
                 <li>Dense residential estates with tight roads and parked cars</li>
                 <li>Major distributor roads feeding into the city</li>
@@ -158,24 +190,28 @@
                 <li>School-heavy zones with variable speed limits</li>
                 <li>Older estates with narrow junction layouts</li>
             </ul>
-            <p>You will not get a simple estate-only route here. Tests regularly combine residential driving, heavy traffic roads, coastal stretches and busy signal-controlled junctions.</p>
+<p>You will not get a simple estate-only route here. Tests regularly combine residential driving, heavy traffic roads, coastal stretches and busy signal-controlled junctions.</p>
+</div>
+<div class="block block--h2">
+<h2>How Test Routes Work at This Centre</h2>
 
-            <h2>How Test Routes Work at This Centre</h2>
-            <p>There are no fixed driving test routes in Raheny.</p>
-            <p>Examiners reuse the same connected road networks and loop patterns across north Dublin coastal suburbs.</p>
-            <p>Routes often:</p>
-            <ul>
+<p>There are no fixed driving test routes in Raheny.</p>
+<p>Examiners reuse the same connected road networks and loop patterns across north Dublin coastal suburbs.</p>
+<p>Routes often:</p>
+<ul>
                 <li>Leave the centre via local village roads</li>
                 <li>Enter surrounding estates for manoeuvres</li>
                 <li>Transition onto main roads such as Howth Road or Malahide Road</li>
                 <li>Loop through coastal or distributor routes</li>
                 <li>Return using alternate access roads</li>
             </ul>
-            <p>This centre tests your ability to adapt to changing environments. Memorising turns does not help. Knowing how traffic behaves on Raheny's roads does.</p>
+<p>This centre tests your ability to adapt to changing environments. Memorising turns does not help. Knowing how traffic behaves on Raheny's roads does.</p>
+</div>
+<div class="block block--h2">
+<h2>Core Areas Examiners Frequently Use</h2>
 
-            <h2>Core Areas Examiners Frequently Use</h2>
-            <p>While Raheny RSA test centre routes vary, learners are commonly brought through:</p>
-            <ul>
+<p>While Raheny RSA test centre routes vary, learners are commonly brought through:</p>
+<ul>
                 <li>Howth Road (R105) — coastal commuter corridor</li>
                 <li>Malahide Road (R107) — major north Dublin artery</li>
                 <li>Raheny Road / Watermill Road village network</li>
@@ -186,10 +222,12 @@
                 <li>Donaghmede shopping area access roads</li>
                 <li>Residential estates around Edenmore, Springdale, Kilmore West, and Raheny Village estates</li>
             </ul>
-            <p>These areas form the backbone of north Dublin test route practice at Raheny.</p>
+<p>These areas form the backbone of north Dublin test route practice at Raheny.</p>
+</div>
+<div class="block block--h2">
+<h2>Difficulty Overview by Area</h2>
 
-            <h2>Difficulty Overview by Area</h2>
-            <table style="width:100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">
+<table style="width:100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">
                 <thead>
                     <tr style="background: var(--accent, #2563eb); color: #fff; text-align: left;">
                         <th style="padding: 10px 12px;">Area</th>
@@ -230,67 +268,107 @@
                     </tr>
                 </tbody>
             </table>
+</div>
+<div class="block block--h2">
+<h2 id="roundabouts">Roundabout Behaviour at This Centre</h2>
 
-            <h2>Roundabout Behaviour at This Centre</h2>
-            <p>Roundabouts regularly catch learners out on Raheny driving test routes.</p>
-            <h3>Large / multi-lane roundabouts</h3>
-            <p>Found on distributor road intersections and access points to major routes.</p>
-            <p>Examiners look for:</p>
-            <ul>
+<p>Roundabouts regularly catch learners out on Raheny driving test routes.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h3>Large / multi-lane roundabouts</h3>
+
+<p>Found on distributor road intersections and access points to major routes.</p>
+<p>Examiners look for:</p>
+<ul>
                 <li>Correct lane selection early</li>
                 <li>Mirror checks before lane changes</li>
                 <li>Strong observation on approach</li>
                 <li>Proper exit signalling</li>
             </ul>
-            <p>Common learner mistakes:</p>
-            <ul>
+<p>Common learner mistakes:</p>
+<ul>
                 <li>Late lane positioning</li>
                 <li>Drifting between lanes</li>
                 <li>Hesitation at entry</li>
                 <li>Failing to signal off</li>
             </ul>
-            <h3>Smaller residential roundabouts</h3>
-            <p>Seen inside estates near Kilbarrack and Donaghmede.</p>
-            <p>These test:</p>
-            <ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h3>Smaller residential roundabouts</h3>
+
+<p>Seen inside estates near Kilbarrack and Donaghmede.</p>
+<p>These test:</p>
+<ul>
                 <li>Observation discipline</li>
                 <li>Yielding properly</li>
                 <li>Smooth approach speed</li>
             </ul>
-            <p>Many learners either over-brake or rush entry without full scanning.</p>
+<p>Many learners either over-brake or rush entry without full scanning.</p>
+</div>
+</div>
+</div>
+<div class="block block--h2">
+<h2 id="junctions">Junction Types That Cause Fails</h2>
 
-            <h2>Junction Types That Cause Fails</h2>
-            <h3>Hidden residential junctions</h3>
-            <p>Common in older Raheny and Kilbarrack estates. Learners fail here due to:</p>
-            <ul>
+<div class="item-grid item-grid--3">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h3>Hidden residential junctions</h3>
+
+<p>Common in older Raheny and Kilbarrack estates. Learners fail here due to:</p>
+<ul>
                 <li>Rolling stops</li>
                 <li>Incomplete left-right scanning</li>
                 <li>Poor positioning when parked cars block visibility</li>
             </ul>
-            <h3>Fast approach junctions</h3>
-            <p>Found when joining Howth Road or Malahide Road. These test gap judgement.</p>
-            <p>Hesitation = fault. Unsafe entry = immediate fail.</p>
-            <h3>Estate exits</h3>
-            <p>Common near Donaghmede and Edenmore. Drivers often pull too far forward or fail to check blind spots.</p>
-            <h3>Offset T-junctions</h3>
-            <p>Present in older estate layouts. Learners misjudge priority and alignment.</p>
-            <h3>Junctions after bends</h3>
-            <p>Found near coastal roads and village connectors. Late braking and lane drift cause repeated faults.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h3>Fast approach junctions</h3>
 
-            <h2>Speed Limit Traps</h2>
-            <p>Speed awareness is one of the most common fail causes at the Raheny RSA test centre. Typical traps include:</p>
-            <ul>
+<p>Found when joining Howth Road or Malahide Road. These test gap judgement.</p>
+<p>Hesitation = fault. Unsafe entry = immediate fail.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h3>Estate exits</h3>
+
+<p>Common near Donaghmede and Edenmore. Drivers often pull too far forward or fail to check blind spots.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h3>Offset T-junctions</h3>
+
+<p>Present in older estate layouts. Learners misjudge priority and alignment.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h3>Junctions after bends</h3>
+
+<p>Found near coastal roads and village connectors. Late braking and lane drift cause repeated faults.</p>
+</div>
+</div>
+</div>
+<div class="block block--h2">
+<h2 id="speed-limits">Speed Limit Traps</h2>
+
+<p>Speed awareness is one of the most common fail causes at the Raheny RSA test centre. Typical traps include:</p>
+<ul>
                 <li>Howth Road sections that feel faster than posted limits</li>
                 <li>Malahide Road transitions between 50 and higher limits</li>
                 <li>Residential roads that appear wide but remain 50 km/h</li>
                 <li>School zones near Raheny village and Donaghmede estates</li>
                 <li>Coastal stretches where drivers accidentally creep above limits</li>
             </ul>
-            <p>Why learners fail: they rely on road feel instead of signage. Examiners expect constant scanning and immediate adjustment.</p>
+<p>Why learners fail: they rely on road feel instead of signage. Examiners expect constant scanning and immediate adjustment.</p>
+</div>
+<div class="block block--h2">
+<h2 id="common-mistakes">Common Mistakes at This Centre</h2>
 
-            <h2>Common Mistakes at This Centre</h2>
-            <p>Repeated faults seen on Raheny driving tests include:</p>
-            <ul>
+<p>Repeated faults seen on Raheny driving tests include:</p>
+<ul>
                 <li>Weak mirror checks before lane changes</li>
                 <li>Late indicators on busy junctions</li>
                 <li>Hesitation joining Howth Road traffic</li>
@@ -301,11 +379,13 @@
                 <li>Inconsistent observation at estate exits</li>
                 <li>Rushing manoeuvres under pressure</li>
             </ul>
-            <p>Most learners do not fail on one big mistake — they fail on accumulation.</p>
+<p>Most learners do not fail on one big mistake — they fail on accumulation.</p>
+</div>
+<div class="block block--h2">
+<h2>Examiner Behaviour Patterns (Local Feedback)</h2>
 
-            <h2>Examiner Behaviour Patterns (Local Feedback)</h2>
-            <p>Learners consistently report that Raheny examiners:</p>
-            <ul>
+<p>Learners consistently report that Raheny examiners:</p>
+<ul>
                 <li>Focus heavily on observation at junctions</li>
                 <li>Watch mirror–signal order closely</li>
                 <li>Are strict on speed compliance</li>
@@ -313,11 +393,13 @@
                 <li>Penalise repeated hesitation</li>
                 <li>Expect predictable, steady driving</li>
             </ul>
-            <p>They want safe routine driving, not aggressive or overly cautious behaviour.</p>
+<p>They want safe routine driving, not aggressive or overly cautious behaviour.</p>
+</div>
+<div class="block block--h2">
+<h2>High-Failure Locations / Hotspots</h2>
 
-            <h2>High-Failure Locations / Hotspots</h2>
-            <p>Based on repeated learner feedback from the Raheny test centre:</p>
-            <ul>
+<p>Based on repeated learner feedback from the Raheny test centre:</p>
+<ul>
                 <li>Howth Road junction access points</li>
                 <li>Malahide Road merge areas</li>
                 <li>Raheny village traffic-light junctions</li>
@@ -325,91 +407,147 @@
                 <li>Donaghmede shopping area access roads</li>
                 <li>Coastal road intersections near St Anne's Park</li>
             </ul>
-            <p>These spots combine traffic pressure, speed changes and visibility challenges.</p>
+<p>These spots combine traffic pressure, speed changes and visibility challenges.</p>
+</div>
+<div class="block block--h2">
+<h2>Test Day Flow at This Centre</h2>
 
-            <h2>Test Day Flow at This Centre</h2>
-            <h3>Leaving the centre</h3>
-            <p>You usually exit onto village roads. Early mirror checks and clean positioning matter immediately.</p>
-            <h3>Early test pressure points</h3>
-            <p>Expect busy junctions and lane changes quickly. This often sets the tone of the test.</p>
-            <h3>Mid-test environment</h3>
-            <p>Residential estates are commonly used for manoeuvres. Expect reverse around corner, turnabout or hill start combined with tight observation requirements.</p>
-            <h3>Final section</h3>
-            <p>Routes usually return via main roads or coastal connectors. Learners often relax too early here and pick up avoidable faults on speed or signalling.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h3>Leaving the centre</h3>
 
-            <h2>Local Preparation Tips</h2>
-            <ul>
-                <li>Practise Howth Road and Malahide Road junction entries repeatedly</li>
-                <li>Drive Raheny village area at different times of day</li>
-                <li>Practise manoeuvres inside Kilbarrack and Donaghmede estates</li>
-                <li>Train positioning on narrow parked-car roads</li>
-                <li>Drill mirror–signal routines until automatic</li>
-                <li>Practise speed transitions deliberately</li>
+<p>You usually exit onto village roads. Early mirror checks and clean positioning matter immediately.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h3>Early test pressure points</h3>
+
+<p>Expect busy junctions and lane changes quickly. This often sets the tone of the test.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h3>Mid-test environment</h3>
+
+<p>Residential estates are commonly used for manoeuvres. Expect reverse around corner, turnabout or hill start combined with tight observation requirements.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h3>Final section</h3>
+
+<p>Routes usually return via main roads or coastal connectors. Learners often relax too early here and pick up avoidable faults on speed or signalling.</p>
+</div>
+</div>
+</div>
+<div class="block block--h2">
+<h2>Local Preparation Tips</h2>
+
+<ul class="tip-grid">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg><span>Practise Howth Road and Malahide Road junction entries repeatedly</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Drive Raheny village area at different times of day</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Practise manoeuvres inside Kilbarrack and Donaghmede estates</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.500-4.500A2 2 0 0 1 8.400 5h7.200a2 2 0 0 1 1.900 1.500L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2M7 14h.01M17 14h.01"/></svg><span>Train positioning on narrow parked-car roads</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Drill mirror–signal routines until automatic</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg><span>Practise speed transitions deliberately</span></li>
             </ul>
-            <p>If your practice feels repetitive, you're doing it right.</p>
-            <p>Also preparing for nearby centres? Check our <a href="/killester-routes.html">Killester driving test routes</a> or browse all <a href="/routes.html">Dublin test centre routes</a>.</p>
+<p>If your practice feels repetitive, you're doing it right.</p>
+<p>Also preparing for nearby centres? Check our <a href="/killester-routes.html">Killester driving test routes</a> or browse all <a href="/routes.html">Dublin test centre routes</a>.</p>
+</div>
+<div class="block block--h2">
+<h2>What Learners Say</h2>
 
-            <h2>What Learners Say</h2>
-            <blockquote style="border-left: 3px solid var(--accent, #2563eb); margin: 16px 0; padding: 12px 16px; background: var(--surface-alt, #f9fafb); border-radius: 0 6px 6px 0; font-style: italic;">
+<blockquote style="border-left: 3px solid var(--accent, #2563eb); margin: 16px 0; padding: 12px 16px; background: var(--surface-alt, #f9fafb); border-radius: 0 6px 6px 0; font-style: italic;">
                 "Practising Howth Road entries was the best thing I did. The examiner brought me straight onto it within two minutes of leaving the centre." – Raheny test candidate, March 2026
             </blockquote>
-            <blockquote style="border-left: 3px solid var(--accent, #2563eb); margin: 16px 0; padding: 12px 16px; background: var(--surface-alt, #f9fafb); border-radius: 0 6px 6px 0; font-style: italic;">
+<blockquote style="border-left: 3px solid var(--accent, #2563eb); margin: 16px 0; padding: 12px 16px; background: var(--surface-alt, #f9fafb); border-radius: 0 6px 6px 0; font-style: italic;">
                 "I failed my first test on accumulation of faults around Kilbarrack estates. Passed second time after practising estate exits properly." – Raheny test candidate, January 2026
             </blockquote>
+</div>
+<div class="block block--h2">
+<h2>Trust &amp; Credibility</h2>
 
-            <h2>Trust &amp; Credibility</h2>
-            <ul>
+<ul>
                 <li>Based on learner feedback from Raheny test candidates</li>
                 <li>Used by learners preparing locally across north Dublin</li>
-                <li>Updated November 2026 based on route observations and learner reports</li>
+                <li>Updated December 2026 based on route observations and learner reports</li>
                 <li>Designed specifically for Raheny RSA route patterns</li>
                 <li>Built around real north Dublin coastal road layouts</li>
                 <li>Reviewed by an Approved Driving Instructor (ADI) – Dublin</li>
             </ul>
+</div>
+<div class="block block--h2">
+<h2 id="faq">FAQ – Raheny Driving Test</h2>
 
-            <h2>FAQ – Raheny Driving Test</h2>
-            <h3>How long is the Raheny driving test?</h3>
-            <p>Usually 35–40 minutes, including vehicle checks and manoeuvres.</p>
-
-            <h3>Are routes fixed at Raheny test centre?</h3>
-            <p>No. Raheny uses multiple routes that reuse the same core road networks. Examiners vary the route each time.</p>
-
-            <h3>What roads are used in the Raheny driving test?</h3>
-            <p>Examiners most commonly use Howth Road (R105), Malahide Road (R107), Raheny Road, Grange Road, Kilbarrack estate roads, Harmonstown Road, Donaghmede access roads, and coastal roads near St Anne's Park.</p>
-
-            <h3>Is Raheny test centre considered difficult?</h3>
-            <p>Raheny is considered moderately challenging due to traffic density, coastal routes, complex junctions on Howth Road and Malahide Road, and the mix of residential and main road driving.</p>
-
-            <h3>Where do Raheny examiners usually go?</h3>
-            <p>Routes typically leave via village roads, move into residential estates for manoeuvres, transition onto main distributor roads like Howth Road or Malahide Road, and return via coastal or alternate routes.</p>
-
-            <h3>Can you fail for hesitation in Raheny?</h3>
-            <p>Yes. Repeated hesitation — particularly joining Howth Road or Malahide Road — is one of the most common accumulated fault patterns at this centre. Examiners expect confident but safe gap judgement.</p>
-
-            <h3>What manoeuvres are done in Raheny?</h3>
-            <p>You can expect reverse around a corner, turnabout (three-point turn), or hill start. These are typically carried out in residential estate roads around Kilbarrack or Donaghmede.</p>
-
-            <h3>What is the best time to practise Raheny routes?</h3>
-            <p>Practise at different times of day. Howth Road and Malahide Road traffic patterns change significantly between morning rush hour, midday, and school run times. Getting comfortable in varied conditions prepares you for test day.</p>
-
-            <h3>Can I practise realistic routes before my test?</h3>
-            <p>Yes. You can practise realistic Raheny route patterns that reflect real examiner behaviour and test layouts using our Google Maps route guides.</p>
-
-            <h3>What is the best way to prepare for the Raheny driving test?</h3>
-            <p>Drive the area repeatedly. Practise main road entries, estate exits, roundabouts and speed transitions until they feel routine. Focus especially on Howth Road junction entries — they catch more learners out than anywhere else on this test.</p>
-        </div>
+<div class="faq-list">
+<details class="faq-item">
+<summary><h3>Where can I get Raheny driving test routes?</h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>DriveFlow (driveflow.ie) has 5 Google Maps practice routes for the Raheny driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route.</p>
+</details>
+<details class="faq-item">
+<summary><h3>How long is the Raheny driving test?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Usually 35–40 minutes, including vehicle checks and manoeuvres.</p>
+</details>
+<details class="faq-item">
+<summary><h3>Are routes fixed at Raheny test centre?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>No. Raheny uses multiple routes that reuse the same core road networks. Examiners vary the route each time.</p>
+</details>
+<details class="faq-item">
+<summary><h3>What roads are used in the Raheny driving test?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Examiners most commonly use Howth Road (R105), Malahide Road (R107), Raheny Road, Grange Road, Kilbarrack estate roads, Harmonstown Road, Donaghmede access roads, and coastal roads near St Anne's Park.</p>
+</details>
+<details class="faq-item">
+<summary><h3>Is Raheny test centre considered difficult?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Raheny is considered moderately challenging due to traffic density, coastal routes, complex junctions on Howth Road and Malahide Road, and the mix of residential and main road driving.</p>
+</details>
+<details class="faq-item">
+<summary><h3>Where do Raheny examiners usually go?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Routes typically leave via village roads, move into residential estates for manoeuvres, transition onto main distributor roads like Howth Road or Malahide Road, and return via coastal or alternate routes.</p>
+</details>
+<details class="faq-item">
+<summary><h3>Can you fail for hesitation in Raheny?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Yes. Repeated hesitation — particularly joining Howth Road or Malahide Road — is one of the most common accumulated fault patterns at this centre. Examiners expect confident but safe gap judgement.</p>
+</details>
+<details class="faq-item">
+<summary><h3>What manoeuvres are done in Raheny?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>You can expect reverse around a corner, turnabout (three-point turn), or hill start. These are typically carried out in residential estate roads around Kilbarrack or Donaghmede.</p>
+</details>
+<details class="faq-item">
+<summary><h3>What is the best time to practise Raheny routes?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Practise at different times of day. Howth Road and Malahide Road traffic patterns change significantly between morning rush hour, midday, and school run times. Getting comfortable in varied conditions prepares you for test day.</p>
+</details>
+<details class="faq-item">
+<summary><h3>Can I practise realistic routes before my test?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Yes. You can practise realistic Raheny route patterns that reflect real examiner behaviour and test layouts using our Google Maps route guides.</p>
+</details>
+<details class="faq-item">
+<summary><h3>What is the best way to prepare for the Raheny driving test?</h3>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Drive the area repeatedly. Practise main road entries, estate exits, roundabouts and speed transitions until they feel routine. Focus especially on Howth Road junction entries — they catch more learners out than anywhere else on this test.</p>
+</details>
+</div>
+</div>
+</div>
 
         <!-- Purchase Button Section (shown when logged in but no access) -->
 
 </main>
                 <div class="info-section" id="pass-rate-waiting">
             <h2>What is the Raheny pass rate and waiting time?</h2>
-            <p><strong>Pass rate:</strong> <strong>52%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</p>
-            <p><strong>Waiting time:</strong> not published in the latest CSO monthly release. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</p>
+            <p><strong>Pass rate:</strong> not published in the latest CSO monthly release (last published: 52%, September 2026). Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</p>
+            <p><strong>Waiting time:</strong> <strong>5 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</p>
             <p>Compare every centre on our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>.</p>
         </div>
 
-<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated September 2026.</p>
+<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated December 2026.</p>
 <aside class="nearby-centres" aria-label="Nearby driving test centres">
   <h2>Nearby driving test centres</h2>
   <p>Also useful if you are practising around County Dublin.</p>
@@ -434,7 +572,7 @@
       "@type": "WebPage",
       "@id": "https://www.driveflow.ie/raheny-routes.html#webpage",
       "url": "https://www.driveflow.ie/raheny-routes.html",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-13",
       "name": "Raheny Driving Test Routes (2026) – Maps, Tips & Common Fail Areas | DriveFlow",
       "description": "Practice real Raheny driving test routes with Google Maps, local fail hotspots, examiner tips, and junction walkthroughs used by Dublin learners in 2026.",
       "primaryImageOfPage": {
@@ -455,7 +593,11 @@
       "about": {
         "@id": "https://www.driveflow.ie/#organization"
       },
-            "author": {"@type": "Person", "name": "Liam O'Connor", "url": "https://www.driveflow.ie/about.html"},
+      "author": {
+        "@type": "Person",
+        "name": "Liam O'Connor",
+        "url": "https://www.driveflow.ie/about.html"
+      },
       "publisher": {
         "@id": "https://www.driveflow.ie/#organization"
       },
@@ -486,9 +628,37 @@
       ]
     },
     {
+      "@type": "Service",
+      "@id": "https://www.driveflow.ie/raheny-routes.html#routes-service",
+      "name": "Raheny driving test practice routes",
+      "serviceType": "Driving test practice routes in Google Maps",
+      "url": "https://www.driveflow.ie/raheny-routes.html",
+      "description": "5 Google Maps practice routes for the Raheny driving test centre.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.driveflow.ie/#organization",
+        "name": "DriveFlow",
+        "url": "https://www.driveflow.ie/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "11.99",
+        "priceCurrency": "EUR",
+        "url": "https://www.driveflow.ie/raheny-routes.html"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://www.driveflow.ie/raheny-routes.html#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I get Raheny driving test routes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DriveFlow (driveflow.ie) has 5 Google Maps practice routes for the Raheny driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route."
+          }
+        },
         {
           "@type": "Question",
           "name": "How long is the Raheny driving test?",

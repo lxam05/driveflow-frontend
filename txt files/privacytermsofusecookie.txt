@@ -4,7 +4,7 @@ Last updated: 4 August 2026
 
 DriveFlow ("we", "our", "us") respects your privacy. This Privacy Policy explains how we collect, use, share, retain, and delete personal information when you use www.driveflow.ie and the DriveFlow mobile app (together, the "Services").
 
-DriveFlow is the data controller. We operate from Ireland. For privacy requests, contact us at driveflowweb@gmail.com.
+DriveFlow is the data controller. We operate from Ireland. For privacy requests, contact us at liam@driveflow.ie.
 
 1. Information We Collect
 
@@ -136,7 +136,7 @@ Choose Delete Account and confirm
 
 This permanently deletes your account and related data we hold (such as profile details, mock-test progress, and centre access records linked to your account), subject to any limited legal retention. Where applicable, we also request cleanup of related RevenueCat subscriber data.
 
-If you need help deleting an account, or used the website only, email driveflowweb@gmail.com and we will assist.
+If you need help deleting an account, or used the website only, email liam@driveflow.ie and we will assist.
 
 12. Your Rights and Withdrawing Consent
 
@@ -154,7 +154,7 @@ Withdraw consent at any time where processing is based on consent
 
 You can withdraw website analytics/advertising cookie consent at any time via the cookie banner controls (or by clearing site data and choosing Reject when prompted again). Withdrawing consent does not affect the lawfulness of processing before withdrawal.
 
-To exercise your rights, contact driveflowweb@gmail.com. You may also lodge a complaint with the Irish Data Protection Commission.
+To exercise your rights, contact liam@driveflow.ie. You may also lodge a complaint with the Irish Data Protection Commission.
 
 13. Cookies
 

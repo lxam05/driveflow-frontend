@@ -43,1032 +43,219 @@ function gtag_report_conversion(url, transactionId) {
 <title>Driving Test Routes Ireland (2026) — Google Maps Practice | DriveFlow</title>
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
     :root {
-        --bg-main: #fafafa;
-        --bg-main-pattern: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-        --bg-elevated: #f9f9f9;
-        --bg-card: #f9f9f9;
-        --bg-card-soft: #fafafa;
-        --bg-card-smaller: #f5f5f5;
-        --border-subtle: #eee;
-        --border-strong: #ddd;
-        --primary: #1a1a1a;
-        --primary-soft: rgba(26, 26, 26, 0.08);
+        --text: #151515;
+        --muted: #3d3d3a;
+        --line: #e6e6e3;
+        --surface: #fdfdfc;
         --accent: #e6b800;
-        --accent-soft: rgba(230, 184, 0, 0.15);
-        --accent-orange: #f97316;
-        --accent-red: #ef4444;
-        --text-main: #1a1a1a;
-        --text-muted: #666;
-        --text-soft: #555;
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
-        --radius-lg: 22px;
-        --radius-xl: 26px;
-        --blur: 18px;
-        --button-bg: #1a1a1a;
-        --primary-blue: #1a1a1a;
-        --primary-blue-dark: #333;
-        --accent-purple: #e6b800;
-        --text-dark: #1a1a1a;
-        --text-light: #666;
-        --bg-glass: rgba(255, 255, 255, 0.95);
-        --shadow-lg: 0 2px 12px rgba(0, 0, 0, 0.06);
+        --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
     }
-
-    * {
-        box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    html, body { overflow-x: clip; }
     body {
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        background-color: #fafafa;
+        /* no dots behind the writing; they build up through the outer margins */
+        background-image: linear-gradient(90deg, rgba(250, 250, 250, 0) 0, rgba(250, 250, 250, 0.12) calc(max(3rem, 50% - 32rem) * 0.25), rgba(250, 250, 250, 0.4) calc(max(3rem, 50% - 32rem) * 0.5), rgba(250, 250, 250, 0.75) calc(max(3rem, 50% - 32rem) * 0.75), rgba(250, 250, 250, 0.93) calc(max(3rem, 50% - 32rem) * 0.9), #fafafa max(3rem, 50% - 32rem), #fafafa calc(100% - max(3rem, 50% - 32rem)), rgba(250, 250, 250, 0.93) calc(100% - max(3rem, 50% - 32rem) * 0.9), rgba(250, 250, 250, 0.75) calc(100% - max(3rem, 50% - 32rem) * 0.75), rgba(250, 250, 250, 0.4) calc(100% - max(3rem, 50% - 32rem) * 0.5), rgba(250, 250, 250, 0.12) calc(100% - max(3rem, 50% - 32rem) * 0.25), rgba(250, 250, 250, 0) 100%), radial-gradient(circle, rgba(0, 0, 0, 0.16) 1px, transparent 1px);
+        background-size: 100% 100%, 20px 20px;
+        color: var(--text);
+        line-height: 1.5;
         -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
     }
-
-    .routes-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1rem 20px;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .routes-header .logo-link {
-        font-size: 1.5rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: var(--text-main);
-        text-decoration: none;
-    }
-
-    .routes-header .logo-link:hover {
-        color: #444;
-    }
-
-    .routes-header .back-home-btn {
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--text-main);
-        text-decoration: none;
-        padding: 0.5rem 1rem;
-        border-radius: 8px;
-        border: 1px solid var(--border-subtle);
-        background: var(--bg-card);
-        transition: all 0.18s ease;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-    }
-
-    .routes-header .back-home-btn:hover {
-        color: var(--primary);
-        border-color: var(--border-strong);
-        background: var(--bg-card-smaller);
-    }
-
-    .container {
-        max-width: 1400px;
-        margin: 96px auto 40px;
-        padding: 0 20px 40px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        align-items: start;
-    }
-
-    .container-bottom {
-        max-width: 1400px;
-        margin: 0 auto 40px;
-        padding: 0 20px 40px;
-    }
-
-    /* Two independent columns — cards stack vertically with no shared row height */
-    .routes-layout {
-        max-width: 1400px;
-        margin: 0 auto 24px;
-        padding: 0 20px 24px;
-        display: flex;
-        gap: 16px;
-        align-items: flex-start;
-    }
-
-    .routes-column {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    @media (max-width: 1024px) {
-        .routes-layout {
-            flex-direction: column;
-        }
-    }
-
-    @media (max-width: 1024px) {
-        .container {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .page-header {
-        position: relative;
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 40px;
-        margin-bottom: 12px;
-        text-align: center;
-        grid-column: 1 / -1;
-    }
-
-    .page-header h1 {
-        margin: 0 0 12px;
-        color: var(--text-main);
-        font-size: 32px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-
-    .page-header p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 16px;
-    }
-
-    .page-header .get-app-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 16px;
-        padding: 12px 22px;
-        background: var(--primary);
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 15px;
-        border-radius: 8px;
-        transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .page-header .get-app-btn:hover {
-        background: #333;
-        transform: translateY(-1px);
-    }
-
-    .page-header .get-app-btn svg {
-        width: 16px;
-        height: 16px;
-        flex-shrink: 0;
-    }
-
-    .selection-card {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 40px;
-        margin-bottom: 0;
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .selection-card h2 {
-        margin: 0 0 6px;
-        font-size: 22px;
-        font-weight: 700;
-        color: var(--text-main);
-        letter-spacing: -0.01em;
-    }
-
-    .selection-subtitle {
-        margin: 0 0 16px;
-        font-size: 13px;
-        font-weight: 400;
-        color: var(--text-muted);
-        letter-spacing: 0.01em;
-    }
-
-    .search-box {
-        margin-bottom: 24px;
-    }
-
-    .search-input {
-        width: 100%;
-        padding: 14px 16px;
-        border-radius: 8px;
-        border: 1px solid var(--border-subtle);
-        background: #fff;
-        color: var(--text-main);
-        font-size: 15px;
-        font-family: inherit;
-        transition: all 0.2s ease;
-    }
-
-    .search-input:focus {
-        outline: none;
-        border-color: var(--primary);
-        background: #fff;
-    }
-
-    .search-input::placeholder {
-        color: var(--text-muted);
-    }
-
-    .centres-list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        max-height: calc(100vh - 300px);
-        overflow-y: auto;
-        padding-right: 8px;
-    }
-
-    .centres-list::-webkit-scrollbar {
-        width: 8px;
-    }
-
-    .centres-list::-webkit-scrollbar-track {
-        background: rgba(15, 23, 42, 0.3);
-        border-radius: 4px;
-    }
-
-    .centres-list::-webkit-scrollbar-thumb {
-        background: var(--primary);
-        border-radius: 4px;
-    }
-
-    .centres-list::-webkit-scrollbar-thumb:hover {
-        background: var(--accent);
-    }
-
-    .centre-card {
-        padding: 16px 20px;
-        background: rgba(15, 23, 42, 0.4);
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
-        text-align: left;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        display: flex;
-        align-items: center;
-    }
-
-    .centre-card:hover {
-        background: var(--primary-soft);
-        border-color: var(--primary);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
-    }
-
-    .centre-card.selected {
-        background: var(--primary-soft);
-        border-color: var(--primary);
-        box-shadow: 0 0 0 2px var(--primary);
-    }
-
-    .centre-card h3 {
-        margin: 0;
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--text-main);
-    }
-
-    .routes-container {
-        position: sticky;
-        top: 120px;
-    }
-
-    .routes-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: 16px;
-        margin-top: 24px;
-    }
-
-    .route-card {
-        padding: 20px;
-        background: rgba(15, 23, 42, 0.4);
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        text-decoration: none;
-        color: var(--text-main);
-        display: block;
-    }
-
-    .route-card:hover {
-        background: var(--primary-soft);
-        border-color: var(--primary);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
-    }
-
-    .route-card h3 {
-        margin: 0;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--text-main);
-    }
-
-    .btn-back {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 10px 18px;
-        border-radius: 999px;
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 13px;
-        transition: all 0.18s ease-out;
-    }
-
-    .btn-back:hover {
-        transform: translateY(-1px);
-        background: #333;
-    }
-
-    .no-routes {
-        text-align: center;
-        padding: 40px;
-        color: var(--text-muted);
-    }
-
-    .routes-sidebar {
-        position: -webkit-sticky;
-        position: sticky;
-        top: 120px;
-        align-self: start;
-        height: fit-content;
-        max-height: calc(100vh - 140px);
-        overflow-y: auto;
-        will-change: transform;
-    }
-
-    .two-column-container .routes-sidebar {
-        position: static;
-        max-height: none;
-        overflow-y: visible;
-    }
-    
-    /* Ensure the selection-card inside routes-sidebar doesn't interfere */
-    .routes-sidebar .selection-card {
-        margin-bottom: 0;
-        position: relative;
-    }
-
-    @media (max-width: 1024px) {
-        .routes-sidebar {
-            position: static;
-            margin-top: 40px;
-        }
-    }
-
-    /* Paywall Modal - Hidden, redirects to payment.html instead */
-    /* Paywall modal CSS removed - all payment functionality moved to payment.html */
-
-    /* All paywall CSS removed - payment functionality moved to payment.html */
-
-    /* All payment button CSS removed - payment functionality moved to payment.html */
-
-    .license-status.expired {
-        background: rgba(239, 68, 68, 0.1);
-        border-color: rgba(239, 68, 68, 0.3);
-        color: #fecaca;
-    }
-
-    /* Notification Signup Card */
-    .notification-signup-card {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 40px;
-        text-align: center;
-    }
-
-    .notification-signup-card h2 {
-        margin: 0 0 12px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--text-main);
-        letter-spacing: -0.02em;
-    }
-
-    .notification-signup-card p {
-        margin: 0 0 32px;
-        color: var(--text-muted);
-        font-size: 16px;
-        line-height: 1.6;
-    }
-
-    .notification-form {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        max-width: 500px;
-        margin: 0 auto;
-    }
-
-    .notification-form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        text-align: left;
-    }
-
-    .notification-form-group label {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text-main);
-    }
-
-    .notification-input {
-        width: 100%;
-        padding: 14px 16px;
-        border-radius: 8px;
-        border: 1px solid var(--border-subtle);
-        background: rgba(15, 23, 42, 0.6);
-        color: var(--text-main);
-        font-size: 15px;
-        font-family: inherit;
-        transition: all 0.2s ease;
-    }
-
-    .notification-input:focus {
-        outline: none;
-        border-color: var(--primary);
-        background: rgba(15, 23, 42, 0.8);
-    }
-
-    .notification-input::placeholder {
-        color: var(--text-muted);
-    }
-
-    .notification-submit-btn {
-        padding: 14px 32px;
-        background: linear-gradient(120deg, var(--primary), var(--accent));
-        color: var(--bg-main);
-        border: none;
-        border-radius: 999px;
-        font-weight: 700;
-        font-size: 15px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        box-shadow: 0 4px 16px rgba(91, 192, 190, 0.4);
-        margin-top: 8px;
-    }
-
-    .notification-submit-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(91, 192, 190, 0.6);
-    }
-
-    .notification-submit-btn:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-        transform: none;
-    }
-
-    .notification-message {
-        margin-top: 20px;
-        padding: 12px 20px;
-        border-radius: 8px;
-        font-size: 14px;
-    }
-
-    .notification-message.success {
-        background: rgba(34, 197, 94, 0.1);
-        border: 1px solid rgba(34, 197, 94, 0.3);
-        color: #bbf7d0;
-    }
-
-    .notification-message.error {
-        background: rgba(239, 68, 68, 0.1);
-        border: 1px solid rgba(239, 68, 68, 0.3);
-        color: #fecaca;
-    }
-
-    @media (max-width: 768px) {
-        .notification-signup-card {
-            padding: 24px;
-        }
-
-        .notification-signup-card h2 {
-            font-size: 20px;
-        }
-    }
-
-    /* Promotional card for premium routes */
-    .promo-card {
-        grid-column: 1 / -1;
-        border-radius: var(--radius-xl);
-        background: linear-gradient(135deg, rgba(91, 192, 190, 0.15), rgba(111, 255, 233, 0.1));
-        border: 2px solid var(--primary);
-        box-shadow: var(--shadow-card);
-        padding: 32px 40px;
-        margin-bottom: 32px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .promo-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, var(--primary), var(--accent));
-    }
-
-    .promo-card h2 {
-        margin: 0 0 12px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--accent);
-        letter-spacing: -0.02em;
-    }
-
-    .promo-card p {
-        margin: 0 0 20px;
-        font-size: 16px;
-        line-height: 1.6;
-        color: var(--text-main);
-    }
-
-    .promo-card .promo-highlight {
-        color: var(--accent);
-        font-weight: 600;
-    }
-
-    .promo-note {
-        margin-top: 32px;
-        font-size: 13px;
-        color: var(--text-muted);
-    }
-
-    .promo-card .btn-get-access {
-        display: inline-block;
-        padding: 14px 32px;
-        background: linear-gradient(120deg, var(--primary), var(--accent));
-        color: var(--bg-main);
-        border: none;
-        border-radius: 999px;
-        font-weight: 700;
-        font-size: 15px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        box-shadow: 0 4px 16px rgba(91, 192, 190, 0.4);
-        text-decoration: none;
-    }
-
-    .promo-card .btn-get-access:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(91, 192, 190, 0.6);
-    }
-
-    @media (max-width: 768px) {
-        .promo-card {
-            padding: 24px;
-        }
-
-        .promo-card h2 {
-            font-size: 20px;
-        }
-
-        .promo-card p {
-            font-size: 14px;
-        }
-    }
-
-    /* All payment form CSS removed - payment functionality moved to payment.html */
-
-    @media (max-width: 1024px) {
-        .two-column-container {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .why-our-routes {
-            padding: 24px;
-        }
-
-        .why-our-routes h2 {
-            font-size: 24px;
-        }
-
-        .why-our-routes h3 {
-            font-size: 18px;
-        }
-
-        .why-our-routes p,
-        .why-our-routes .route-steps li {
-            font-size: 15px;
-        }
-    }
-
-    /* Why Our Routes Work Section */
-    .why-our-routes {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 40px;
-        margin-top: 0;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .why-our-routes-content {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .why-our-routes-video {
-        width: 100%;
-        margin-top: 0;
-    }
-    
-    /* Add small gap at edges for trust card */
-    .why-our-routes-content .trust-card {
-        margin-left: 8px;
-        margin-right: 8px;
-        width: calc(100% - 16px);
-        display: block;
-    }
-
-    .why-our-routes-video video {
-        width: 100%;
-        height: auto;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--border-subtle);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    }
-
-    .why-our-routes h2 {
-        margin: 0 0 24px;
-        font-size: 28px;
-        font-weight: 800;
-        color: var(--text-main);
-        letter-spacing: -0.02em;
-    }
-
-    .why-our-routes h3 {
-        margin: 32px 0 16px;
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--accent);
-        letter-spacing: -0.01em;
-    }
-
-    .why-our-routes h3:first-of-type {
-        margin-top: 0;
-    }
-
-    .why-our-routes p {
-        margin: 0 0 16px;
-        font-size: 16px;
-        line-height: 1.7;
-        color: var(--text-main);
-    }
-
-    .why-our-routes p:last-child {
-        margin-bottom: 0;
-    }
-
-    .why-our-routes .route-steps {
-        margin-top: 24px;
-        padding-left: 0;
-        list-style: none;
-    }
-
-    .why-our-routes .route-steps li {
-        margin: 16px 0;
-        padding-left: 32px;
-        position: relative;
-        font-size: 16px;
-        line-height: 1.7;
-        color: var(--text-main);
-    }
-
-    .why-our-routes .route-steps li::before {
-        content: '→';
-        position: absolute;
-        left: 0;
-        color: var(--primary);
-        font-weight: 700;
-        font-size: 18px;
-    }
-
-    .why-our-routes ul {
-        margin: 0 0 16px;
-        padding-left: 1.25rem;
-        line-height: 1.7;
-        color: var(--text-main);
-    }
-
-    .why-our-routes ul li {
-        margin-bottom: 0.5rem;
-    }
-
-    .why-our-routes .region-group {
-        margin-bottom: 1rem;
-    }
-
-    .why-our-routes .region-group strong {
-        color: var(--text-main);
-    }
-
-    .why-our-routes .region-group span {
-        color: var(--text-muted);
-        font-size: 15px;
-        line-height: 1.6;
-    }
-
-    .why-our-routes .testimonial {
-        margin: 0 0 16px;
-        padding: 16px 18px;
-        background: var(--bg-card-smaller);
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
-        font-size: 15px;
-        line-height: 1.65;
-        color: var(--text-main);
-        font-style: italic;
-    }
-
-    .why-our-routes .testimonial:last-child {
-        margin-bottom: 0;
-    }
-
-    .routes-faq-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .routes-faq-item {
-        background: var(--bg-card-smaller);
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
-        overflow: hidden;
-    }
-
-    .routes-faq-item summary {
-        list-style: none;
-        cursor: pointer;
-        padding: 1rem 1.25rem;
-        font-size: 15px;
-        font-weight: 600;
-        color: var(--text-main);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-    }
-
-    .routes-faq-item summary::-webkit-details-marker {
-        display: none;
-    }
-
-    .routes-faq-item summary::after {
-        content: "+";
-        font-size: 1.1rem;
-        font-weight: 400;
-        color: var(--text-muted);
-        flex-shrink: 0;
-    }
-
-    .routes-faq-item[open] summary::after {
-        content: "−";
-    }
-
-    .routes-faq-answer {
-        padding: 0 1.25rem 1rem;
-        font-size: 15px;
-        line-height: 1.65;
-        color: var(--text-muted);
-    }
-
-    .routes-cta-btn {
-        display: inline-block;
-        margin-top: 8px;
-        padding: 14px 28px;
-        background: var(--primary);
-        color: #fff;
-        font-size: 16px;
-        font-weight: 600;
-        text-decoration: none;
-        border-radius: 12px;
-        transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .routes-cta-btn:hover {
-        background: var(--primary-blue-dark);
-        transform: translateY(-1px);
-    }
-
-    @media (max-width: 768px) {
-        .why-our-routes {
-            padding: 24px;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        .why-our-routes h2 {
-            font-size: 24px;
-        }
-
-        .why-our-routes h3 {
-            font-size: 18px;
-        }
-
-        .why-our-routes p,
-        .why-our-routes .route-steps li,
-        .why-our-routes ul li {
-            font-size: 15px;
-        }
-
-        .why-our-routes-video {
-            position: static;
-            max-width: 100%;
-        }
-
-        .page-header h1 {
-            font-size: 26px;
-        }
-    }
-
-    .centre-directory {
-        margin-top: 28px;
-        padding: 24px;
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-xl);
-        box-shadow: var(--shadow-card);
-    }
-    .centre-directory h2 {
-        margin: 0 0 8px;
-        font-size: 22px;
-    }
-    .centre-directory > p {
-        margin: 0 0 18px;
-        color: var(--text-muted);
-    }
-    .centre-directory-region {
-        margin-bottom: 18px;
-    }
-    .centre-directory-region h3 {
-        margin: 0 0 8px;
-        font-size: 16px;
-    }
-    .centre-directory-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 14px;
-    }
-    .centre-directory-list a {
-        color: var(--primary);
-        text-decoration: underline;
-        text-underline-offset: 2px;
-        font-size: 14px;
-    }
-    .centre-directory-list a:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    main {
+        max-width: 1120px; margin: 0 auto; padding: 0 4rem;
+    }
+    section { padding: 4.5rem 0; }
+    section + section { border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; margin-bottom: 0.75rem; }
+    .lede { font-size: 1.05rem; color: var(--muted); max-width: 40rem; line-height: 1.65; }
+
+    /* Title and search */
+    .intro { padding: 4rem 0 2rem; text-align: center; }
+    h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; }
+    h1 span { display: block; margin-top: 0.9rem; font-size: clamp(1.1rem, 2.4vw, 1.45rem); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500; color: var(--muted); }
+    .price-line { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
+    .price-line strong { color: var(--text); }
+    #paymentRedirectMessage { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: #fdf6da; border: 1px solid var(--accent); font-weight: 500; }
+    .search { position: relative; max-width: 36rem; margin: 2rem auto 0; }
+    .search svg { position: absolute; left: 1.35rem; top: 50%; width: 1.15rem; height: 1.15rem; transform: translateY(-50%); color: #55554f; pointer-events: none; }
+    .search input {
+        width: 100%; height: 3.6rem; padding: 0 1.5rem 0 3.25rem; border-radius: 999px;
+        border: 1px solid #d4d4d0; background: #fff; font: inherit; font-size: 1rem; color: var(--text);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    }
+    .search input:focus { outline: none; border-color: var(--text); }
+
+    /* Accordions (centre regions and FAQ), matching the home page FAQ */
+    .acc-item { border-bottom: 1px solid var(--line); }
+    .acc-trigger {
+        display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1.15rem 0;
+        border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; text-align: left; color: var(--text); cursor: pointer;
+    }
+    .acc-title { flex: 1; }
+    .acc-trigger:hover .acc-title { text-decoration: underline; text-underline-offset: 4px; }
+    .acc-meta { font-size: 0.85rem; font-weight: 400; color: #55554f; }
+    .chevron { width: 1rem; height: 1rem; flex-shrink: 0; color: #55554f; transition: transform 0.35s var(--ease); }
+    .acc-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .acc-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.35s var(--ease), visibility 0.35s; }
+    .acc-clip { min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
+    .acc-answer { padding-bottom: 1.25rem; color: var(--muted); font-size: 0.95rem; line-height: 1.65; opacity: 0; filter: blur(2px); transition: opacity 0.35s var(--ease), filter 0.35s var(--ease); }
+    .acc-item.open .acc-panel { grid-template-rows: 1fr; visibility: visible; }
+    .acc-item.open .acc-answer { opacity: 1; filter: none; }
+
+    /* Centre directory */
+    .directory { padding-top: 1.5rem; }
+    .region-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+    .region .acc-title { font-weight: 600; }
+    .centre-links { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+    .centre-links a { display: block; padding: 0.4rem 0; color: var(--text); text-decoration: none; }
+    .centre-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .no-match { padding: 1.5rem 0; text-align: center; color: var(--muted); }
+    .compare { margin-top: 1.75rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    .compare a { color: var(--text); text-underline-offset: 3px; }
+
+    /* Why DriveFlow is different */
+    .features { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.75rem; margin-top: 2.5rem; }
+    .features svg { width: 1.75rem; height: 1.75rem; margin-bottom: 0.9rem; }
+    .features h3 { font-size: 0.98rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .features p { font-size: 0.9rem; color: var(--muted); }
+    .how-title { margin-top: 4.5rem; }
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; margin-top: 2rem; }
+    .steps li { position: relative; }
+    .steps li:not(:last-child)::after { content: ''; position: absolute; top: 1.2rem; left: 3.1rem; right: -1.1rem; height: 1px; background: #cfcfca; }
+    .step-num { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: 1rem; border-radius: 50%; background: var(--text); color: #fff; font-weight: 700; }
+    .steps h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.4rem; line-height: 1.35; }
+    .steps p { font-size: 0.92rem; color: var(--muted); }
+    .after-note { margin-top: 2rem; }
+
+    /* Failing / what is included */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .split h2 { font-size: 1.5rem; }
+    .split p { color: var(--muted); line-height: 1.7; }
+    .ticks { list-style: none; margin: 1.25rem 0; }
+    .ticks li { position: relative; padding: 0.6rem 0 0.6rem 1.75rem; border-bottom: 1px solid var(--line); }
+    .ticks li::before { content: ''; position: absolute; left: 0.2rem; top: 1.1rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+
+    /* Testimonials */
+    .voices { text-align: center; }
+    .voices blockquote p { letter-spacing: -0.01em; }
+    .quote-lead { max-width: 46rem; margin: 1.5rem auto 0; }
+    .quote-lead::before { content: '\201C'; display: block; height: 3rem; font: 700 5rem/1 Georgia, serif; color: var(--accent); }
+    .quote-lead p { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.4; font-weight: 600; }
+    .quote-pair { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3rem; border-top: 1px solid var(--line); }
+    .quote-pair blockquote { padding: 2rem 2.5rem 0; font-size: 1.05rem; line-height: 1.65; color: var(--muted); }
+    .quote-pair blockquote + blockquote { border-left: 1px solid var(--line); }
+
+    /* FAQ */
+    .faq { max-width: 768px; margin: 0 auto; }
+
+    /* Closing call to action */
+    .cta { margin: 1rem 0 2rem; padding: 3.5rem 1.5rem; border-radius: 28px; background: var(--text); color: #fff; text-align: center; border: 0; }
+    .cta p { max-width: 36rem; margin: 0 auto; color: #c9c9c5; line-height: 1.65; }
+    .cta .offer { margin-top: 0.75rem; color: var(--accent); font-weight: 600; }
+    .cta a { display: inline-block; margin-top: 1.5rem; padding: 0.9rem 1.6rem; border-radius: 999px; background: #fff; color: var(--text); font-weight: 600; text-decoration: none; }
+    .cta a:hover { background: #eee; }
+    footer { padding: 1rem 1.5rem 3rem; text-align: center; }
+    footer a { color: var(--muted); text-underline-offset: 3px; }
+
+    @media (max-width: 900px) {
+        .features { grid-template-columns: repeat(2, 1fr); }
+        .steps { grid-template-columns: repeat(2, 1fr); }
+        .steps li::after { display: none; }
+        .split { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 700px) {
+        main { padding: 0 1.1rem; }
+        section { padding: 3rem 0; }
+        .intro { padding: 2.5rem 0 1.25rem; }
+        .region-grid, .quote-pair { grid-template-columns: 1fr; }
+        .quote-pair blockquote { padding: 1.5rem 0.5rem 0; }
+        .quote-pair blockquote + blockquote { border-left: 0; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .acc-panel, .acc-answer, .chevron { transition: none; }
+    }
+    @media (max-width: 700px) { body { background-image: none; } }
 </style>
 </head>
 <body>
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 
-<header class="routes-header">
-    <a href="index.html" class="logo-link">Driveflow</a>
-    <a href="index.html" class="back-home-btn"><span aria-hidden="true">←</span> Back to Home</a>
-</header>
 
-<div class="container-bottom" style="margin-top: 96px; padding-bottom: 12px; margin-bottom: 0;">
-    <div class="page-header">
-        <h1>Driving Test Routes Ireland (2026) — Practice with Real Google Maps Navigation</h1>
-        <a class="get-app-btn" href="https://apps.apple.com/app/driveflow-test-prep/id6797528209" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-            </svg>
-            Get the app
-        </a>
-    </div>
-    <div id="paymentRedirectMessage" style="display: none; margin-top: 16px; padding: 20px; border-radius: 12px; background: var(--accent-soft, rgba(230, 184, 0, 0.15)); border: 1px solid var(--accent); color: var(--text-main); font-size: 16px; font-weight: 500;"></div>
-</div>
+<main>
+    <section class="intro">
+        <h1>Driving Test Routes Ireland (2026) <span>Practice with Real Google Maps Navigation</span></h1>
+        <p class="price-line">Full test routes <strong>€11.99</strong> per centre · Instant access · No monthly payments</p>
+        <div id="paymentRedirectMessage" style="display: none;"></div>
+        <div class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="centreSearch" placeholder="Search for your test centre or county" aria-label="Search for your test centre or county" autocomplete="off">
+        </div>
+    </section>
 
-    <div class="routes-layout">
-        <div class="routes-column routes-column-left">
-            <div class="selection-card">
-                <h2>Select Test Centre</h2>
-                <p class="selection-subtitle">Unlock full test routes · Instant access €11.99 (No montly payments)</p>
-                <div class="search-box">
-                    <input type="text" class="search-input" id="centreSearch" placeholder="Search for a test centre..." autocomplete="off">
-                </div>
-                <div class="centres-list" id="centresGrid"></div>
-            </div>
-
-            <div class="why-our-routes">
-                <h2>Why So Many Irish Learners Fail Their Driving Test</h2>
-                <p>The RSA reports that over 50% of Irish learner drivers fail their driving test each year. The most common reasons aren't poor driving — they're poor preparation:</p>
-                <ul>
-                    <li>Unfamiliar junctions and roundabouts</li>
-                    <li>Not knowing which lane to be in</li>
-                    <li>Nerves caused by driving in an unknown area</li>
-                    <li>Hesitation at busy or complex intersections</li>
-                    <li>Incorrect positioning on roads they've never driven before</li>
-                </ul>
-                <p>If you've already driven the test area ten times before your test day, none of these feel like problems. That's what DriveFlow is designed to do.</p>
-            </div>
-
-            <div class="why-our-routes">
-                <h2>What's Included in Every DriveFlow Route</h2>
-                <p>Each DriveFlow route covers the types of roads and situations RSA examiners commonly use during tests:</p>
-                <ul>
-                    <li>Residential estates and speed ramp sections</li>
-                    <li>Major and minor junctions (with and without traffic lights)</li>
-                    <li>Roundabouts — including multi-lane and mini roundabouts</li>
-                    <li>Pedestrian crossings and school zones</li>
-                    <li>Dual carriageways and lane changes</li>
-                    <li>Hill starts and challenging parking areas</li>
-                    <li>Manoeuvre zones for reverse and turnabout</li>
-                    <li>Areas where learners most commonly make mistakes</li>
-                </ul>
-                <p>Routes typically take 25–35 minutes to drive and cover 8–10 kilometres, reflecting the length of an actual RSA driving test.</p>
-            </div>
-
-            <div class="why-our-routes">
-                <h2>Driving Test Routes Available by Test Centre</h2>
-                <p>DriveFlow covers RSA driving test centres across every county in Ireland, including:</p>
-<nav class="centre-directory" aria-label="Driving test centres">
-<h2>All Irish driving test centres</h2>
-<p>Browse every RSA test centre available on DriveFlow. These links open each centre guide.</p>
-<p>Compare centres with our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>, or start with <a href="/guides/best-driving-test-centre-dublin.html">Dublin</a>, <a href="/guides/best-driving-test-centre-cork.html">Cork</a> or <a href="/guides/best-driving-test-centre-galway.html">Galway</a>.</p>
-<section class="centre-directory-region"><h3>Dublin & Greater Dublin</h3>
-<ul class="centre-directory-list">
-<li><a href="/dun-laoghaire-routes.html">Dun Laoghaire driving test routes</a></li>
+    <nav class="directory" aria-label="Driving test centres">
+        <h2 class="sr-only">All Irish driving test centres</h2>
+        <div class="region-grid">
+<div class="region-col">
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-1-t" aria-expanded="false" aria-controls="region-1-p"><span class="acc-title">Dublin & Greater Dublin</span><span class="acc-meta">9 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-1-p" role="region" aria-labelledby="region-1-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
+<li><a href="/dun-laoghaire-routes.html">Dun Laoghaire<span class="sr-only"> driving test routes</span></a></li>
 <li><a href="/finglas-routes.html">Finglas</a></li>
 <li><a href="/killester-routes.html">Killester</a></li>
 <li><a href="/leixlip-routes.html">Leixlip</a></li>
 <li><a href="/mulhuddart-routes.html">Mulhuddart</a></li>
 <li><a href="/naas-routes.html">Naas</a></li>
 <li><a href="/raheny-routes.html">Raheny</a></li>
-<li><a href="/tallaght-routes.html">Tallaght driving test routes</a></li>
+<li><a href="/tallaght-routes.html">Tallaght<span class="sr-only"> driving test routes</span></a></li>
 <li><a href="/wicklow-routes.html">Wicklow</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>Cork</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-2-t" aria-expanded="false" aria-controls="region-2-p"><span class="acc-title">Cork</span><span class="acc-meta">6 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-2-p" role="region" aria-labelledby="region-2-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/ballincollig-routes.html">Ballincollig</a></li>
 <li><a href="/mallow-routes.html">Mallow</a></li>
 <li><a href="/mitchelstown-routes.html">Mitchelstown</a></li>
 <li><a href="/skibbereen-routes.html">Skibbereen</a></li>
 <li><a href="/wilton-routes.html">Wilton</a></li>
 <li><a href="/woodview-routes.html">Woodview</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>Galway</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-3-t" aria-expanded="false" aria-controls="region-3-p"><span class="acc-title">Galway</span><span class="acc-meta">6 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-3-p" role="region" aria-labelledby="region-3-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/carnmore-routes.html">Carnmore</a></li>
 <li><a href="/clifden-routes.html">Clifden</a></li>
 <li><a href="/clybaun-routes.html">Clybaun Galway</a></li>
 <li><a href="/loughrea-routes.html">Loughrea</a></li>
 <li><a href="/tuam-routes.html">Tuam</a></li>
 <li><a href="/westside-routes.html">Westside Galway</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>Limerick & Clare</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-4-t" aria-expanded="false" aria-controls="region-4-p"><span class="acc-title">Limerick & Clare</span><span class="acc-meta">7 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-4-p" role="region" aria-labelledby="region-4-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/ennis-routes.html">Ennis</a></li>
 <li><a href="/kilrush-routes.html">Kilrush</a></li>
 <li><a href="/limerick-castlemungret-routes.html">Limerick – Castlemungret</a></li>
@@ -1076,23 +263,43 @@ function gtag_report_conversion(url, transactionId) {
 <li><a href="/newcastle-west-routes.html">Newcastle West</a></li>
 <li><a href="/newcastle-west-longcourt-house-hotel-routes.html">Newcastle West – Longcourt House Hotel</a></li>
 <li><a href="/shannon-routes.html">Shannon</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>Kerry</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-5-t" aria-expanded="false" aria-controls="region-5-p"><span class="acc-title">Kerry</span><span class="acc-meta">2 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-5-p" role="region" aria-labelledby="region-5-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/killarney-routes.html">Killarney</a></li>
 <li><a href="/tralee-routes.html">Tralee</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>Waterford & Tipperary</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+</div>
+<div class="region-col">
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-6-t" aria-expanded="false" aria-controls="region-6-p"><span class="acc-title">Waterford & Tipperary</span><span class="acc-meta">6 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-6-p" role="region" aria-labelledby="region-6-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/clonmel-routes.html">Clonmel</a></li>
 <li><a href="/dungarvan-routes.html">Dungarvan</a></li>
 <li><a href="/nenagh-routes.html">Nenagh</a></li>
 <li><a href="/thurles-routes.html">Thurles</a></li>
 <li><a href="/tipperary-routes.html">Tipperary</a></li>
 <li><a href="/waterford-routes.html">Waterford</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>Wexford, Carlow & Kilkenny</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-7-t" aria-expanded="false" aria-controls="region-7-p"><span class="acc-title">Wexford, Carlow & Kilkenny</span><span class="acc-meta">7 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-7-p" role="region" aria-labelledby="region-7-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/carlow-routes.html">Carlow</a></li>
 <li><a href="/carlow-talbot-hotel-routes.html">Carlow – Talbot Hotel</a></li>
 <li><a href="/gorey-routes.html">Gorey</a></li>
@@ -1100,27 +307,45 @@ function gtag_report_conversion(url, transactionId) {
 <li><a href="/kilkenny-oloughlin-gaels-routes.html">Kilkenny – O'Loughlin Gaels</a></li>
 <li><a href="/portlaoise-routes.html">Portlaoise</a></li>
 <li><a href="/wexford-routes.html">Wexford</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>Midlands</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-8-t" aria-expanded="false" aria-controls="region-8-p"><span class="acc-title">Midlands</span><span class="acc-meta">6 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-8-p" role="region" aria-labelledby="region-8-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/athlone-routes.html">Athlone</a></li>
 <li><a href="/birr-county-arms-hotel-routes.html">Birr – County Arms Hotel</a></li>
 <li><a href="/longford-routes.html">Longford</a></li>
 <li><a href="/mullingar-routes.html">Mullingar</a></li>
 <li><a href="/roscommon-routes.html">Roscommon</a></li>
 <li><a href="/tullamore-routes.html">Tullamore</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>North East</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-9-t" aria-expanded="false" aria-controls="region-9-p"><span class="acc-title">North East</span><span class="acc-meta">6 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-9-p" role="region" aria-labelledby="region-9-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/cavan-routes.html">Cavan</a></li>
 <li><a href="/drogheda-routes.html">Drogheda</a></li>
 <li><a href="/dundalk-routes.html">Dundalk</a></li>
 <li><a href="/maple-house-routes.html">Maple House</a></li>
 <li><a href="/monaghan-routes.html">Monaghan</a></li>
 <li><a href="/navan-routes.html">Navan</a></li>
-</ul></section>
-<section class="centre-directory-region"><h3>North West</h3>
-<ul class="centre-directory-list">
+</ul>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item region">
+    <h3><button type="button" class="acc-trigger" id="region-10-t" aria-expanded="false" aria-controls="region-10-p"><span class="acc-title">North West</span><span class="acc-meta">7 centres</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="region-10-p" role="region" aria-labelledby="region-10-t">
+        <div class="acc-clip"><div class="acc-answer">
+<ul class="centre-links">
 <li><a href="/ballina-routes.html">Ballina</a></li>
 <li><a href="/buncrana-routes.html">Buncrana</a></li>
 <li><a href="/carrick-on-shannon-routes.html">Carrick-on-Shannon</a></li>
@@ -1128,102 +353,157 @@ function gtag_report_conversion(url, transactionId) {
 <li><a href="/donegal-routes.html">Donegal</a></li>
 <li><a href="/letterkenny-routes.html">Letterkenny</a></li>
 <li><a href="/sligo-routes.html">Sligo</a></li>
-</ul></section>
-</nav>
-                <p style="margin-top: 16px; font-weight: 600;">Or search your local driving test centre in the selector above.</p>
-            </div>
-
-            <div class="why-our-routes" style="text-align: center;">
-                <h2>Start Practicing Your Driving Test Routes Today</h2>
-                <p>Choose your test centre, unlock your routes, and drive the roads before your test day. With DriveFlow, the roads won't feel unknown — they'll feel like home.</p>
-                <p style="font-weight: 600; color: var(--accent);">Any purchase after your first is 50% off.</p>
-                <a href="#centreSearch" class="routes-cta-btn">Search your test centre and get instant access →</a>
-            </div>
-        </div>
-
-        <div class="routes-column routes-column-right">
-            <div class="why-our-routes">
-                <div class="why-our-routes-content">
-                    <h2>Why DriveFlow Is Different</h2>
-                    <ul>
-                        <li>Live GPS tracking — always know exactly where you are on the route</li>
-                        <li>Voice navigation — no need to glance at your screen</li>
-                        <li>Automatic rerouting — if you miss a turn, it adjusts</li>
-                        <li>Real-time traffic — practice in actual conditions</li>
-                        <li>Works on any phone — iPhone or Android, no extra app required</li>
-                    </ul>
-                    <p>You simply choose your test centre, open the route on your phone, and start driving. It's that straightforward.</p>
-
-                    <h3>How DriveFlow Works</h3>
-                    <ul class="route-steps">
-                        <li><strong>Step 1 — Choose Your Test Centre</strong><br>Select your RSA driving test centre from anywhere in Ireland.</li>
-                        <li><strong>Step 2 — Unlock Your Routes</strong><br>Get instant access immediately after purchase. Any purchase after your first is 50% off.</li>
-                        <li><strong>Step 3 — Open the Route</strong><br>Each route opens directly in Google Maps — no setup, no downloads, no complications.</li>
-                        <li><strong>Step 4 — Practice Until It Feels Natural</strong><br>Drive the routes repeatedly. Learn the junctions. Know the roundabouts. Arrive on test day feeling at home on those roads.</li>
-                    </ul>
-                    <p>Access lasts over 90 days, giving you plenty of time to practice as often as you need.</p>
-                </div>
-                <div class="why-our-routes-video">
-                    <video controls autoplay muted loop playsinline class="route-video">
-                        <source src="screenrecording.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-            </div>
-
-            <div class="why-our-routes">
-                <h2>Frequently Asked Questions</h2>
-                <div class="routes-faq-list">
-                    <details class="routes-faq-item">
-                        <summary>Are these the exact routes my examiner will use?</summary>
-                        <p class="routes-faq-answer">No company can guarantee the exact route chosen on the day — examiners have some flexibility. However, DriveFlow routes are based on the roads, junctions, estates and patterns commonly used at each RSA test centre. Practicing these routes means you'll be familiar with the area regardless of the variation chosen.</p>
-                    </details>
-                    <details class="routes-faq-item">
-                        <summary>Do I need to download an app?</summary>
-                        <p class="routes-faq-answer">No. Everything works directly in your browser. Routes open straight in Google Maps, which is already on your phone.</p>
-                    </details>
-                    <details class="routes-faq-item">
-                        <summary>Does it work on iPhone and Android?</summary>
-                        <p class="routes-faq-answer">Yes. DriveFlow works on both iPhone and Android. If you have Google Maps installed (which most people do), you're ready to go.</p>
-                    </details>
-                    <details class="routes-faq-item">
-                        <summary>How long do I have access?</summary>
-                        <p class="routes-faq-answer">You get access for over 90 days after purchase — plenty of time to practice your routes repeatedly before test day.</p>
-                    </details>
-                    <details class="routes-faq-item">
-                        <summary>How much does it cost?</summary>
-                        <p class="routes-faq-answer">Each test centre is available to purchase individually for €11.99. Any purchase after your first is 50% off, so adding a second or third centre is very affordable.</p>
-                    </details>
-                    <details class="routes-faq-item">
-                        <summary>Can I practice the routes more than once?</summary>
-                        <p class="routes-faq-answer">Yes — unlimited practice during your access period. The more times you drive a route, the more natural it feels.</p>
-                    </details>
-                    <details class="routes-faq-item">
-                        <summary>Are the routes kept up to date?</summary>
-                        <p class="routes-faq-answer">Yes. Routes are reviewed and updated regularly to reflect any changes in road layout, new road markings, or test centre adjustments.</p>
-                    </details>
-                    <details class="routes-faq-item">
-                        <summary>Can practicing routes actually help me pass?</summary>
-                        <p class="routes-faq-answer">Yes. Familiarity with the test area reduces nerves, improves your positioning and observation, and lets you focus on driving rather than navigation. These are the exact areas where most Irish learners lose marks.</p>
-                    </details>
-                </div>
-            </div>
-
-            <div class="why-our-routes">
-                <h2>What Learner Drivers Say</h2>
-                <p class="testimonial">"I practiced the Naas routes four times before my test. Every junction felt familiar and I passed first time."</p>
-                <p class="testimonial">"The Google Maps navigation makes it so easy — it's just like using maps normally. No fiddling around trying to follow a PDF."</p>
-                <p class="testimonial">"I'd tried another route app but it was hard to follow while driving. DriveFlow is completely different — it just works."</p>
-            </div>
-        </div>
+</ul>
+        </div></div>
     </div>
+</div>
+</div>
+        </div>
+        <p class="no-match" id="noMatch" role="status" hidden>No test centre matches that search.</p>
+        <p class="compare">Compare centres with our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>, or start with <a href="/guides/best-driving-test-centre-dublin.html">Dublin</a>, <a href="/guides/best-driving-test-centre-cork.html">Cork</a> or <a href="/guides/best-driving-test-centre-galway.html">Galway</a>.</p>
+    </nav>
 
-    <!-- Back to Home Button -->
-    <div class="container-bottom" style="text-align: center; padding-top: 0;">
-        <a href="index.html" class="btn-back" id="backToHome">← Back to Home</a>
+    <section>
+        <h2>Why DriveFlow Is Different</h2>
+        <p class="lede">You simply choose your test centre, open the route on your phone, and start driving. It's that straightforward.</p>
+        <ul class="features">
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><h3>Live GPS tracking</h3><p>Always know exactly where you are on the route.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><h3>Voice navigation</h3><p>No need to glance at your screen.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><h3>Automatic rerouting</h3><p>If you miss a turn, it adjusts.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Real-time traffic</h3><p>Practise in actual conditions.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Works on any phone</h3><p>iPhone or Android, no extra app required.</p></li>
+        </ul>
+
+        <h2 class="how-title">How DriveFlow Works</h2>
+        <ol class="steps">
+<li><span class="step-num">1</span><h3>Choose Your Test Centre</h3><p>Select your RSA driving test centre from anywhere in Ireland.</p></li>
+<li><span class="step-num">2</span><h3>Unlock Your Routes</h3><p>Get instant access immediately after purchase. Any purchase after your first is 50% off.</p></li>
+<li><span class="step-num">3</span><h3>Open the Route</h3><p>Each route opens directly in Google Maps — no setup, no downloads, no complications.</p></li>
+<li><span class="step-num">4</span><h3>Practice Until It Feels Natural</h3><p>Drive the routes repeatedly. Learn the junctions. Know the roundabouts. Arrive on test day feeling at home on those roads.</p></li>
+        </ol>
+        <p class="lede after-note">Access lasts over 90 days, giving you plenty of time to practice as often as you need.</p>
+    </section>
+
+    <section class="split">
+        <div>
+            <h2>Why So Many Irish Learners Fail Their Driving Test</h2>
+            <p>CSO figures show that 48% of Irish car driving tests were failed in November 2026. The most common reasons aren't poor driving — they're poor preparation:</p>
+            <ul class="ticks">
+<li>Unfamiliar junctions and roundabouts</li>
+<li>Not knowing which lane to be in</li>
+<li>Nerves caused by driving in an unknown area</li>
+<li>Hesitation at busy or complex intersections</li>
+<li>Incorrect positioning on roads they've never driven before</li>
+            </ul>
+            <p>If you've already driven the test area ten times before your test day, none of these feel like problems. That's what DriveFlow is designed to do.</p>
+        </div>
+        <div>
+            <h2>What's Included in Every DriveFlow Route</h2>
+            <p>Each DriveFlow route covers the types of roads and situations RSA examiners commonly use during tests:</p>
+            <ul class="ticks">
+<li>Residential estates and speed ramp sections</li>
+<li>Major and minor junctions (with and without traffic lights)</li>
+<li>Roundabouts — including multi-lane and mini roundabouts</li>
+<li>Pedestrian crossings and school zones</li>
+<li>Dual carriageways and lane changes</li>
+<li>Hill starts and challenging parking areas</li>
+<li>Manoeuvre zones for reverse and turnabout</li>
+<li>Areas where learners most commonly make mistakes</li>
+            </ul>
+            <p>Routes typically take 25–35 minutes to drive and cover 8–10 kilometres, reflecting the length of an actual RSA driving test.</p>
+        </div>
+    </section>
+
+    <section class="voices">
+        <h2>What Learner Drivers Say</h2>
+        <blockquote class="quote-lead"><p>I practiced the Naas routes four times before my test. Every junction felt familiar and I passed first time.</p></blockquote>
+        <div class="quote-pair">
+            <blockquote><p>“The Google Maps navigation makes it so easy — it's just like using maps normally. No fiddling around trying to follow a PDF.”</p></blockquote>
+            <blockquote><p>“I'd tried another route app but it was hard to follow while driving. DriveFlow is completely different — it just works.”</p></blockquote>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="faq">
+            <h2>Frequently Asked Questions</h2>
+<div class="acc-item">
+    <h3><button type="button" class="acc-trigger" id="faq-1-t" aria-expanded="false" aria-controls="faq-1-p"><span class="acc-title">Are these the exact routes my examiner will use?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="faq-1-p" role="region" aria-labelledby="faq-1-t">
+        <div class="acc-clip"><div class="acc-answer">
+<p>No company can guarantee the exact route chosen on the day — examiners have some flexibility. However, DriveFlow routes are based on the roads, junctions, estates and patterns commonly used at each RSA test centre. Practicing these routes means you'll be familiar with the area regardless of the variation chosen.</p>
+        </div></div>
     </div>
+</div>
+<div class="acc-item">
+    <h3><button type="button" class="acc-trigger" id="faq-2-t" aria-expanded="false" aria-controls="faq-2-p"><span class="acc-title">Do I need to download an app?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="faq-2-p" role="region" aria-labelledby="faq-2-t">
+        <div class="acc-clip"><div class="acc-answer">
+<p>No. Everything works directly in your browser. Routes open straight in Google Maps, which is already on your phone.</p>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item">
+    <h3><button type="button" class="acc-trigger" id="faq-3-t" aria-expanded="false" aria-controls="faq-3-p"><span class="acc-title">Does it work on iPhone and Android?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="faq-3-p" role="region" aria-labelledby="faq-3-t">
+        <div class="acc-clip"><div class="acc-answer">
+<p>Yes. DriveFlow works on both iPhone and Android. If you have Google Maps installed (which most people do), you're ready to go.</p>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item">
+    <h3><button type="button" class="acc-trigger" id="faq-4-t" aria-expanded="false" aria-controls="faq-4-p"><span class="acc-title">How long do I have access?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="faq-4-p" role="region" aria-labelledby="faq-4-t">
+        <div class="acc-clip"><div class="acc-answer">
+<p>You get access for over 90 days after purchase — plenty of time to practice your routes repeatedly before test day.</p>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item">
+    <h3><button type="button" class="acc-trigger" id="faq-5-t" aria-expanded="false" aria-controls="faq-5-p"><span class="acc-title">How much does it cost?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="faq-5-p" role="region" aria-labelledby="faq-5-t">
+        <div class="acc-clip"><div class="acc-answer">
+<p>Each test centre is available to purchase individually for €11.99. Any purchase after your first is 50% off, so adding a second or third centre is very affordable.</p>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item">
+    <h3><button type="button" class="acc-trigger" id="faq-6-t" aria-expanded="false" aria-controls="faq-6-p"><span class="acc-title">Can I practice the routes more than once?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="faq-6-p" role="region" aria-labelledby="faq-6-t">
+        <div class="acc-clip"><div class="acc-answer">
+<p>Yes — unlimited practice during your access period. The more times you drive a route, the more natural it feels.</p>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item">
+    <h3><button type="button" class="acc-trigger" id="faq-7-t" aria-expanded="false" aria-controls="faq-7-p"><span class="acc-title">Are the routes kept up to date?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="faq-7-p" role="region" aria-labelledby="faq-7-t">
+        <div class="acc-clip"><div class="acc-answer">
+<p>Yes. Routes are reviewed and updated regularly to reflect any changes in road layout, new road markings, or test centre adjustments.</p>
+        </div></div>
+    </div>
+</div>
+<div class="acc-item">
+    <h3><button type="button" class="acc-trigger" id="faq-8-t" aria-expanded="false" aria-controls="faq-8-p"><span class="acc-title">Can practicing routes actually help me pass?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+    <div class="acc-panel" id="faq-8-p" role="region" aria-labelledby="faq-8-t">
+        <div class="acc-clip"><div class="acc-answer">
+<p>Yes. Familiarity with the test area reduces nerves, improves your positioning and observation, and lets you focus on driving rather than navigation. These are the exact areas where most Irish learners lose marks.</p>
+        </div></div>
+    </div>
+</div>
+        </div>
+    </section>
 
-<!-- Paywall Modal - REMOVED: All payment functionality moved to payment.html -->
+    <section class="cta">
+        <h2>Start Practicing Your Driving Test Routes Today</h2>
+        <p>Choose your test centre, unlock your routes, and drive the roads before your test day. With DriveFlow, the roads won't feel unknown — they'll feel like home.</p>
+        <p class="offer">Any purchase after your first is 50% off.</p>
+        <a href="#centreSearch">Search your test centre and get instant access →</a>
+    </section>
+</main>
+
+<footer>
+    <a href="index.html" id="backToHome">← Back to Home</a>
+</footer>
 
 <script>
     const API_URL = location.hostname === "localhost" || location.hostname === "127.0.0.1"
@@ -1499,389 +779,50 @@ function gtag_report_conversion(url, transactionId) {
         }
     });
 
-    // Test centres data - sorted alphabetically
-    const testCentres = [
-        { name: "Athlone", routes: 5 },
-        { name: "Ballina", routes: 5 },
-        { name: "Ballincollig", routes: 7 },
-        { name: "Birr – County Arms Hotel", routes: 0 },
-        { name: "Buncrana", routes: 5 },
-        { name: "Carlow", routes: 5 },
-        { name: "Carlow – Talbot Hotel", routes: 0 },
-        { name: "Carnmore", routes: 5 },
-        { name: "Carrick-on-Shannon", routes: 0 },
-        { name: "Castlebar", routes: 5 },
-        { name: "Cavan", routes: 6 },
-        { name: "Clifden", routes: 5 },
-        { name: "Clonmel", routes: 5 },
-        { name: "Clybaun", displayName: "Clybaun Galway", routes: 5 },
-        { name: "Donegal", routes: 5 },
-        { name: "Dun Laoghaire", routes: 7 },
-        { name: "Dundalk", routes: 2 },
-        { name: "Drogheda", routes: 5 },
-        { name: "Dungarvan", routes: 5 },
-        { name: "Ennis", routes: 5 },
-        { name: "Finglas", routes: 7 },
-        { name: "Gorey", routes: 4 },
-        { name: "Kilkenny – Government Buildings", routes: 0 },
-        { name: "Kilkenny – O'Loughlin Gaels", routes: 5 },
-        { name: "Killarney", routes: 0 },
-        { name: "Killester", routes: 5 },
-        { name: "Kilrush", routes: 0 },
-        { name: "Leixlip", routes: 5 },
-        { name: "Letterkenny", routes: 5 },
-        { name: "Limerick – Castlemungret", routes: 0 },
-        { name: "Longford", routes: 0 },
-        { name: "Loughrea", routes: 5 },
-        { name: "Maldron Hotel", routes: 0 },
-        { name: "Mallow", routes: 5 },
-        { name: "Maple House", routes: 0 },
-        { name: "Mitchelstown", routes: 6 },
-        { name: "Monaghan", routes: 5 },
-        { name: "Mulhuddart", routes: 5 },
-        { name: "Mullingar", routes: 5 },
-        { name: "Naas", routes: 7 },
-        { name: "Navan", routes: 6 },
-        { name: "Nenagh", routes: 7 },
-        { name: "Newcastle West", routes: 5 },
-        { name: "Portlaoise", routes: 0 },
-        { name: "Raheny", routes: 5 },
-        { name: "Roscommon", routes: 5 },
-        { name: "Shannon", routes: 0 },
-        { name: "Skibbereen", routes: 0 },
-        { name: "Sligo", routes: 0 },
-        { name: "Tallaght", routes: 7 },
-        { name: "Thurles", routes: 0 },
-        { name: "Tipperary", routes: 5 },
-        { name: "Tralee", routes: 7 },
-        { name: "Tuam", routes: 5 },
-        { name: "Tullamore", routes: 0 },
-        { name: "Waterford", routes: 7 },
-        { name: "Westside", displayName: "Westside Galway", routes: 7 },
-        { name: "Wexford", routes: 7 },
-        { name: "Wicklow", routes: 7 },
-        { name: "Wilton", routes: 6 },
-        { name: "Woodview", routes: 6 },
-    ];
 
-    let selectedCentre = null;
 
-    // Initialize centre cards
-    function initCentres() {
-        const centresGrid = document.getElementById('centresGrid');
-        const searchInput = document.getElementById('centreSearch');
-        
-        // Render all centres
-        renderCentres();
-        
-        // Filter centres on search
-        searchInput.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase();
-            const cards = centresGrid.querySelectorAll('.centre-card');
-            
-            cards.forEach(card => {
-                const text = card.textContent.toLowerCase();
-                card.style.display = text.includes(searchTerm) ? 'flex' : 'none';
+    // Accordions: opening one item closes the others in the same group
+    function setOpen(item, open) {
+        item.classList.toggle('open', open);
+        item.querySelector('.acc-trigger').setAttribute('aria-expanded', open);
+    }
+    document.querySelectorAll('.directory, .faq').forEach(group => {
+        const items = group.querySelectorAll('.acc-item');
+        items.forEach(item => {
+            item.querySelector('.acc-trigger').addEventListener('click', () => {
+                const opening = !item.classList.contains('open');
+                items.forEach(other => setOpen(other, other === item && opening));
             });
         });
-    }
+    });
 
-    // Render centre cards
-    function renderCentres() {
-        const centresGrid = document.getElementById('centresGrid');
-        centresGrid.innerHTML = '';
-        
-        testCentres.forEach(centre => {
-            const card = document.createElement('div');
-            card.className = 'centre-card';
-            const centreLabel = centre.displayName || centre.name;
-            card.innerHTML = `<h3>${centreLabel}</h3>`;
-            card.addEventListener('click', () => {
-                selectCentre(centre);
-                // Update selected state
-                document.querySelectorAll('.centre-card').forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
+    // Search: show matching centres and open their regions. A region name shows all of its centres.
+    const searchInput = document.getElementById('centreSearch');
+    function filterCentres() {
+        const term = searchInput.value.trim().toLowerCase();
+        let found = false;
+        document.querySelectorAll('.region').forEach(region => {
+            const regionMatch = region.querySelector('.acc-title').textContent.toLowerCase().includes(term);
+            let visible = false;
+            region.querySelectorAll('.centre-links li').forEach(li => {
+                const show = regionMatch || li.firstElementChild.firstChild.textContent.toLowerCase().includes(term);
+                li.hidden = !show;
+                visible = visible || show;
             });
-            centresGrid.appendChild(card);
+            region.hidden = !visible;
+            setOpen(region, term !== '' && visible);
+            found = found || visible;
         });
+        document.getElementById('noMatch').hidden = found;
     }
-
-    // Select a test centre
-    async function selectCentre(centre) {
-        // Always allow navigation to the centre page
-        // Special handling for Naas, Tallaght, and Dun Laoghaire - redirect to dedicated pages
-        if (centre.name === "Naas") {
-            window.location.href = 'naas-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Navan") {
-            window.location.href = 'navan-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Nenagh") {
-            window.location.href = 'nenagh-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Tallaght") {
-            window.location.href = 'tallaght-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Dun Laoghaire") {
-            window.location.href = 'dun-laoghaire-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Wexford") {
-            window.location.href = 'wexford-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Wicklow") {
-            window.location.href = 'wicklow-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Tralee") {
-            window.location.href = 'tralee-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Waterford") {
-            window.location.href = 'waterford-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Wilton") {
-            window.location.href = 'wilton-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Finglas") {
-            window.location.href = 'finglas-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Raheny") {
-            window.location.href = 'raheny-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Mulhuddart") {
-            window.location.href = 'mulhuddart-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Mitchelstown") {
-            window.location.href = 'mitchelstown-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Woodview") {
-            window.location.href = 'woodview-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Cavan") {
-            window.location.href = 'cavan-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Westside") {
-            window.location.href = 'westside-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Loughrea") {
-            window.location.href = 'loughrea-routes.html';
-            return;
-        }
-        
-        if (centre.name === "Ballincollig") {
-            window.location.href = 'ballincollig-routes.html';
-            return;
-        }
-        
-        // New centres - routes being updated
-        if (centre.name === "Athlone") {
-            window.location.href = 'athlone-routes.html';
-            return;
-        }
-        if (centre.name === "Ballina") {
-            window.location.href = 'ballina-routes.html';
-            return;
-        }
-        if (centre.name === "Birr – County Arms Hotel") {
-            window.location.href = 'birr-county-arms-hotel-routes.html';
-            return;
-        }
-        if (centre.name === "Buncrana") {
-            window.location.href = 'buncrana-routes.html';
-            return;
-        }
-        if (centre.name === "Carlow") {
-            window.location.href = 'carlow-routes.html';
-            return;
-        }
-        if (centre.name === "Carlow – Talbot Hotel") {
-            window.location.href = 'carlow-talbot-hotel-routes.html';
-            return;
-        }
-        if (centre.name === "Carnmore") {
-            window.location.href = 'carnmore-routes.html';
-            return;
-        }
-        if (centre.name === "Carrick-on-Shannon") {
-            window.location.href = 'carrick-on-shannon-routes.html';
-            return;
-        }
-        if (centre.name === "Castlebar") {
-            window.location.href = 'castlebar-routes.html';
-            return;
-        }
-        if (centre.name === "Clifden") {
-            window.location.href = 'clifden-routes.html';
-            return;
-        }
-        if (centre.name === "Clonmel") {
-            window.location.href = 'clonmel-routes.html';
-            return;
-        }
-        if (centre.name === "Clybaun") {
-            window.location.href = 'clybaun-routes.html';
-            return;
-        }
-        if (centre.name === "Donegal") {
-            window.location.href = 'donegal-routes.html';
-            return;
-        }
-        if (centre.name === "Dundalk") {
-            window.location.href = 'dundalk-routes.html';
-            return;
-        }
-        if (centre.name === "Drogheda") {
-            window.location.href = 'drogheda-routes.html';
-            return;
-        }
-        if (centre.name === "Dungarvan") {
-            window.location.href = 'dungarvan-routes.html';
-            return;
-        }
-        if (centre.name === "Ennis") {
-            window.location.href = 'ennis-routes.html';
-            return;
-        }
-        if (centre.name === "Gorey") {
-            window.location.href = 'gorey-routes.html';
-            return;
-        }
-        if (centre.name === "Kilkenny – Government Buildings") {
-            window.location.href = 'kilkenny-government-buildings-routes.html';
-            return;
-        }
-        if (centre.name === "Kilkenny – O'Loughlin Gaels") {
-            window.location.href = 'kilkenny-oloughlin-gaels-routes.html';
-            return;
-        }
-        if (centre.name === "Killarney") {
-            window.location.href = 'killarney-routes.html';
-            return;
-        }
-        if (centre.name === "Killester") {
-            window.location.href = 'killester-routes.html';
-            return;
-        }
-        if (centre.name === "Kilrush") {
-            window.location.href = 'kilrush-routes.html';
-            return;
-        }
-        if (centre.name === "Leixlip") {
-            window.location.href = 'leixlip-routes.html';
-            return;
-        }
-        if (centre.name === "Letterkenny") {
-            window.location.href = 'letterkenny-routes.html';
-            return;
-        }
-        if (centre.name === "Limerick – Castlemungret") {
-            window.location.href = 'limerick-castlemungret-routes.html';
-            return;
-        }
-        if (centre.name === "Longford") {
-            window.location.href = 'longford-routes.html';
-            return;
-        }
-        if (centre.name === "Maldron Hotel") {
-            window.location.href = 'maldron-hotel-routes.html';
-            return;
-        }
-        if (centre.name === "Mallow") {
-            window.location.href = 'mallow-routes.html';
-            return;
-        }
-        if (centre.name === "Maple House") {
-            window.location.href = 'maple-house-routes.html';
-            return;
-        }
-        if (centre.name === "Monaghan") {
-            window.location.href = 'monaghan-routes.html';
-            return;
-        }
-        if (centre.name === "Mullingar") {
-            window.location.href = 'mullingar-routes.html';
-            return;
-        }
-        if (centre.name === "Newcastle West") {
-            window.location.href = 'newcastle-west-routes.html';
-            return;
-        }
-        if (centre.name === "Portlaoise") {
-            window.location.href = 'portlaoise-routes.html';
-            return;
-        }
-        if (centre.name === "Roscommon") {
-            window.location.href = 'roscommon-routes.html';
-            return;
-        }
-        if (centre.name === "Shannon") {
-            window.location.href = 'shannon-routes.html';
-            return;
-        }
-        if (centre.name === "Skibbereen") {
-            window.location.href = 'skibbereen-routes.html';
-            return;
-        }
-        if (centre.name === "Sligo") {
-            window.location.href = 'sligo-routes.html';
-            return;
-        }
-        if (centre.name === "Thurles") {
-            window.location.href = 'thurles-routes.html';
-            return;
-        }
-        if (centre.name === "Tipperary") {
-            window.location.href = 'tipperary-routes.html';
-            return;
-        }
-        if (centre.name === "Tuam") {
-            window.location.href = 'tuam-routes.html';
-            return;
-        }
-        if (centre.name === "Tullamore") {
-            window.location.href = 'tullamore-routes.html';
-            return;
-        }
-        
-        // All centres redirect to their dedicated pages
-        // If a centre doesn't have a redirect, it means it's not available yet
-    }
-
-
-    // Initialize
-    initCentres();
+    searchInput.addEventListener('input', filterCentres);
+    // Enter opens the first match
+    searchInput.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || !searchInput.value.trim()) return;
+        const first = document.querySelector('.region:not([hidden]) li:not([hidden]) a');
+        if (first) window.location.href = first.getAttribute('href');
+    });
+    filterCentres();
 
 
     // All payment-related actions now redirect to payment.html

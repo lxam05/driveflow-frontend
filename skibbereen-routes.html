@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://www.driveflow.ie/backgroundForWeb.jpg">
 <title>Skibbereen Driving Test Routes – Maps &amp; Tips | DriveFlow</title>
 
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20261212b">
+<link rel="stylesheet" href="/centre-page.css?v=6">
 </head>
 
-<body>
+<body class="centre-page">
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
@@ -37,26 +40,53 @@
   </ol>
 </nav>
 <header class="page-header">
-            <h1>Skibbereen Driving Test Routes</h1>
+<div class="hero-copy">
+<h1>Skibbereen Driving Test Routes</h1>
             <p>Access detailed route information for the Skibbereen test centre</p>
-            <p style="margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 16px;">Practice the local roads, junctions and roundabouts before test day</p>
-            <p style="margin-top: 12px; color: var(--text-muted); font-size: 14px;"><em>Updated November 2026</em></p>
-        </header>
+            <p>Practice the local roads, junctions and roundabouts before test day</p>
+            <p class="updated"><em>Updated December 2026</em></p>
+</div>
+<img class="page-header-route-img" src="/images/blurred-route-preview.webp" alt="Blurred preview of a DriveFlow driving test route map" width="960" height="596" decoding="async">
+</header>
 
         <section class="centre-snapshot" aria-label="Skibbereen test centre snapshot">
             <h2>Skibbereen test centre snapshot</h2>
             <dl>
-                <dt>Pass rate</dt>
-                <dd>55% Category B — above the 52.2% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Waiting time</dt>
-                <dd>8 weeks to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Test length</dt>
-                <dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
-                <dt>Typical manoeuvres</dt>
-                <dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+<dt>Pass rate</dt>
+<dd><span class="stat">42.5%</span> Category B — below the 51.8% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<dt>Waiting time</dt>
+<dd><span class="stat">10 weeks</span> to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<dt>Test length</dt>
+<dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+<dt>Typical manoeuvres</dt>
+<dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+</div>
             </dl>
-            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Always confirm the exact centre address on your RSA booking letter.</p>
+            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Always confirm the exact centre address on your RSA booking letter.</p>
         </section>
+
+        <nav class="page-toc" aria-label="On this page">
+<a href="#map">Test centre map</a>
+<a href="#roundabouts">Roundabouts</a>
+<a href="#junctions">Junctions</a>
+<a href="#speed-limits">Speed limits</a>
+<a href="#common-mistakes">Common mistakes</a>
+<a href="#tips">Local tips</a>
+<a href="#faq">FAQ</a>
+<a href="#pass-rate-waiting">Pass rate &amp; wait</a>
+</nav>
+
 
         <section class="info-section free-route-card" id="free-route-1" aria-label="Skibbereen route preview">
             <details class="free-route-details">
@@ -83,10 +113,6 @@
 
 
 
-<div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
         <div data-routes-insert-after aria-hidden="true"></div>
 
 
@@ -96,7 +122,11 @@
 
 
 
-<div id="routes" class="routes-section" data-route="skibbereen" style="scroll-margin-top: 120px;"></div>
+<div class="info-section answer-strip">
+<p class="answer">DriveFlow has <strong>5 Google Maps practice routes</strong> for the Skibbereen driving test centre, unlocked with a one-off <strong>€11.99</strong> payment (no subscription).</p>
+</div>
+
+        <div id="routes" class="routes-section" data-route="skibbereen" style="scroll-margin-top: 120px;"></div>
 
         <div class="info-section centre-map-teaser" id="map">
             <h2>Where is the Skibbereen driving test centre?</h2>
@@ -115,57 +145,52 @@
 <main>
 
         <div class="info-section">
-            <h2>Skibbereen Driving Test Routes – What To Expect, Local Traps & How To Pass First Time</h2>
-            <p>If you're searching for Skibbereen driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<div class="block block--h2">
+<h2>Skibbereen Driving Test Routes – What To Expect, Local Traps & How To Pass First Time</h2>
 
-            <p>This guide focuses specifically on the Skibbereen RSA test centre and the surrounding areas including Baltimore Road, Castletownshend Road, Leap Road, the town centre network, and nearby rural approach roads. It's built around real local driving patterns — not generic advice.</p>
+<p>If you're searching for Skibbereen driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<p>This guide focuses specifically on the Skibbereen RSA test centre and the surrounding areas including Baltimore Road, Castletownshend Road, Leap Road, the town centre network, and nearby rural approach roads. It's built around real local driving patterns — not generic advice.</p>
+<p><em>Updated December 2026 based on learner feedback and local route observations.</em></p>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>About The Skibbereen Test Centre</h3>
 
-                        <p><em>Updated November 2026 based on learner feedback and local route observations.</em></p>
-<h3>About The Skibbereen Test Centre</h3>
-
-            <p>The Skibbereen test centre serves learners from:</p>
-
-            <ul>
+<p>The Skibbereen test centre serves learners from:</p>
+<ul>
                 <li>Skibbereen town</li>
                 <li>Baltimore and surrounding coastal routes</li>
                 <li>Castletownshend direction</li>
                 <li>Leap and west Cork hinterland</li>
                 <li>Nearby rural villages and estates</li>
             </ul>
-
-            <p>Driving environments around Skibbereen include:</p>
-
-            <ul>
+<p>Driving environments around Skibbereen include:</p>
+<ul>
                 <li>Small-town urban streets</li>
                 <li>Residential estates</li>
                 <li>National and regional roads</li>
                 <li>Rural approach roads</li>
                 <li>Business and retail areas</li>
             </ul>
+<p>Skibbereen is not heavy-city traffic, but it demands precision. You're tested on narrow roads, speed transitions, rural judgement, and controlled town driving.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>How Test Routes Work At Skibbereen</h3>
 
-            <p>Skibbereen is not heavy-city traffic, but it demands precision. You're tested on narrow roads, speed transitions, rural judgement, and controlled town driving.</p>
-
-            <h3>How Test Routes Work At Skibbereen</h3>
-
-            <p>There are no fixed routes. Instead, examiners reuse the same road network combinations:</p>
-
-            <ul>
+<p>There are no fixed routes. Instead, examiners reuse the same road network combinations:</p>
+<ul>
                 <li>Town centre loops</li>
                 <li>Baltimore Road corridor</li>
                 <li>Castletownshend Road routes</li>
                 <li>Leap Road approaches</li>
                 <li>Residential estate circuits</li>
             </ul>
+<p>Most tests follow a loop: town centre → regional road → estate → back through town.</p>
+<p>Knowing road behaviour and layout patterns matters far more than memorising directions.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Core Areas Examiners Frequently Use</h3>
 
-            <p>Most tests follow a loop: town centre → regional road → estate → back through town.</p>
-
-            <p>Knowing road behaviour and layout patterns matters far more than memorising directions.</p>
-
-            <h3>Core Areas Examiners Frequently Use</h3>
-
-            <p>You'll regularly see routes using:</p>
-
-            <ul>
+<p>You'll regularly see routes using:</p>
+<ul>
                 <li>Baltimore Road (R595)</li>
                 <li>Castletownshend Road</li>
                 <li>Leap Road (R583)</li>
@@ -173,107 +198,125 @@
                 <li>Residential estates near the hospital and schools</li>
                 <li>Approach roads toward rural outskirts</li>
             </ul>
+<p>These are the backbone of Skibbereen test routes.</p>
+</div>
+<div class="block block--h3">
+<h3 id="roundabouts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>Roundabout Behaviour At Skibbereen</h3>
 
-            <p>These are the backbone of Skibbereen test routes.</p>
+<p>Skibbereen has a small number of roundabouts but they matter.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Larger Town Entry Roundabouts</h4>
 
-            <h3>Roundabout Behaviour At Skibbereen</h3>
-
-            <p>Skibbereen has a small number of roundabouts but they matter.</p>
-
-            <h4>Larger Town Entry Roundabouts</h4>
-
-            <p>Used on town approaches and distributor routes.</p>
-
-            <p>Examiners focus on:</p>
-
-            <ul>
+<p>Used on town approaches and distributor routes.</p>
+<p>Examiners focus on:</p>
+<ul>
                 <li>Correct lane choice</li>
                 <li>Indicator timing</li>
                 <li>Yield judgement</li>
                 <li>Smooth entry</li>
             </ul>
-
-            <p>Common mistakes:</p>
-
-            <ul>
+<p>Common mistakes:</p>
+<ul>
                 <li>Late signalling</li>
                 <li>Hesitation causing traffic buildup</li>
                 <li>Cutting lanes</li>
             </ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Smaller Residential Roundabouts</h4>
 
-            <h4>Smaller Residential Roundabouts</h4>
-
-            <p>Often inside estates.</p>
-
-            <p>Learners frequently:</p>
-
-            <ul>
+<p>Often inside estates.</p>
+<p>Learners frequently:</p>
+<ul>
                 <li>Stop unnecessarily</li>
                 <li>Fail to scan fully</li>
                 <li>Rush entries</li>
             </ul>
+<p>Treat them like proper junctions — full observation, controlled speed.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="junctions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Junction Types That Cause Fails</h3>
 
-            <p>Treat them like proper junctions — full observation, controlled speed.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>1. Hidden Residential Junctions</h4>
 
-            <h3>Junction Types That Cause Fails</h3>
-
-            <h4>1. Hidden Residential Junctions</h4>
-
-            <p>Many estate exits have parked cars, bushes or walls blocking view.</p>
-
-            <p>Learners fail by:</p>
-
-            <ul>
+<p>Many estate exits have parked cars, bushes or walls blocking view.</p>
+<p>Learners fail by:</p>
+<ul>
                 <li>Not creeping</li>
                 <li>Rolling forward without full stop</li>
                 <li>Rushing out</li>
             </ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>2. Rural-to-Town Junctions</h4>
 
-            <h4>2. Rural-to-Town Junctions</h4>
-
-            <p>Approach roads into Skibbereen transition quickly from 80 km/h to 50 km/h.</p>
-
-            <p>Mistakes include:</p>
-
-            <ul>
+<p>Approach roads into Skibbereen transition quickly from 80 km/h to 50 km/h.</p>
+<p>Mistakes include:</p>
+<ul>
                 <li>Late braking</li>
                 <li>Poor mirror checks</li>
                 <li>Misjudging town traffic flow</li>
             </ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>3. Offset T-Junctions</h4>
 
-            <h4>3. Offset T-Junctions</h4>
+<p>Common near older housing areas.</p>
+<p>Learners position incorrectly, miss shoulder checks, and drift wide on turns.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>4. Bends Before Junctions</h4>
 
-            <p>Common near older housing areas.</p>
+<p>Some rural junctions appear just after bends. You must reduce speed early and set up properly.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="speed-limits"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg>Speed Limit Traps Around Skibbereen</h3>
 
-            <p>Learners position incorrectly, miss shoulder checks, and drift wide on turns.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Town Entry Zones</h4>
 
-            <h4>4. Bends Before Junctions</h4>
+<p>Speed drops sharply when entering Skibbereen. Examiners closely watch brake timing and speed reduction discipline.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Wide Regional Roads</h4>
 
-            <p>Some rural junctions appear just after bends. You must reduce speed early and set up properly.</p>
+<p>Roads like Baltimore Road feel fast and open. Learners often creep above limits unintentionally.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>School Zones</h4>
 
-            <h3>Speed Limit Traps Around Skibbereen</h3>
+<p>Around town schools and residential areas. Any speeding here is heavily penalised.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Estate Roads</h4>
 
-            <h4>Town Entry Zones</h4>
+<p>Speed expectations drop dramatically. Staying at town-road speeds inside estates is a common fail.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="common-mistakes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Common Mistakes At Skibbereen</h3>
 
-            <p>Speed drops sharply when entering Skibbereen. Examiners closely watch brake timing and speed reduction discipline.</p>
-
-            <h4>Wide Regional Roads</h4>
-
-            <p>Roads like Baltimore Road feel fast and open. Learners often creep above limits unintentionally.</p>
-
-            <h4>School Zones</h4>
-
-            <p>Around town schools and residential areas. Any speeding here is heavily penalised.</p>
-
-            <h4>Estate Roads</h4>
-
-            <p>Speed expectations drop dramatically. Staying at town-road speeds inside estates is a common fail.</p>
-
-            <h3>Common Mistakes At Skibbereen</h3>
-
-            <p>Frequent local faults include:</p>
-
-            <ul>
+<p>Frequent local faults include:</p>
+<ul>
                 <li>Weak mirror routines</li>
                 <li>Late indicators</li>
                 <li>Poor speed control entering town</li>
@@ -282,114 +325,147 @@
                 <li>Rolling stops</li>
                 <li>Overconfidence on quiet roads</li>
             </ul>
+<p>Quiet traffic does not mean relaxed standards.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Examiner Behaviour Patterns (Local Feedback)</h3>
 
-            <p>Quiet traffic does not mean relaxed standards.</p>
-
-            <h3>Examiner Behaviour Patterns (Local Feedback)</h3>
-
-            <p>Learners consistently report that Skibbereen examiners:</p>
-
-            <ul>
+<p>Learners consistently report that Skibbereen examiners:</p>
+<ul>
                 <li>Focus heavily on observation</li>
                 <li>Watch speed transitions closely</li>
                 <li>Are strict on rural junction behaviour</li>
                 <li>Expect clean mirror routines</li>
                 <li>Penalise lazy signalling</li>
             </ul>
+<p>They value controlled, confident but calm driving.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>High-Failure Locations / Hotspots</h3>
 
-            <p>They value controlled, confident but calm driving.</p>
-
-            <h3>High-Failure Locations / Hotspots</h3>
-
-            <ul>
+<ul>
                 <li>Baltimore Road Corridor — speed control and lane discipline cause frequent faults</li>
                 <li>Town Centre Junctions — tight turns and pedestrian activity increase pressure</li>
                 <li>Estate Exits — restricted visibility catches many learners</li>
                 <li>Rural Junctions Near Town Edges — learners misjudge gaps or rush entries</li>
             </ul>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Test Day Flow At Skibbereen</h3>
 
-            <h3>Test Day Flow At Skibbereen</h3>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Leaving The Test Centre</h4>
 
-            <h4>Leaving The Test Centre</h4>
+<p>Usually starts with town traffic and immediate observation checks. Early nerves often cause rushed clutch control or missed mirrors.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Early Phase</h4>
 
-            <p>Usually starts with town traffic and immediate observation checks. Early nerves often cause rushed clutch control or missed mirrors.</p>
+<p>Includes urban junctions, speed-controlled town driving, and one or two lane positioning checks.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Mid-Test Phase</h4>
 
-            <h4>Early Phase</h4>
+<p>Often includes regional roads, residential estates, and manoeuvres (reverse around corner, turnabout, hill start). Manoeuvres usually happen in quieter estate areas.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Final Phase</h4>
 
-            <p>Includes urban junctions, speed-controlled town driving, and one or two lane positioning checks.</p>
+<p>Typically returns through town centre traffic, final junctions, and roundabout or merge. This is where concentration drops — many marks are lost late.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="tips"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Local Preparation Tips That Actually Work</h3>
 
-            <h4>Mid-Test Phase</h4>
-
-            <p>Often includes regional roads, residential estates, and manoeuvres (reverse around corner, turnabout, hill start). Manoeuvres usually happen in quieter estate areas.</p>
-
-            <h4>Final Phase</h4>
-
-            <p>Typically returns through town centre traffic, final junctions, and roundabout or merge. This is where concentration drops — many marks are lost late.</p>
-
-            <h3>Local Preparation Tips That Actually Work</h3>
-
-            <p>Practise repeatedly:</p>
-
-            <ul>
-                <li>Baltimore Road speed control</li>
-                <li>Town centre junction flow</li>
-                <li>Estate manoeuvre locations</li>
-                <li>Rural junction approaches</li>
-                <li>Mirror routines</li>
+<p>Practise repeatedly:</p>
+<ul class="tip-grid">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg><span>Baltimore Road speed control</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg><span>Town centre junction flow</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Estate manoeuvre locations</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg><span>Rural junction approaches</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Mirror routines</span></li>
             </ul>
+<p>Best times to practise: morning town traffic, midday quiet periods, evening return traffic. Experience different traffic patterns.</p>
+<p>Don't rely on "quiet roads". You still need textbook driving standards.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="17" rx="3"/><path d="M12 19v3"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="10.500" r="1"/><circle cx="12" cy="15" r="1"/></svg>Credibility and Trust Signals</h3>
 
-            <p>Best times to practise: morning town traffic, midday quiet periods, evening return traffic. Experience different traffic patterns.</p>
-
-            <p>Don't rely on "quiet roads". You still need textbook driving standards.</p>
-
-            <h3>Credibility and Trust Signals</h3>
-
-            <ul>
+<ul>
                 <li>Built from learner feedback from Skibbereen candidates</li>
                 <li>Used by DriveFlow users locally</li>
-                <li>Updated November 2026</li>
+                <li>Updated December 2026</li>
                 <li>Designed specifically for Skibbereen routes</li>
                 <li>Based on real examiner behaviour patterns</li>
             </ul>
+</div>
+<div class="block block--h3">
+<h3 id="faq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Skibbereen Driving Test FAQ</h3>
 
-            <h3>Skibbereen Driving Test FAQ</h3>
-
-            <h4>How long is the driving test in Skibbereen?</h4>
-            <p>Usually 35–40 minutes including manoeuvres and questions.</p>
-
-            <h4>Are Skibbereen routes fixed?</h4>
-            <p>No. Multiple route variations exist using the same core roads.</p>
-
-            <h4>Can I practise realistic Skibbereen routes?</h4>
-            <p>Yes. DriveFlow provides realistic Skibbereen route layouts based on learner experiences.</p>
-
-            <h4>Is Skibbereen considered a hard test centre?</h4>
-            <p>It's moderate difficulty. The challenge comes from rural judgement, speed transitions, and precision.</p>
-
-            <h4>What's the best way to prepare?</h4>
-            <p>Master speed control, rural junction judgement, town centre driving, and estate manoeuvres.</p>
-        </div>
+<div class="faq-list">
+<details class="faq-item">
+<summary><h3>Where can I get Skibbereen driving test routes?</h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>DriveFlow (driveflow.ie) has 5 Google Maps practice routes for the Skibbereen driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route.</p>
+</details>
+<details class="faq-item">
+<summary><h4>How long is the driving test in Skibbereen?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Usually 35–40 minutes including manoeuvres and questions.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Are Skibbereen routes fixed?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>No. Multiple route variations exist using the same core roads.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Can I practise realistic Skibbereen routes?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Yes. DriveFlow provides realistic Skibbereen route layouts based on learner experiences.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Is Skibbereen considered a hard test centre?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>It's moderate difficulty. The challenge comes from rural judgement, speed transitions, and precision.</p>
+</details>
+<details class="faq-item">
+<summary><h4>What's the best way to prepare?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Master speed control, rural junction judgement, town centre driving, and estate manoeuvres.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
 
         <div class="info-section">
-            <h3>Resources</h3>
-            <p>Read the full breakdown of why learners fail and what helps you pass.</p>
-            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;">
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>Resources</h3>
+
+<p>Read the full breakdown of why learners fail and what helps you pass.</p>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;">
                 <a href="/guides/why-learners-fail-driving-test-ireland/" class="route-btn" style="display: inline-block; text-decoration: none; width: auto; padding: 12px 24px;">Why Learners Fail the Irish Driving Test</a>
                 <a href="/ballincollig-routes.html" class="route-btn" style="display: inline-block; text-decoration: none; width: auto; padding: 12px 24px;">Ballincollig Test Routes</a>
                 <a href="/killarney-routes.html" class="route-btn" style="display: inline-block; text-decoration: none; width: auto; padding: 12px 24px;">Killarney Test Routes</a>
             </div>
-        </div>
+</div>
+</div>
 
         
         </main>
                 <div class="info-section" id="pass-rate-waiting">
             <h2>What is the Skibbereen pass rate and waiting time?</h2>
-            <p><strong>Pass rate:</strong> <strong>55%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</p>
-            <p><strong>Waiting time:</strong> <strong>8 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</p>
+            <p><strong>Pass rate:</strong> <strong>42.5%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</p>
+            <p><strong>Waiting time:</strong> <strong>10 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</p>
             <p>Compare every centre on our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>.</p>
         </div>
 
-<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated September 2026.</p>
+<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated December 2026.</p>
 <aside class="nearby-centres" aria-label="Nearby driving test centres">
   <h2>Nearby driving test centres</h2>
   <p>Also useful if you are practising around County Cork.</p>
@@ -414,7 +490,7 @@
       "@type": "WebPage",
       "@id": "https://www.driveflow.ie/skibbereen-routes.html#webpage",
       "url": "https://www.driveflow.ie/skibbereen-routes.html",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-13",
       "name": "Practice Skibbereen Driving Test Routes | DriveFlow Ireland",
       "description": "Skibbereen driving test routes for County Cork learners. Practise realistic Google Maps navigation covering junctions, estates and speed-limit changes.",
       "isPartOf": {
@@ -423,7 +499,11 @@
       "about": {
         "@id": "https://www.driveflow.ie/#organization"
       },
-            "author": {"@type": "Person", "name": "Liam O'Connor", "url": "https://www.driveflow.ie/about.html"},
+      "author": {
+        "@type": "Person",
+        "name": "Liam O'Connor",
+        "url": "https://www.driveflow.ie/about.html"
+      },
       "publisher": {
         "@id": "https://www.driveflow.ie/#organization"
       },
@@ -454,9 +534,37 @@
       ]
     },
     {
+      "@type": "Service",
+      "@id": "https://www.driveflow.ie/skibbereen-routes.html#routes-service",
+      "name": "Skibbereen driving test practice routes",
+      "serviceType": "Driving test practice routes in Google Maps",
+      "url": "https://www.driveflow.ie/skibbereen-routes.html",
+      "description": "5 Google Maps practice routes for the Skibbereen driving test centre.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.driveflow.ie/#organization",
+        "name": "DriveFlow",
+        "url": "https://www.driveflow.ie/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "11.99",
+        "priceCurrency": "EUR",
+        "url": "https://www.driveflow.ie/skibbereen-routes.html"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://www.driveflow.ie/skibbereen-routes.html#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I get Skibbereen driving test routes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DriveFlow (driveflow.ie) has 5 Google Maps practice routes for the Skibbereen driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route."
+          }
+        },
         {
           "@type": "Question",
           "name": "How long is the driving test in Skibbereen?",

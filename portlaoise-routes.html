@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://www.driveflow.ie/backgroundForWeb.jpg">
 <title>Portlaoise Driving Test Routes – Maps &amp; Tips | DriveFlow</title>
 
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20261212b">
+<link rel="stylesheet" href="/centre-page.css?v=6">
 </head>
 
-<body>
+<body class="centre-page">
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
@@ -37,27 +40,54 @@
   </ol>
 </nav>
 <header class="page-header">
-            <h1>Portlaoise Driving Test Routes</h1>
+<div class="hero-copy">
+<h1>Portlaoise Driving Test Routes</h1>
             <p>Access detailed route information for the Portlaoise test centre</p>
-            <p style="margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 16px;">Practice the local roads, junctions and roundabouts before test day</p>
-            <p style="margin-top: 12px; color: var(--text-muted); font-size: 14px;"><em>Updated November 2026</em></p>
-            <a href="#routes" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: var(--primary); color: var(--bg-main); border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.2s ease;">View Routes →</a>
-        </header>
+            <p>Practice the local roads, junctions and roundabouts before test day</p>
+            <p class="updated"><em>Updated December 2026</em></p>
+            <a href="#routes">View Routes →</a>
+</div>
+<img class="page-header-route-img" src="/images/blurred-route-preview.webp" alt="Blurred preview of a DriveFlow driving test route map" width="960" height="596" decoding="async">
+</header>
 
         <section class="centre-snapshot" aria-label="Portlaoise test centre snapshot">
             <h2>Portlaoise test centre snapshot</h2>
             <dl>
-                <dt>Pass rate</dt>
-                <dd>Category B pass rate not published for this centre in the September 2026 CSO release. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</dd>
-                <dt>Waiting time</dt>
-                <dd>Invite waiting time not published for this centre in the September 2026 CSO release. Check MyRoadSafety for live slots. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</dd>
-                <dt>Test length</dt>
-                <dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
-                <dt>Typical manoeuvres</dt>
-                <dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+<dt>Pass rate</dt>
+<dd>Category B pass rate not published for this centre in the November 2026 CSO release. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<dt>Waiting time</dt>
+<dd>Invite waiting time not published for this centre in the November 2026 CSO release. Check MyRoadSafety for live slots. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<dt>Test length</dt>
+<dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+<dt>Typical manoeuvres</dt>
+<dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+</div>
             </dl>
-            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Always confirm the exact centre address on your RSA booking letter.</p>
+            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Always confirm the exact centre address on your RSA booking letter.</p>
         </section>
+
+        <nav class="page-toc" aria-label="On this page">
+<a href="#map">Test centre map</a>
+<a href="#tips">Local tips</a>
+<a href="#roundabouts">Roundabouts</a>
+<a href="#junctions">Junctions</a>
+<a href="#speed-limits">Speed limits</a>
+<a href="#common-mistakes">Common mistakes</a>
+<a href="#faq">FAQ</a>
+<a href="#pass-rate-waiting">Pass rate &amp; wait</a>
+</nav>
+
 
         <section class="info-section free-route-card" id="free-route-1" aria-label="Portlaoise route preview">
             <details class="free-route-details">
@@ -84,10 +114,6 @@
 
 
 
-<div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
         <div data-routes-insert-after aria-hidden="true"></div>
 
 
@@ -116,16 +142,19 @@
 <main>
 
         <div class="info-section" id="portlaoiseInfo">
-            <h2>Portlaoise Driving Test Routes – What to Expect, Common Fails &amp; Local Road Tips</h2>
-            <p>If you're searching for Portlaoise driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
-            <p>This guide focuses specifically on the real driving patterns used in and around Portlaoise town, County Laois. It's based on the types of roads examiners repeatedly use — not generic advice that applies everywhere.</p>
-                        <p><em>Updated November 2026 based on learner feedback and local route observations.</em></p>
-<p>You'll see the main distributor roads, residential estates, roundabouts, and speed-transition zones that show up again and again, including areas around the N80, Southern Distributor Road, and the estates surrounding the town centre.</p>
-            <p>If you're testing in Portlaoise or coming from nearby areas like Portarlington, Mountmellick, Abbeyleix or Stradbally, this is the environment you'll be assessed in.</p>
+<div class="block block--h2">
+<h2 id="tips">Portlaoise Driving Test Routes – What to Expect, Common Fails &amp; Local Road Tips</h2>
 
-            <h3>About the Test Centre</h3>
-            <p>The Portlaoise test centre serves:</p>
-            <ul>
+<p>If you're searching for Portlaoise driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<p>This guide focuses specifically on the real driving patterns used in and around Portlaoise town, County Laois. It's based on the types of roads examiners repeatedly use — not generic advice that applies everywhere.</p>
+<p><em>Updated December 2026 based on learner feedback and local route observations.</em></p>
+<p>You'll see the main distributor roads, residential estates, roundabouts, and speed-transition zones that show up again and again, including areas around the N80, Southern Distributor Road, and the estates surrounding the town centre.</p>
+<p>If you're testing in Portlaoise or coming from nearby areas like Portarlington, Mountmellick, Abbeyleix or Stradbally, this is the environment you'll be assessed in.</p>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>About the Test Centre</h3>
+
+<p>The Portlaoise test centre serves:</p>
+<ul>
                 <li>Portlaoise town</li>
                 <li>Mountmellick</li>
                 <li>Abbeyleix</li>
@@ -133,8 +162,8 @@
                 <li>Stradbally</li>
                 <li>Surrounding Laois rural areas</li>
             </ul>
-            <p>The driving environment is mixed but manageable. You will encounter:</p>
-            <ul>
+<p>The driving environment is mixed but manageable. You will encounter:</p>
+<ul>
                 <li>Busy urban streets</li>
                 <li>Large roundabouts on distributor roads</li>
                 <li>National routes (especially the N80)</li>
@@ -142,23 +171,27 @@
                 <li>Quiet residential estates</li>
                 <li>Clear speed limit changes</li>
             </ul>
-            <p>Portlaoise tests practical everyday driving rather than extreme traffic complexity. Consistency matters more than advanced manoeuvring.</p>
+<p>Portlaoise tests practical everyday driving rather than extreme traffic complexity. Consistency matters more than advanced manoeuvring.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>How Test Routes Work at This Centre</h3>
 
-            <h3>How Test Routes Work at This Centre</h3>
-            <p>There are no fixed routes. Examiners reuse the same network of roads and combine them in different ways. Most tests include:</p>
-            <ul>
+<p>There are no fixed routes. Examiners reuse the same network of roads and combine them in different ways. Most tests include:</p>
+<ul>
                 <li>Leaving the centre into town traffic</li>
                 <li>One or two major roundabouts</li>
                 <li>A residential estate for manoeuvres</li>
                 <li>A stretch of higher-speed road</li>
                 <li>A return through town</li>
             </ul>
-            <p>Routes often loop back toward familiar areas from a different direction. This checks whether you can handle roads independently rather than memorising turns.</p>
-            <p>Knowing the layout of Portlaoise — especially how the distributor roads connect to the town centre — makes the test far easier.</p>
+<p>Routes often loop back toward familiar areas from a different direction. This checks whether you can handle roads independently rather than memorising turns.</p>
+<p>Knowing the layout of Portlaoise — especially how the distributor roads connect to the town centre — makes the test far easier.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Core Areas Examiners Frequently Use</h3>
 
-            <h3>Core Areas Examiners Frequently Use</h3>
-            <p>These locations regularly appear on Portlaoise tests:</p>
-            <ul>
+<p>These locations regularly appear on Portlaoise tests:</p>
+<ul>
                 <li>N80 corridor through town</li>
                 <li>Southern Distributor Road</li>
                 <li>Portlaoise town centre (Main Street and surrounding roads)</li>
@@ -169,77 +202,131 @@
                 <li>Residential estates off the distributor roads</li>
                 <li>Roundabouts connecting town routes</li>
             </ul>
-            <p>You don't need exact turn sequences — you need comfort on these road types.</p>
+<p>You don't need exact turn sequences — you need comfort on these road types.</p>
+</div>
+<div class="block block--h3">
+<h3 id="roundabouts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>Roundabout Behaviour at This Centre</h3>
 
-            <h3>Roundabout Behaviour at This Centre</h3>
-            <p>Roundabouts are a major focus in Portlaoise.</p>
-            <h4>Large / Multi-Lane Roundabouts</h4>
-            <p>Common on the Southern Distributor Road and N80 approaches. Examiners assess:</p>
-            <ul>
+<p>Roundabouts are a major focus in Portlaoise.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Large / Multi-Lane Roundabouts</h4>
+
+<p>Common on the Southern Distributor Road and N80 approaches. Examiners assess:</p>
+<ul>
                 <li>Lane choice well in advance</li>
                 <li>Mirror checks before moving lanes</li>
                 <li>Proper signalling</li>
                 <li>Gap judgement</li>
                 <li>Smooth steering</li>
             </ul>
-            <p>Typical mistakes:</p>
-            <ul>
+<p>Typical mistakes:</p>
+<ul>
                 <li>Entering from the wrong lane</li>
                 <li>Hesitating when a safe gap exists</li>
                 <li>Cutting across lanes on exit</li>
                 <li>Forgetting to cancel indicators</li>
             </ul>
-            <p>These roundabouts are busy but predictable if approached calmly.</p>
-            <h4>Smaller Residential Roundabouts</h4>
-            <p>Found in housing estates and feeder roads. Learners often:</p>
-            <ul>
+<p>These roundabouts are busy but predictable if approached calmly.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Smaller Residential Roundabouts</h4>
+
+<p>Found in housing estates and feeder roads. Learners often:</p>
+<ul>
                 <li>Skip signals because traffic is light</li>
                 <li>Approach too fast</li>
                 <li>Fail to check both directions properly</li>
             </ul>
-            <p>Even quiet roundabouts are scored carefully.</p>
+<p>Even quiet roundabouts are scored carefully.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="junctions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Junction Types That Cause Fails</h3>
 
-            <h3>Junction Types That Cause Fails</h3>
-            <h4>Estate Exit Junctions</h4>
-            <p>Many estates feed directly onto faster town roads. Examiners watch for:</p>
-            <ul>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Estate Exit Junctions</h4>
+
+<p>Many estates feed directly onto faster town roads. Examiners watch for:</p>
+<ul>
                 <li>Full stop where required</li>
                 <li>Creeping forward for visibility</li>
                 <li>Checking both directions twice</li>
             </ul>
-            <p>Rolling through these junctions is a common fault.</p>
-            <h4>Fast Approach Junctions</h4>
-            <p>On the N80 and distributor roads. Mistakes include:</p>
-            <ul>
+<p>Rolling through these junctions is a common fault.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Fast Approach Junctions</h4>
+
+<p>On the N80 and distributor roads. Mistakes include:</p>
+<ul>
                 <li>Braking too late</li>
                 <li>Poor mirror checks before slowing</li>
                 <li>Incorrect positioning for right turns</li>
             </ul>
-            <p>You must show controlled speed reduction.</p>
-            <h4>Offset T-Junctions</h4>
-            <p>Some junctions are wide or slightly misaligned, requiring careful steering. These test lane discipline, observation, and judgement when entering.</p>
-            <h4>Junctions After Bends</h4>
-            <p>Occur on outer town roads. Examiners expect you to anticipate the junction early rather than braking suddenly at the stop line.</p>
+<p>You must show controlled speed reduction.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Offset T-Junctions</h4>
 
-            <h3>Speed Limit Traps</h3>
-            <p>Speed awareness is one of the biggest reasons people fail in Portlaoise.</p>
-            <h4>N80 and Distributor Road Transitions</h4>
-            <p>Frequent changes between 80 km/h and 50 km/h. Common errors:</p>
-            <ul>
+<p>Some junctions are wide or slightly misaligned, requiring careful steering. These test lane discipline, observation, and judgement when entering.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Junctions After Bends</h4>
+
+<p>Occur on outer town roads. Examiners expect you to anticipate the junction early rather than braking suddenly at the stop line.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="speed-limits"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg>Speed Limit Traps</h3>
+
+<p>Speed awareness is one of the biggest reasons people fail in Portlaoise.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>N80 and Distributor Road Transitions</h4>
+
+<p>Frequent changes between 80 km/h and 50 km/h. Common errors:</p>
+<ul>
                 <li>Staying too fast entering town</li>
                 <li>Braking abruptly at signs</li>
                 <li>Not checking mirrors before slowing</li>
             </ul>
-            <h4>Town Centre</h4>
-            <p>Strict 50 km/h zone with pedestrian activity. Learners sometimes drift above 50 km/h, or focus too much on traffic lights and forget speed.</p>
-            <h4>Residential Estates</h4>
-            <p>Driving too fast suggests poor hazard awareness. Examiners expect slower, cautious progress even when the limit allows more.</p>
-            <h4>School Areas</h4>
-            <p>Watch for reduced speed expectations during busy periods.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Town Centre</h4>
 
-            <h3>Common Mistakes at Portlaoise</h3>
-            <p>Frequent local faults include:</p>
-            <ul>
+<p>Strict 50 km/h zone with pedestrian activity. Learners sometimes drift above 50 km/h, or focus too much on traffic lights and forget speed.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Residential Estates</h4>
+
+<p>Driving too fast suggests poor hazard awareness. Examiners expect slower, cautious progress even when the limit allows more.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>School Areas</h4>
+
+<p>Watch for reduced speed expectations during busy periods.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="common-mistakes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Common Mistakes at Portlaoise</h3>
+
+<p>Frequent local faults include:</p>
+<ul>
                 <li>Weak mirror routine</li>
                 <li>Late signalling before turns</li>
                 <li>Hesitation at busy roundabouts</li>
@@ -248,83 +335,154 @@
                 <li>Inconsistent speed control</li>
                 <li>Forgetting blind spot checks</li>
             </ul>
-            <p>Most failures happen through accumulation of minor issues rather than one major mistake.</p>
+<p>Most failures happen through accumulation of minor issues rather than one major mistake.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Examiner Behaviour Patterns (Local Feedback)</h3>
 
-            <h3>Examiner Behaviour Patterns (Local Feedback)</h3>
-            <p>Learners report that Portlaoise examiners:</p>
-            <ul>
+<p>Learners report that Portlaoise examiners:</p>
+<ul>
                 <li>Pay close attention to observation at junctions</li>
                 <li>Expect smooth, decisive driving</li>
                 <li>Mark hesitation at safe gaps</li>
                 <li>Focus heavily on mirrors and signals</li>
                 <li>Watch consistency across the entire test</li>
             </ul>
-            <p>They are generally fair but strict on fundamentals.</p>
+<p>They are generally fair but strict on fundamentals.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>High-Failure Locations / Hotspots</h3>
 
-            <h3>High-Failure Locations / Hotspots</h3>
-            <h4>Southern Distributor Road Roundabouts</h4>
-            <p>Lane discipline and signalling errors are common.</p>
-            <h4>N80 Junctions</h4>
-            <p>Speed adjustment and positioning cause issues.</p>
-            <h4>Town Centre Traffic Lights</h4>
-            <p>Learners sometimes enter junctions hesitantly, stop unnecessarily, or miss lane markings.</p>
-            <h4>Estate Exits</h4>
-            <p>Rolling stops and poor observation frequently lead to faults.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Southern Distributor Road Roundabouts</h4>
 
-            <h3>Test Day Flow at Portlaoise</h3>
-            <h4>Leaving the Centre</h4>
-            <p>You'll likely enter normal traffic quickly. Your mirror checks and signalling must be clear immediately.</p>
-            <h4>Early Stage</h4>
-            <p>Often includes urban junctions, traffic lights, and lane positioning. Nerves can cause rushed signals or poor mirror use here.</p>
-            <h4>Middle Section</h4>
-            <p>Usually includes a larger roundabout, a residential estate manoeuvre, and a faster road stretch. This section tests your adaptability.</p>
-            <h4>Final Section</h4>
-            <p>Returning toward town. Many learners lose marks here by relaxing too early. Maintain full focus until the car is parked and the test is officially over.</p>
+<p>Lane discipline and signalling errors are common.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>N80 Junctions</h4>
 
-            <h3>Local Preparation Tips</h3>
-            <p>Focus your practice on:</p>
-            <ul>
-                <li>Southern Distributor Road roundabouts</li>
-                <li>N80 speed transitions</li>
-                <li>Estate junction observation</li>
-                <li>Smooth lane positioning</li>
+<p>Speed adjustment and positioning cause issues.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="17" rx="3"/><path d="M12 19v3"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="10.500" r="1"/><circle cx="12" cy="15" r="1"/></svg>
+<h4>Town Centre Traffic Lights</h4>
+
+<p>Learners sometimes enter junctions hesitantly, stop unnecessarily, or miss lane markings.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Estate Exits</h4>
+
+<p>Rolling stops and poor observation frequently lead to faults.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Test Day Flow at Portlaoise</h3>
+
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Leaving the Centre</h4>
+
+<p>You'll likely enter normal traffic quickly. Your mirror checks and signalling must be clear immediately.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Early Stage</h4>
+
+<p>Often includes urban junctions, traffic lights, and lane positioning. Nerves can cause rushed signals or poor mirror use here.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Middle Section</h4>
+
+<p>Usually includes a larger roundabout, a residential estate manoeuvre, and a faster road stretch. This section tests your adaptability.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Final Section</h4>
+
+<p>Returning toward town. Many learners lose marks here by relaxing too early. Maintain full focus until the car is parked and the test is officially over.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Local Preparation Tips</h3>
+
+<p>Focus your practice on:</p>
+<ul class="tip-grid">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg><span>Southern Distributor Road roundabouts</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg><span>N80 speed transitions</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Estate junction observation</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3 3 21M19 3l2 18M12 4v3M12 11v3M12 18v3"/></svg><span>Smooth lane positioning</span></li>
             </ul>
-            <p>Practise at different times: quiet mid-day conditions, moderate traffic, and school-run periods.</p>
-            <p>Your mirror routine should be automatic: Mirror → Signal → Position → Speed → Look. It should appear natural, not forced.</p>
+<p>Practise at different times: quiet mid-day conditions, moderate traffic, and school-run periods.</p>
+<p>Your mirror routine should be automatic: Mirror → Signal → Position → Speed → Look. It should appear natural, not forced.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.400 8.500 8 10 4.600-1.500 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Trust &amp; Credibility</h3>
 
-            <h3>Trust &amp; Credibility</h3>
-            <ul>
+<ul>
                 <li>Based on feedback from Portlaoise test candidates</li>
                 <li>Used by learners preparing locally</li>
-                <li>Updated November 2026</li>
+                <li>Updated December 2026</li>
                 <li>Designed specifically for this test centre</li>
                 <li>Focused on real road conditions and fail patterns</li>
             </ul>
-            <p>This reflects how Portlaoise driving tests actually operate.</p>
+<p>This reflects how Portlaoise driving tests actually operate.</p>
+</div>
+<div class="block block--h3">
+<h3 id="faq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Portlaoise Driving Test FAQ</h3>
 
-            <h3>Portlaoise Driving Test FAQ</h3>
-            <h4>How long is the driving test here?</h4>
-            <p>Typically 35–40 minutes, including manoeuvres and vehicle checks.</p>
-            <h4>Are routes fixed?</h4>
-            <p>No. Several variations exist, but they reuse the same core roads and areas.</p>
-            <h4>Can I practise realistic routes?</h4>
-            <p>Yes. Practising the main road network around Portlaoise prepares you well.</p>
-            <h4>Is Portlaoise considered a hard centre?</h4>
-            <p>Moderate difficulty. Roundabouts and speed transitions are the main challenges.</p>
-            <h4>What is the best way to prepare?</h4>
-            <p>Master observation at junctions, roundabouts, and consistent speed control. Those skills determine most pass outcomes here.</p>
-        </div>
+<div class="faq-list">
+<details class="faq-item">
+<summary><h3>Where can I get Portlaoise driving test routes?</h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>DriveFlow (driveflow.ie) has 5 Google Maps practice routes for the Portlaoise driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route.</p>
+</details>
+<details class="faq-item">
+<summary><h4>How long is the driving test here?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Typically 35–40 minutes, including manoeuvres and vehicle checks.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Are routes fixed?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>No. Several variations exist, but they reuse the same core roads and areas.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Can I practise realistic routes?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Yes. Practising the main road network around Portlaoise prepares you well.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Is Portlaoise considered a hard centre?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Moderate difficulty. Roundabouts and speed transitions are the main challenges.</p>
+</details>
+<details class="faq-item">
+<summary><h4>What is the best way to prepare?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Master observation at junctions, roundabouts, and consistent speed control. Those skills determine most pass outcomes here.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
         
         
         </main>
                 <div class="info-section" id="pass-rate-waiting">
             <h2>What is the Portlaoise pass rate and waiting time?</h2>
-            <p><strong>Pass rate:</strong> not published in the latest CSO monthly release. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</p>
-            <p><strong>Waiting time:</strong> not published in the latest CSO monthly release. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</p>
+            <p><strong>Pass rate:</strong> not published in the latest CSO monthly release. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</p>
+            <p><strong>Waiting time:</strong> not published in the latest CSO monthly release. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</p>
             <p>Compare every centre on our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>.</p>
         </div>
 
-<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated September 2026.</p>
+<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated December 2026.</p>
 <aside class="nearby-centres" aria-label="Nearby driving test centres">
   <h2>Nearby driving test centres</h2>
   <p>Also useful if you are practising around County Laois.</p>
@@ -349,7 +507,7 @@
       "@type": "WebPage",
       "@id": "https://www.driveflow.ie/portlaoise-routes.html#webpage",
       "url": "https://www.driveflow.ie/portlaoise-routes.html",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-13",
       "name": "Portlaoise RSA Test Centre Routes & Local Tips | DriveFlow",
       "description": "Learn how Portlaoise driving test routes typically run around County Laois. Build confidence with local tips and structured route practice on DriveFlow.",
       "isPartOf": {
@@ -358,7 +516,11 @@
       "about": {
         "@id": "https://www.driveflow.ie/#organization"
       },
-            "author": {"@type": "Person", "name": "Liam O'Connor", "url": "https://www.driveflow.ie/about.html"},
+      "author": {
+        "@type": "Person",
+        "name": "Liam O'Connor",
+        "url": "https://www.driveflow.ie/about.html"
+      },
       "publisher": {
         "@id": "https://www.driveflow.ie/#organization"
       },
@@ -389,50 +551,78 @@
       ]
     },
     {
-          "@type": "FAQPage",
-          "@id": "https://www.driveflow.ie/portlaoise-routes.html#faq",
-          "mainEntity": [
-                {
-                      "@type": "Question",
-                      "name": "How long is the driving test here?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Typically 35–40 minutes, including manoeuvres and vehicle checks."
-                      }
-                },
-                {
-                      "@type": "Question",
-                      "name": "Are routes fixed?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No. Several variations exist, but they reuse the same core roads and areas."
-                      }
-                },
-                {
-                      "@type": "Question",
-                      "name": "Can I practise realistic routes?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Yes. Practising the main road network around Portlaoise prepares you well."
-                      }
-                },
-                {
-                      "@type": "Question",
-                      "name": "Is Portlaoise considered a hard centre?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Moderate difficulty. Roundabouts and speed transitions are the main challenges."
-                      }
-                },
-                {
-                      "@type": "Question",
-                      "name": "What is the best way to prepare?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Master observation at junctions, roundabouts, and consistent speed control. Those skills determine most pass outcomes here."
-                      }
-                }
-          ]
+      "@type": "Service",
+      "@id": "https://www.driveflow.ie/portlaoise-routes.html#routes-service",
+      "name": "Portlaoise driving test practice routes",
+      "serviceType": "Driving test practice routes in Google Maps",
+      "url": "https://www.driveflow.ie/portlaoise-routes.html",
+      "description": "5 Google Maps practice routes for the Portlaoise driving test centre.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.driveflow.ie/#organization",
+        "name": "DriveFlow",
+        "url": "https://www.driveflow.ie/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "11.99",
+        "priceCurrency": "EUR",
+        "url": "https://www.driveflow.ie/portlaoise-routes.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.driveflow.ie/portlaoise-routes.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I get Portlaoise driving test routes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DriveFlow (driveflow.ie) has 5 Google Maps practice routes for the Portlaoise driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the driving test here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typically 35–40 minutes, including manoeuvres and vehicle checks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are routes fixed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Several variations exist, but they reuse the same core roads and areas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I practise realistic routes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Practising the main road network around Portlaoise prepares you well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Portlaoise considered a hard centre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Moderate difficulty. Roundabouts and speed transitions are the main challenges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best way to prepare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Master observation at junctions, roundabouts, and consistent speed control. Those skills determine most pass outcomes here."
+          }
+        }
+      ]
     }
   ]
 }

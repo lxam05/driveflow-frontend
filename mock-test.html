@@ -64,7 +64,7 @@
 
     .container {
         max-width: 1400px;
-        margin: 96px auto 40px;
+        margin: 16px auto 40px;
         padding: 0 20px 40px;
         display: flex;
         gap: 24px;
@@ -631,6 +631,8 @@
 </style>
 </head>
 <body>
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 
 <div class="container">
     <!-- Left Sidebar -->
@@ -662,7 +664,9 @@
 </div>
 
 <script>
-    const API_URL = "https://driving-test-backend-production.up.railway.app";
+    const API_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
+      ? "http://localhost:8080"
+      : "https://driving-test-backend-production.up.railway.app";
     const TOTAL_TEST_TIME = 45 * 60; // 45 minutes in seconds
     
     let questions = [];

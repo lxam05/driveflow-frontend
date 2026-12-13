@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://www.driveflow.ie/backgroundForWeb.jpg">
 <title>Nenagh Driving Test Routes – Maps &amp; Local Tips | DriveFlow</title>
 
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20261212b">
+<link rel="stylesheet" href="/centre-page.css?v=6">
 </head>
 
-<body>
+<body class="centre-page">
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
@@ -37,26 +40,53 @@
   </ol>
 </nav>
 <header class="page-header">
-            <h1>Nenagh Driving Test Routes</h1>
+<div class="hero-copy">
+<h1>Nenagh Driving Test Routes</h1>
             <p>Access detailed route information for the Nenagh test centre</p>
-            <p style="margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 16px;">Practice the local roads, junctions and roundabouts before test day</p>
-            <p style="margin-top: 12px; color: var(--text-muted); font-size: 14px;"><em>Updated November 2026</em></p>
-        </header>
+            <p>Practice the local roads, junctions and roundabouts before test day</p>
+            <p class="updated"><em>Updated December 2026</em></p>
+</div>
+<img class="page-header-route-img" src="/images/blurred-route-preview.webp" alt="Blurred preview of a DriveFlow driving test route map" width="960" height="596" decoding="async">
+</header>
 
         <section class="centre-snapshot" aria-label="Nenagh test centre snapshot">
             <h2>Nenagh test centre snapshot</h2>
             <dl>
-                <dt>Pass rate</dt>
-                <dd>66% Category B — above the 52.2% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Waiting time</dt>
-                <dd>10 weeks to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Test length</dt>
-                <dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
-                <dt>Typical manoeuvres</dt>
-                <dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+<dt>Pass rate</dt>
+<dd><span class="stat">66%</span> Category B — above the 51.8% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<dt>Waiting time</dt>
+<dd><span class="stat">9 weeks</span> to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<dt>Test length</dt>
+<dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+<dt>Typical manoeuvres</dt>
+<dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+</div>
             </dl>
-            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Always confirm the exact centre address on your RSA booking letter.</p>
+            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Always confirm the exact centre address on your RSA booking letter.</p>
         </section>
+
+        <nav class="page-toc" aria-label="On this page">
+<a href="#map">Test centre map</a>
+<a href="#common-mistakes">Common mistakes</a>
+<a href="#roundabouts">Roundabouts</a>
+<a href="#junctions">Junctions</a>
+<a href="#speed-limits">Speed limits</a>
+<a href="#tips">Local tips</a>
+<a href="#faq">FAQ</a>
+<a href="#pass-rate-waiting">Pass rate &amp; wait</a>
+</nav>
+
 
         <section class="info-section free-route-card" id="free-route-1" aria-label="Nenagh route preview">
             <details class="free-route-details">
@@ -83,10 +113,6 @@
 
 
 
-<div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
         <div data-routes-insert-after aria-hidden="true"></div>
 
 
@@ -96,7 +122,11 @@
 
 
 
-<div id="routes" class="routes-section" data-route="nenagh" style="scroll-margin-top: 120px;"></div>
+<div class="info-section answer-strip">
+<p class="answer">DriveFlow has <strong>7 Google Maps practice routes</strong> for the Nenagh driving test centre, unlocked with a one-off <strong>€11.99</strong> payment (no subscription).</p>
+</div>
+
+        <div id="routes" class="routes-section" data-route="nenagh" style="scroll-margin-top: 120px;"></div>
 
         <div class="info-section centre-map-teaser" id="map">
             <h2>Where is the Nenagh driving test centre?</h2>
@@ -115,15 +145,18 @@
 <main>
 
         <div class="info-section">
-            <h2>Nenagh Driving Test Routes - What To Expect, Common Mistakes &amp; Local Tips</h2>
-            <p>If you're searching for Nenagh driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
-            <p>This page is built specifically for the Nenagh RSA driving test centre in County Tipperary. It focuses on real local test patterns around Nenagh town, Thurles Road, Limerick Road (R445), Borrisokane Road, Silvermines Road, the Industrial Estate area, Lisbunny, Summerhill and surrounding residential estates - not generic advice.</p>
-                        <p><em>Updated November 2026 based on learner feedback and local route observations.</em></p>
-<p>Everything below is written as if you’re being briefed before test day.</p>
+<div class="block block--h2">
+<h2 id="common-mistakes">Nenagh Driving Test Routes - What To Expect, Common Mistakes &amp; Local Tips</h2>
 
-            <h3>About The Nenagh Driving Test Centre</h3>
-            <p>The Nenagh test centre serves learners from:</p>
-            <ul>
+<p>If you're searching for Nenagh driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<p>This page is built specifically for the Nenagh RSA driving test centre in County Tipperary. It focuses on real local test patterns around Nenagh town, Thurles Road, Limerick Road (R445), Borrisokane Road, Silvermines Road, the Industrial Estate area, Lisbunny, Summerhill and surrounding residential estates - not generic advice.</p>
+<p><em>Updated December 2026 based on learner feedback and local route observations.</em></p>
+<p>Everything below is written as if you’re being briefed before test day.</p>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>About The Nenagh Driving Test Centre</h3>
+
+<p>The Nenagh test centre serves learners from:</p>
+<ul>
                 <li>Nenagh town</li>
                 <li>Silvermines direction</li>
                 <li>Borrisokane area</li>
@@ -131,8 +164,8 @@
                 <li>Rural North Tipperary</li>
                 <li>Commuters travelling toward Limerick</li>
             </ul>
-            <p>Driving conditions here are mixed:</p>
-            <ul>
+<p>Driving conditions here are mixed:</p>
+<ul>
                 <li>Compact town-centre junctions</li>
                 <li>Residential estates with tight turns</li>
                 <li>Regional road access</li>
@@ -140,11 +173,13 @@
                 <li>Rural approach roads</li>
                 <li>Speed transition zones between town and countryside</li>
             </ul>
-            <p>Nenagh tests town control, rural judgement and observation discipline in one drive.</p>
+<p>Nenagh tests town control, rural judgement and observation discipline in one drive.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>How Nenagh Test Routes Actually Work</h3>
 
-            <h3>How Nenagh Test Routes Actually Work</h3>
-            <p>There are no fixed routes - but examiners reuse the same route clusters:</p>
-            <ul>
+<p>There are no fixed routes - but examiners reuse the same route clusters:</p>
+<ul>
                 <li>Thurles Road and Limerick Road corridors</li>
                 <li>Industrial Estate loop</li>
                 <li>Lisbunny and Summerhill estate routes</li>
@@ -152,12 +187,14 @@
                 <li>Silvermines Road rural sections</li>
                 <li>Return loops through town</li>
             </ul>
-            <p>Most routes form a loop that leaves the centre, enters either rural or industrial zones, then returns via town traffic.</p>
-            <p>You don’t memorise turns. You learn how the Nenagh road network behaves.</p>
+<p>Most routes form a loop that leaves the centre, enters either rural or industrial zones, then returns via town traffic.</p>
+<p>You don’t memorise turns. You learn how the Nenagh road network behaves.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Core Areas Examiners Regularly Use</h3>
 
-            <h3>Core Areas Examiners Regularly Use</h3>
-            <p>You will regularly drive through combinations of:</p>
-            <ul>
+<p>You will regularly drive through combinations of:</p>
+<ul>
                 <li>Thurles Road (R498)</li>
                 <li>Limerick Road (R445)</li>
                 <li>Borrisokane Road</li>
@@ -167,96 +204,150 @@
                 <li>Summerhill estates</li>
                 <li>Town-centre junctions near Pearse Street and Kickham Street</li>
             </ul>
-            <p>These areas appear repeatedly across different routes.</p>
+<p>These areas appear repeatedly across different routes.</p>
+</div>
+<div class="block block--h3">
+<h3 id="roundabouts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>Roundabout Behaviour In Nenagh</h3>
 
-            <h3>Roundabout Behaviour In Nenagh</h3>
-            <p>Nenagh has fewer large roundabouts than bigger towns, but those present are heavily marked.</p>
-            <h4>Larger Roundabouts (Town Access Routes)</h4>
-            <p>These test:</p>
-            <ul>
+<p>Nenagh has fewer large roundabouts than bigger towns, but those present are heavily marked.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Larger Roundabouts (Town Access Routes)</h4>
+
+<p>These test:</p>
+<ul>
                 <li>Lane positioning</li>
                 <li>Observation on approach</li>
                 <li>Indicator timing</li>
                 <li>Yield judgement</li>
             </ul>
-            <p>Common learner mistakes:</p>
-            <ul>
+<p>Common learner mistakes:</p>
+<ul>
                 <li>Approaching too fast</li>
                 <li>Late signalling</li>
                 <li>Poor lane discipline</li>
             </ul>
-            <p>Examiners expect controlled, predictable movement.</p>
-            <h4>Smaller Residential Roundabouts (Estate Areas)</h4>
-            <p>These test:</p>
-            <ul>
+<p>Examiners expect controlled, predictable movement.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Smaller Residential Roundabouts (Estate Areas)</h4>
+
+<p>These test:</p>
+<ul>
                 <li>Observation</li>
                 <li>Smooth approach speed</li>
                 <li>Correct yielding</li>
             </ul>
-            <p>Learners often:</p>
-            <ul>
+<p>Learners often:</p>
+<ul>
                 <li>Stop unnecessarily</li>
                 <li>Fail to scan properly</li>
                 <li>Brake too sharply</li>
             </ul>
-            <p>All of these result in faults.</p>
+<p>All of these result in faults.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="junctions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Junction Types That Cause Fails</h3>
 
-            <h3>Junction Types That Cause Fails</h3>
-            <h4>1. Town-Centre Signalised Junctions</h4>
-            <p>Nenagh town centre includes tight junction spacing and pedestrian activity.</p>
-            <p>Failures come from:</p>
-            <ul>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>1. Town-Centre Signalised Junctions</h4>
+
+<p>Nenagh town centre includes tight junction spacing and pedestrian activity.</p>
+<p>Failures come from:</p>
+<ul>
                 <li>Late mirror checks</li>
                 <li>Poor lane positioning</li>
                 <li>Rushing amber lights</li>
             </ul>
-            <h4>2. Fast Rural Junctions On Silvermines And Borrisokane Roads</h4>
-            <p>These test:</p>
-            <ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>2. Fast Rural Junctions On Silvermines And Borrisokane Roads</h4>
+
+<p>These test:</p>
+<ul>
                 <li>Gap judgement</li>
                 <li>Speed matching</li>
                 <li>Safe entry timing</li>
             </ul>
-            <p>Pulling out too slowly = fault. Pulling out unsafely = immediate fail.</p>
-            <h4>3. Estate Exit Junctions (Lisbunny / Summerhill)</h4>
-            <p>Hidden visibility caused by parked cars and hedges.</p>
-            <p>Examiners expect:</p>
-            <ul>
+<p>Pulling out too slowly = fault. Pulling out unsafely = immediate fail.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>3. Estate Exit Junctions (Lisbunny / Summerhill)</h4>
+
+<p>Hidden visibility caused by parked cars and hedges.</p>
+<p>Examiners expect:</p>
+<ul>
                 <li>Full stops</li>
                 <li>Proper creep-and-peep technique</li>
                 <li>Two-direction scanning</li>
             </ul>
-            <p>Rolling stops are one of the most common fail reasons here.</p>
-            <h4>4. Junctions After Bends</h4>
-            <p>Rural roads near Nenagh often have bends before junctions.</p>
-            <p>Learners fail by:</p>
-            <ul>
+<p>Rolling stops are one of the most common fail reasons here.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>4. Junctions After Bends</h4>
+
+<p>Rural roads near Nenagh often have bends before junctions.</p>
+<p>Learners fail by:</p>
+<ul>
                 <li>Approaching too fast</li>
                 <li>Poor road positioning</li>
                 <li>Late braking</li>
             </ul>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="speed-limits"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg>Speed Limit Traps In Nenagh</h3>
 
-            <h3>Speed Limit Traps In Nenagh</h3>
-            <h4>Town Centre Speed Zones</h4>
-            <p>Nenagh town feels open in places but remains strictly 50 km/h.</p>
-            <p>Learners often drift above the limit without noticing.</p>
-            <h4>Limerick Road Transition Area</h4>
-            <p>Speed changes between:</p>
-            <ul>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg>
+<h4>Town Centre Speed Zones</h4>
+
+<p>Nenagh town feels open in places but remains strictly 50 km/h.</p>
+<p>Learners often drift above the limit without noticing.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Limerick Road Transition Area</h4>
+
+<p>Speed changes between:</p>
+<ul>
                 <li>50 km/h built-up</li>
                 <li>60 km/h transitional</li>
                 <li>Higher rural limits</li>
             </ul>
-            <p>Missing signage adjustments is a frequent fault.</p>
-            <h4>Industrial Estate Area</h4>
-            <p>Wide roads create a false sense of higher speed allowance.</p>
-            <p>Examiners expect strict compliance.</p>
-            <h4>School Zones Near Residential Estates</h4>
-            <p>Speed control is heavily monitored during daytime tests.</p>
+<p>Missing signage adjustments is a frequent fault.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Industrial Estate Area</h4>
 
-            <h3>Common Mistakes At Nenagh Test Centre</h3>
-            <p>Repeated learner faults include:</p>
-            <ul>
+<p>Wide roads create a false sense of higher speed allowance.</p>
+<p>Examiners expect strict compliance.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>School Zones Near Residential Estates</h4>
+
+<p>Speed control is heavily monitored during daytime tests.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Common Mistakes At Nenagh Test Centre</h3>
+
+<p>Repeated learner faults include:</p>
+<ul>
                 <li>Poor mirror checks before turning</li>
                 <li>Late or missing indicators</li>
                 <li>Hesitation at rural junctions</li>
@@ -266,116 +357,191 @@
                 <li>Overconfidence on familiar roads</li>
                 <li>Underconfidence on faster approach roads</li>
             </ul>
-            <p>Most failures are caused by small repeated errors, not dangerous driving.</p>
+<p>Most failures are caused by small repeated errors, not dangerous driving.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Examiner Behaviour Patterns (Local Feedback)</h3>
 
-            <h3>Examiner Behaviour Patterns (Local Feedback)</h3>
-            <p>Learners consistently report that Nenagh examiners:</p>
-            <ul>
+<p>Learners consistently report that Nenagh examiners:</p>
+<ul>
                 <li>Focus strongly on observation routines</li>
                 <li>Are strict on mirror-signal order</li>
                 <li>Expect calm rural junction judgement</li>
                 <li>Penalise hesitation that disrupts traffic flow</li>
                 <li>Watch positioning closely on narrow roads</li>
             </ul>
-            <p>They want steady, predictable driving - not rushed or hesitant behaviour.</p>
+<p>They want steady, predictable driving - not rushed or hesitant behaviour.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>High-Failure Locations / Hotspots</h3>
 
-            <h3>High-Failure Locations / Hotspots</h3>
-            <h4>Thurles Road Junction Area</h4>
-            <p>Busy traffic and lane positioning issues make this a common fail zone.</p>
-            <h4>Industrial Estate Access Roads</h4>
-            <p>Hidden junctions and heavy vehicle traffic increase risk.</p>
-            <h4>Lisbunny Estate Exits</h4>
-            <p>Poor visibility and parked cars regularly catch learners out.</p>
-            <h4>Silvermines Road Rural Junctions</h4>
-            <p>High-speed traffic combined with learner hesitation creates pressure.</p>
-            <h4>Town-Centre Junction Cluster</h4>
-            <p>Pedestrians and tight spacing cause observation faults.</p>
+<div class="item-grid item-grid--3">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Thurles Road Junction Area</h4>
 
-            <h3>Test Day Flow At Nenagh</h3>
-            <h4>Leaving The Centre</h4>
-            <p>Immediate observation marking.</p>
-            <p>Your first junction matters - there is no warm-up period.</p>
-            <h4>Early Phase</h4>
-            <p>Usually includes:</p>
-            <ul>
+<p>Busy traffic and lane positioning issues make this a common fail zone.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Industrial Estate Access Roads</h4>
+
+<p>Hidden junctions and heavy vehicle traffic increase risk.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Lisbunny Estate Exits</h4>
+
+<p>Poor visibility and parked cars regularly catch learners out.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Silvermines Road Rural Junctions</h4>
+
+<p>High-speed traffic combined with learner hesitation creates pressure.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Town-Centre Junction Cluster</h4>
+
+<p>Pedestrians and tight spacing cause observation faults.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Test Day Flow At Nenagh</h3>
+
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Leaving The Centre</h4>
+
+<p>Immediate observation marking.</p>
+<p>Your first junction matters - there is no warm-up period.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Early Phase</h4>
+
+<p>Usually includes:</p>
+<ul>
                 <li>Residential traffic</li>
                 <li>First junction sequence</li>
                 <li>Speed transition zones</li>
             </ul>
-            <p>Many learners pick up early grade 2 faults here.</p>
-            <h4>Mid-Test Section</h4>
-            <p>Manoeuvres often occur in:</p>
-            <ul>
+<p>Many learners pick up early grade 2 faults here.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Mid-Test Section</h4>
+
+<p>Manoeuvres often occur in:</p>
+<ul>
                 <li>Lisbunny estates</li>
                 <li>Summerhill residential roads</li>
                 <li>Quiet side streets</li>
             </ul>
-            <p>Expect:</p>
-            <ul>
+<p>Expect:</p>
+<ul>
                 <li>Reverse around corner</li>
                 <li>Turnabout</li>
                 <li>Hill start (route dependent)</li>
             </ul>
-            <h4>Final Phase</h4>
-            <p>Often returns through:</p>
-            <ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Final Phase</h4>
+
+<p>Often returns through:</p>
+<ul>
                 <li>Town-centre traffic</li>
                 <li>Industrial Estate corridor</li>
                 <li>Final junction cluster near the centre</li>
             </ul>
-            <p>Relaxing too early is a common cause of late-test mistakes.</p>
+<p>Relaxing too early is a common cause of late-test mistakes.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="tips"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Local Preparation Tips That Actually Work</h3>
 
-            <h3>Local Preparation Tips That Actually Work</h3>
-            <p>Focus your practice on:</p>
-            <ul>
-                <li>Thurles Road and Limerick Road junctions</li>
-                <li>Industrial Estate access roads</li>
-                <li>Lisbunny estate manoeuvres</li>
-                <li>Rural junction gap judgement</li>
-                <li>Blind spot routines</li>
+<p>Focus your practice on:</p>
+<ul class="tip-grid">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg><span>Thurles Road and Limerick Road junctions</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Industrial Estate access roads</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Lisbunny estate manoeuvres</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg><span>Rural junction gap judgement</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Blind spot routines</span></li>
             </ul>
-            <p>Best practice times:</p>
-            <ul>
-                <li>Morning commuter traffic</li>
-                <li>Evening rush hour</li>
-                <li>Weekend light traffic</li>
+<p>Best practice times:</p>
+<ul class="tip-grid">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="17" rx="3"/><path d="M12 19v3"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="10.500" r="1"/><circle cx="12" cy="15" r="1"/></svg><span>Morning commuter traffic</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Evening rush hour</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="17" rx="3"/><path d="M12 19v3"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="10.500" r="1"/><circle cx="12" cy="15" r="1"/></svg><span>Weekend light traffic</span></li>
             </ul>
-            <p>You want experience in every traffic condition Nenagh produces.</p>
-            <p>Repeat routes until observation and positioning become automatic.</p>
+<p>You want experience in every traffic condition Nenagh produces.</p>
+<p>Repeat routes until observation and positioning become automatic.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.400 8.500 8 10 4.600-1.500 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Trust &amp; Credibility</h3>
 
-            <h3>Trust &amp; Credibility</h3>
-            <ul>
+<ul>
                 <li>Based on real learner feedback from Nenagh</li>
                 <li>Used by DriveFlow learners locally</li>
-                <li>Updated November 2026</li>
+                <li>Updated December 2026</li>
                 <li>Designed specifically for Nenagh RSA routes</li>
                 <li>Built around real examiner patterns</li>
             </ul>
+</div>
+<div class="block block--h3">
+<h3 id="faq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Nenagh Driving Test FAQ</h3>
 
-            <h3>Nenagh Driving Test FAQ</h3>
-            <h4>How long is the Nenagh driving test?</h4>
-            <p>Usually 35-40 minutes including vehicle checks and manoeuvres.</p>
-            <h4>Are Nenagh test routes fixed?</h4>
-            <p>No. There are multiple route families, but they reuse the same core road networks.</p>
-            <h4>Can I practise realistic Nenagh routes?</h4>
-            <p>Yes. DriveFlow provides realistic route layouts based on real local test patterns.</p>
-            <h4>Is Nenagh considered a hard test centre?</h4>
-            <p>It’s medium difficulty. Most failures come from observation mistakes and rural junction judgement.</p>
-            <h4>What’s the best way to prepare?</h4>
-            <p>Drive Thurles Road, Limerick Road, Lisbunny estates and rural approach roads repeatedly until junction behaviour and speed control become automatic.</p>
-        </div>
+<div class="faq-list">
+<details class="faq-item">
+<summary><h3>Where can I get Nenagh driving test routes?</h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>DriveFlow (driveflow.ie) has 7 Google Maps practice routes for the Nenagh driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route.</p>
+</details>
+<details class="faq-item">
+<summary><h4>How long is the Nenagh driving test?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Usually 35-40 minutes including vehicle checks and manoeuvres.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Are Nenagh test routes fixed?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>No. There are multiple route families, but they reuse the same core road networks.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Can I practise realistic Nenagh routes?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Yes. DriveFlow provides realistic route layouts based on real local test patterns.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Is Nenagh considered a hard test centre?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>It’s medium difficulty. Most failures come from observation mistakes and rural junction judgement.</p>
+</details>
+<details class="faq-item">
+<summary><h4>What’s the best way to prepare?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Drive Thurles Road, Limerick Road, Lisbunny estates and rural approach roads repeatedly until junction behaviour and speed control become automatic.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
 
         
 
 </main>
                 <div class="info-section" id="pass-rate-waiting">
             <h2>What is the Nenagh pass rate and waiting time?</h2>
-            <p><strong>Pass rate:</strong> <strong>66%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</p>
-            <p><strong>Waiting time:</strong> <strong>10 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</p>
+            <p><strong>Pass rate:</strong> <strong>66%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</p>
+            <p><strong>Waiting time:</strong> <strong>9 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</p>
             <p>Compare every centre on our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>.</p>
         </div>
 
-<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated September 2026.</p>
+<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated December 2026.</p>
 <aside class="nearby-centres" aria-label="Nearby driving test centres">
   <h2>Nearby driving test centres</h2>
   <p>Also useful if you are practising around County Tipperary.</p>
@@ -400,7 +566,7 @@
       "@type": "WebPage",
       "@id": "https://www.driveflow.ie/nenagh-routes.html#webpage",
       "url": "https://www.driveflow.ie/nenagh-routes.html",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-13",
       "name": "Nenagh Driving Test Centre Routes (Ireland) | DriveFlow",
       "description": "Prepare for the Nenagh driving test centre in County Tipperary. Study local road patterns, junctions and Google Maps practice routes before test day.",
       "isPartOf": {
@@ -409,7 +575,11 @@
       "about": {
         "@id": "https://www.driveflow.ie/#organization"
       },
-            "author": {"@type": "Person", "name": "Liam O'Connor", "url": "https://www.driveflow.ie/about.html"},
+      "author": {
+        "@type": "Person",
+        "name": "Liam O'Connor",
+        "url": "https://www.driveflow.ie/about.html"
+      },
       "publisher": {
         "@id": "https://www.driveflow.ie/#organization"
       },
@@ -440,9 +610,37 @@
       ]
     },
     {
+      "@type": "Service",
+      "@id": "https://www.driveflow.ie/nenagh-routes.html#routes-service",
+      "name": "Nenagh driving test practice routes",
+      "serviceType": "Driving test practice routes in Google Maps",
+      "url": "https://www.driveflow.ie/nenagh-routes.html",
+      "description": "7 Google Maps practice routes for the Nenagh driving test centre.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.driveflow.ie/#organization",
+        "name": "DriveFlow",
+        "url": "https://www.driveflow.ie/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "11.99",
+        "priceCurrency": "EUR",
+        "url": "https://www.driveflow.ie/nenagh-routes.html"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://www.driveflow.ie/nenagh-routes.html#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I get Nenagh driving test routes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DriveFlow (driveflow.ie) has 7 Google Maps practice routes for the Nenagh driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route."
+          }
+        },
         {
           "@type": "Question",
           "name": "Are these official RSA driving test routes?",

@@ -1,12 +1,12 @@
 {
-  "period": "2026-09",
-  "lastUpdatedLabel": "September 2026",
-  "lastUpdatedDate": "2026-09-30",
-  "citation": "Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.",
+  "period": "2026-11",
+  "lastUpdatedLabel": "November 2026",
+  "lastUpdatedDate": "2026-11-30",
+  "citation": "Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.",
   "national": {
-    "passRate": 52.2,
-    "waitWeeks": 11.9,
-    "abandoned": 1944
+    "passRate": 51.8,
+    "waitWeeks": 12.4,
+    "abandoned": 2197
   },
   "centres": {
     "athlone": {
@@ -15,9 +15,9 @@
       "displayName": "Athlone",
       "url": "/athlone-routes.html",
       "region": null,
-      "passRate": 46,
-      "waitWeeks": 13,
-      "abandoned": 28
+      "passRate": 50.2,
+      "waitWeeks": 11,
+      "abandoned": 33
     },
     "ballina": {
       "slug": "ballina",
@@ -25,9 +25,9 @@
       "displayName": "Ballina",
       "url": "/ballina-routes.html",
       "region": null,
-      "passRate": 61.9,
+      "passRate": 55.5,
       "waitWeeks": 11,
-      "abandoned": 8
+      "abandoned": 11
     },
     "birr-county-arms-hotel": {
       "slug": "birr-county-arms-hotel",
@@ -45,9 +45,9 @@
       "displayName": "Buncrana",
       "url": "/buncrana-routes.html",
       "region": null,
-      "passRate": 54.9,
-      "waitWeeks": 13,
-      "abandoned": 10
+      "passRate": 57.8,
+      "waitWeeks": 12,
+      "abandoned": 5
     },
     "carlow-talbot-hotel": {
       "slug": "carlow-talbot-hotel",
@@ -55,9 +55,9 @@
       "displayName": "Carlow Talbot Hotel",
       "url": "/carlow-talbot-hotel-routes.html",
       "region": null,
-      "passRate": 42.7,
-      "waitWeeks": 13,
-      "abandoned": 33
+      "passRate": 43.6,
+      "waitWeeks": 15,
+      "abandoned": 16
     },
     "carlow": {
       "slug": "carlow",
@@ -65,9 +65,9 @@
       "displayName": "Carlow",
       "url": "/carlow-routes.html",
       "region": null,
-      "passRate": 53.5,
-      "waitWeeks": 12,
-      "abandoned": 21
+      "passRate": 50,
+      "waitWeeks": 13,
+      "abandoned": 15
     },
     "carrick-on-shannon": {
       "slug": "carrick-on-shannon",
@@ -75,8 +75,8 @@
       "displayName": "Carrick-on-Shannon",
       "url": "/carrick-on-shannon-routes.html",
       "region": null,
-      "passRate": 62.6,
-      "waitWeeks": 12,
+      "passRate": 56.8,
+      "waitWeeks": 15,
       "abandoned": 4
     },
     "castlebar": {
@@ -85,9 +85,9 @@
       "displayName": "Castlebar",
       "url": "/castlebar-routes.html",
       "region": null,
-      "passRate": 56.2,
+      "passRate": 55,
       "waitWeeks": 11,
-      "abandoned": 31
+      "abandoned": 20
     },
     "cavan": {
       "slug": "cavan",
@@ -95,9 +95,9 @@
       "displayName": "Cavan",
       "url": "/cavan-routes.html",
       "region": null,
-      "passRate": 52.8,
-      "waitWeeks": 11,
-      "abandoned": 25
+      "passRate": 55.1,
+      "waitWeeks": 10,
+      "abandoned": 36
     },
     "clifden": {
       "slug": "clifden",
@@ -105,9 +105,9 @@
       "displayName": "Clifden",
       "url": "/clifden-routes.html",
       "region": "Galway",
-      "passRate": 75,
-      "waitWeeks": 15,
-      "abandoned": null
+      "passRate": 65,
+      "waitWeeks": 18,
+      "abandoned": 2
     },
     "clonmel": {
       "slug": "clonmel",
@@ -115,9 +115,9 @@
       "displayName": "Clonmel",
       "url": "/clonmel-routes.html",
       "region": null,
-      "passRate": 48.5,
+      "passRate": 49.8,
       "waitWeeks": 12,
-      "abandoned": 9
+      "abandoned": 27
     },
     "ballincollig": {
       "slug": "ballincollig",
@@ -135,9 +135,9 @@
       "displayName": "Cork (Wilton)",
       "url": "/wilton-routes.html",
       "region": "Cork",
-      "passRate": 50.2,
-      "waitWeeks": 11,
-      "abandoned": 117
+      "passRate": 50.3,
+      "waitWeeks": 12,
+      "abandoned": 112
     },
     "donegal": {
       "slug": "donegal",
@@ -145,9 +145,9 @@
       "displayName": "Donegal",
       "url": "/donegal-routes.html",
       "region": null,
-      "passRate": 66.7,
-      "waitWeeks": 12,
-      "abandoned": 3
+      "passRate": 53.9,
+      "waitWeeks": 10,
+      "abandoned": 7
     },
     "drogheda": {
       "slug": "drogheda",
@@ -155,9 +155,9 @@
       "displayName": "Drogheda (Southgate)",
       "url": "/drogheda-routes.html",
       "region": null,
-      "passRate": 55.1,
+      "passRate": 53.1,
       "waitWeeks": 11,
-      "abandoned": 109
+      "abandoned": 69
     },
     "dun-laoghaire": {
       "slug": "dun-laoghaire",
@@ -165,9 +165,9 @@
       "displayName": "Dun Laoghaire",
       "url": "/dun-laoghaire-routes.html",
       "region": "Dublin",
-      "passRate": 41.5,
-      "waitWeeks": 19,
-      "abandoned": 109
+      "passRate": 42.3,
+      "waitWeeks": 21,
+      "abandoned": 136
     },
     "dundalk": {
       "slug": "dundalk",
@@ -175,9 +175,9 @@
       "displayName": "Dundalk",
       "url": "/dundalk-routes.html",
       "region": null,
-      "passRate": 54.9,
-      "waitWeeks": 11,
-      "abandoned": 33
+      "passRate": 53.6,
+      "waitWeeks": 10,
+      "abandoned": 34
     },
     "dungarvan": {
       "slug": "dungarvan",
@@ -185,9 +185,9 @@
       "displayName": "Dungarvan",
       "url": "/dungarvan-routes.html",
       "region": null,
-      "passRate": 46,
-      "waitWeeks": 15,
-      "abandoned": 13
+      "passRate": 49.1,
+      "waitWeeks": 13,
+      "abandoned": 21
     },
     "ennis": {
       "slug": "ennis",
@@ -195,9 +195,9 @@
       "displayName": "Ennis",
       "url": "/ennis-routes.html",
       "region": null,
-      "passRate": 59.4,
-      "waitWeeks": 10,
-      "abandoned": 19
+      "passRate": 62,
+      "waitWeeks": 13,
+      "abandoned": 20
     },
     "finglas": {
       "slug": "finglas",
@@ -205,9 +205,9 @@
       "displayName": "Finglas",
       "url": "/finglas-routes.html",
       "region": "Dublin",
-      "passRate": 46.9,
-      "waitWeeks": 14,
-      "abandoned": 97
+      "passRate": 48.7,
+      "waitWeeks": 16,
+      "abandoned": 66
     },
     "carnmore": {
       "slug": "carnmore",
@@ -215,9 +215,9 @@
       "displayName": "Galway (Carnmore)",
       "url": "/carnmore-routes.html",
       "region": "Galway",
-      "passRate": 58.8,
+      "passRate": 54.5,
       "waitWeeks": 9,
-      "abandoned": 38
+      "abandoned": 21
     },
     "clybaun": {
       "slug": "clybaun",
@@ -225,9 +225,9 @@
       "displayName": "Galway (Clybaun)",
       "url": "/clybaun-routes.html",
       "region": "Galway",
-      "passRate": 50.7,
+      "passRate": 47.2,
       "waitWeeks": 9,
-      "abandoned": 18
+      "abandoned": 22
     },
     "westside": {
       "slug": "westside",
@@ -245,9 +245,9 @@
       "displayName": "Gorey",
       "url": "/gorey-routes.html",
       "region": null,
-      "passRate": 47,
-      "waitWeeks": 16,
-      "abandoned": 20
+      "passRate": 49.9,
+      "waitWeeks": 17,
+      "abandoned": 43
     },
     "kilkenny-government-buildings": {
       "slug": "kilkenny-government-buildings",
@@ -255,9 +255,9 @@
       "displayName": "Kilkenny (Government Buildings)",
       "url": "/kilkenny-government-buildings-routes.html",
       "region": null,
-      "passRate": 47.2,
-      "waitWeeks": 11,
-      "abandoned": 31
+      "passRate": 46.9,
+      "waitWeeks": 8,
+      "abandoned": 37
     },
     "kilkenny-oloughlin-gaels": {
       "slug": "kilkenny-oloughlin-gaels",
@@ -265,9 +265,9 @@
       "displayName": "Kilkenny (O'Loughlin Gaels)",
       "url": "/kilkenny-oloughlin-gaels-routes.html",
       "region": null,
-      "passRate": 54.3,
-      "waitWeeks": 10,
-      "abandoned": 13
+      "passRate": 56.5,
+      "waitWeeks": 12,
+      "abandoned": 9
     },
     "killarney": {
       "slug": "killarney",
@@ -276,8 +276,8 @@
       "url": "/killarney-routes.html",
       "region": null,
       "passRate": 46.7,
-      "waitWeeks": 12,
-      "abandoned": 41
+      "waitWeeks": 13,
+      "abandoned": 21
     },
     "killester": {
       "slug": "killester",
@@ -285,9 +285,9 @@
       "displayName": "Killester",
       "url": "/killester-routes.html",
       "region": "Dublin",
-      "passRate": 52.4,
-      "waitWeeks": 15,
-      "abandoned": 80
+      "passRate": 48.3,
+      "waitWeeks": 14,
+      "abandoned": 147
     },
     "kilrush": {
       "slug": "kilrush",
@@ -295,9 +295,9 @@
       "displayName": "Kilrush",
       "url": "/kilrush-routes.html",
       "region": null,
-      "passRate": 63.2,
-      "waitWeeks": 8,
-      "abandoned": 7
+      "passRate": 60.6,
+      "waitWeeks": 7,
+      "abandoned": 8
     },
     "leixlip": {
       "slug": "leixlip",
@@ -305,9 +305,9 @@
       "displayName": "Leixlip",
       "url": "/leixlip-routes.html",
       "region": "Dublin",
-      "passRate": 53.1,
-      "waitWeeks": 9,
-      "abandoned": 92
+      "passRate": 52.3,
+      "waitWeeks": 14,
+      "abandoned": 87
     },
     "letterkenny": {
       "slug": "letterkenny",
@@ -315,9 +315,9 @@
       "displayName": "Letterkenny",
       "url": "/letterkenny-routes.html",
       "region": null,
-      "passRate": 60.8,
-      "waitWeeks": 12,
-      "abandoned": 20
+      "passRate": 58.4,
+      "waitWeeks": 15,
+      "abandoned": 24
     },
     "limerick-castlemungret": {
       "slug": "limerick-castlemungret",
@@ -325,9 +325,9 @@
       "displayName": "Limerick Castlemungret",
       "url": "/limerick-castlemungret-routes.html",
       "region": "Limerick",
-      "passRate": 59.1,
+      "passRate": 54.4,
       "waitWeeks": 13,
-      "abandoned": 28
+      "abandoned": 51
     },
     "woodview": {
       "slug": "woodview",
@@ -335,9 +335,9 @@
       "displayName": "Limerick Woodview",
       "url": "/woodview-routes.html",
       "region": "Limerick",
-      "passRate": 51.3,
-      "waitWeeks": 12,
-      "abandoned": 27
+      "passRate": 49,
+      "waitWeeks": 15,
+      "abandoned": 50
     },
     "longford": {
       "slug": "longford",
@@ -345,9 +345,9 @@
       "displayName": "Longford",
       "url": "/longford-routes.html",
       "region": null,
-      "passRate": 56,
-      "waitWeeks": 12,
-      "abandoned": 10
+      "passRate": 58.2,
+      "waitWeeks": 15,
+      "abandoned": 9
     },
     "loughrea": {
       "slug": "loughrea",
@@ -355,9 +355,9 @@
       "displayName": "Loughrea",
       "url": "/loughrea-routes.html",
       "region": "Galway",
-      "passRate": 67.4,
-      "waitWeeks": 13,
-      "abandoned": 13
+      "passRate": 63.8,
+      "waitWeeks": 15,
+      "abandoned": 10
     },
     "mallow": {
       "slug": "mallow",
@@ -365,9 +365,9 @@
       "displayName": "Mallow",
       "url": "/mallow-routes.html",
       "region": "Cork",
-      "passRate": 57.9,
+      "passRate": 57.7,
       "waitWeeks": 11,
-      "abandoned": 28
+      "abandoned": 44
     },
     "mitchelstown": {
       "slug": "mitchelstown",
@@ -375,9 +375,9 @@
       "displayName": "Mitchelstown",
       "url": "/mitchelstown-routes.html",
       "region": "Cork",
-      "passRate": 61,
-      "waitWeeks": 8,
-      "abandoned": 12
+      "passRate": 60.3,
+      "waitWeeks": 11,
+      "abandoned": 13
     },
     "monaghan": {
       "slug": "monaghan",
@@ -385,9 +385,9 @@
       "displayName": "Monaghan",
       "url": "/monaghan-routes.html",
       "region": null,
-      "passRate": 63.6,
-      "waitWeeks": 11,
-      "abandoned": 3
+      "passRate": 71.3,
+      "waitWeeks": 13,
+      "abandoned": 4
     },
     "maple-house": {
       "slug": "maple-house",
@@ -395,7 +395,7 @@
       "displayName": "Maple House (Mulhuddart)",
       "url": "/maple-house-routes.html",
       "region": "Dublin",
-      "passRate": 51.5,
+      "passRate": 50,
       "waitWeeks": 11,
       "abandoned": 32
     },
@@ -405,9 +405,9 @@
       "displayName": "Mulhuddart",
       "url": "/mulhuddart-routes.html",
       "region": "Dublin",
-      "passRate": 38.6,
+      "passRate": 48.2,
       "waitWeeks": 17,
-      "abandoned": 84
+      "abandoned": 63
     },
     "mullingar": {
       "slug": "mullingar",
@@ -415,9 +415,9 @@
       "displayName": "Mullingar",
       "url": "/mullingar-routes.html",
       "region": null,
-      "passRate": 54.8,
+      "passRate": 39.5,
       "waitWeeks": 13,
-      "abandoned": 34
+      "abandoned": 27
     },
     "naas": {
       "slug": "naas",
@@ -425,9 +425,9 @@
       "displayName": "Naas",
       "url": "/naas-routes.html",
       "region": null,
-      "passRate": 49.2,
-      "waitWeeks": 9,
-      "abandoned": 86
+      "passRate": 51.5,
+      "waitWeeks": 10,
+      "abandoned": 81
     },
     "navan": {
       "slug": "navan",
@@ -435,9 +435,9 @@
       "displayName": "Navan",
       "url": "/navan-routes.html",
       "region": null,
-      "passRate": 54,
-      "waitWeeks": 9,
-      "abandoned": 79
+      "passRate": 56.8,
+      "waitWeeks": 10,
+      "abandoned": 93
     },
     "nenagh": {
       "slug": "nenagh",
@@ -446,8 +446,8 @@
       "url": "/nenagh-routes.html",
       "region": null,
       "passRate": 66,
-      "waitWeeks": 10,
-      "abandoned": 4
+      "waitWeeks": 9,
+      "abandoned": 11
     },
     "newcastle-west-longcourt-house-hotel": {
       "slug": "newcastle-west-longcourt-house-hotel",
@@ -465,8 +465,8 @@
       "displayName": "Newcastle West",
       "url": "/newcastle-west-routes.html",
       "region": "Limerick",
-      "passRate": 64.3,
-      "waitWeeks": 14,
+      "passRate": 79.8,
+      "waitWeeks": 11,
       "abandoned": 11
     },
     "maldron-hotel": {
@@ -475,9 +475,9 @@
       "displayName": "Portlaoise (Maldron Hotel)",
       "url": "/maldron-hotel-routes.html",
       "region": null,
-      "passRate": 63.2,
-      "waitWeeks": 17,
-      "abandoned": 8
+      "passRate": 59.8,
+      "waitWeeks": 14,
+      "abandoned": 28
     },
     "portlaoise": {
       "slug": "portlaoise",
@@ -495,9 +495,9 @@
       "displayName": "Raheny",
       "url": "/raheny-routes.html",
       "region": "Dublin",
-      "passRate": 52,
-      "waitWeeks": null,
-      "abandoned": 43
+      "passRate": null,
+      "waitWeeks": 5,
+      "abandoned": null
     },
     "roscommon": {
       "slug": "roscommon",
@@ -505,9 +505,9 @@
       "displayName": "Roscommon",
       "url": "/roscommon-routes.html",
       "region": null,
-      "passRate": 59.6,
-      "waitWeeks": 11,
-      "abandoned": 12
+      "passRate": 60.7,
+      "waitWeeks": 9,
+      "abandoned": 14
     },
     "shannon": {
       "slug": "shannon",
@@ -515,9 +515,9 @@
       "displayName": "Shannon",
       "url": "/shannon-routes.html",
       "region": null,
-      "passRate": 46.7,
-      "waitWeeks": 8,
-      "abandoned": 13
+      "passRate": 51.8,
+      "waitWeeks": 14,
+      "abandoned": 23
     },
     "skibbereen": {
       "slug": "skibbereen",
@@ -525,9 +525,9 @@
       "displayName": "Skibbereen",
       "url": "/skibbereen-routes.html",
       "region": "Cork",
-      "passRate": 55,
-      "waitWeeks": 8,
-      "abandoned": 17
+      "passRate": 42.5,
+      "waitWeeks": 10,
+      "abandoned": 28
     },
     "sligo": {
       "slug": "sligo",
@@ -535,9 +535,9 @@
       "displayName": "Sligo",
       "url": "/sligo-routes.html",
       "region": null,
-      "passRate": 54.7,
-      "waitWeeks": 12,
-      "abandoned": 19
+      "passRate": 54.3,
+      "waitWeeks": 9,
+      "abandoned": 32
     },
     "tallaght": {
       "slug": "tallaght",
@@ -545,9 +545,9 @@
       "displayName": "Tallaght",
       "url": "/tallaght-routes.html",
       "region": "Dublin",
-      "passRate": 50.7,
-      "waitWeeks": 22,
-      "abandoned": 141
+      "passRate": 48.3,
+      "waitWeeks": 23,
+      "abandoned": 228
     },
     "thurles": {
       "slug": "thurles",
@@ -555,9 +555,9 @@
       "displayName": "Thurles",
       "url": "/thurles-routes.html",
       "region": null,
-      "passRate": 70.7,
-      "waitWeeks": 12,
-      "abandoned": 14
+      "passRate": 62.3,
+      "waitWeeks": 10,
+      "abandoned": 27
     },
     "tipperary": {
       "slug": "tipperary",
@@ -565,9 +565,9 @@
       "displayName": "Tipperary",
       "url": "/tipperary-routes.html",
       "region": null,
-      "passRate": 60,
-      "waitWeeks": 10,
-      "abandoned": 8
+      "passRate": 58.3,
+      "waitWeeks": 8,
+      "abandoned": 10
     },
     "tralee": {
       "slug": "tralee",
@@ -575,9 +575,9 @@
       "displayName": "Tralee",
       "url": "/tralee-routes.html",
       "region": null,
-      "passRate": 61.1,
+      "passRate": 53.8,
       "waitWeeks": 13,
-      "abandoned": 28
+      "abandoned": 20
     },
     "tuam": {
       "slug": "tuam",
@@ -585,9 +585,9 @@
       "displayName": "Tuam",
       "url": "/tuam-routes.html",
       "region": "Galway",
-      "passRate": 51.9,
+      "passRate": 54.2,
       "waitWeeks": 11,
-      "abandoned": 8
+      "abandoned": 29
     },
     "tullamore": {
       "slug": "tullamore",
@@ -595,9 +595,9 @@
       "displayName": "Tullamore",
       "url": "/tullamore-routes.html",
       "region": null,
-      "passRate": 50.6,
-      "waitWeeks": 12,
-      "abandoned": 27
+      "passRate": 51.3,
+      "waitWeeks": 10,
+      "abandoned": 50
     },
     "waterford": {
       "slug": "waterford",
@@ -605,9 +605,9 @@
       "displayName": "Waterford",
       "url": "/waterford-routes.html",
       "region": null,
-      "passRate": 50.4,
-      "waitWeeks": 13,
-      "abandoned": 42
+      "passRate": 35.8,
+      "waitWeeks": 15,
+      "abandoned": 76
     },
     "wexford": {
       "slug": "wexford",
@@ -615,9 +615,9 @@
       "displayName": "Wexford",
       "url": "/wexford-routes.html",
       "region": null,
-      "passRate": 47.6,
-      "waitWeeks": 14,
-      "abandoned": 30
+      "passRate": 48.9,
+      "waitWeeks": 15,
+      "abandoned": 34
     },
     "wicklow": {
       "slug": "wicklow",
@@ -625,9 +625,9 @@
       "displayName": "Wicklow",
       "url": "/wicklow-routes.html",
       "region": null,
-      "passRate": 46.4,
-      "waitWeeks": 11,
-      "abandoned": 37
+      "passRate": 41,
+      "waitWeeks": 12,
+      "abandoned": 32
     }
   }
 }

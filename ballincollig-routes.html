@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://www.driveflow.ie/backgroundForWeb.jpg">
 <title>Ballincollig Driving Test Routes – Maps &amp; Tips | DriveFlow</title>
 
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20261212b">
+<link rel="stylesheet" href="/centre-page.css?v=6">
 </head>
 
-<body>
+<body class="centre-page">
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
@@ -37,26 +40,53 @@
   </ol>
 </nav>
 <header class="page-header">
-            <h1>Ballincollig Driving Test Routes</h1>
+<div class="hero-copy">
+<h1>Ballincollig Driving Test Routes</h1>
             <p>Access detailed route information for the Ballincollig test centre</p>
-            <p style="margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 16px;">Practice the local roads, junctions and roundabouts before test day</p>
-            <p style="margin-top: 12px; color: var(--text-muted); font-size: 14px;"><em>Updated November 2026</em></p>
-        </header>
+            <p>Practice the local roads, junctions and roundabouts before test day</p>
+            <p class="updated"><em>Updated December 2026</em></p>
+</div>
+<img class="page-header-route-img" src="/images/blurred-route-preview.webp" alt="Blurred preview of a DriveFlow driving test route map" width="960" height="596" decoding="async">
+</header>
 
         <section class="centre-snapshot" aria-label="Ballincollig test centre snapshot">
             <h2>Ballincollig test centre snapshot</h2>
             <dl>
-                <dt>Pass rate</dt>
-                <dd>Category B pass rate not published for this centre in the September 2026 CSO release. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</dd>
-                <dt>Waiting time</dt>
-                <dd>Invite waiting time not published for this centre in the September 2026 CSO release. Check MyRoadSafety for live slots. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</dd>
-                <dt>Test length</dt>
-                <dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
-                <dt>Typical manoeuvres</dt>
-                <dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+<dt>Pass rate</dt>
+<dd>Category B pass rate not published for this centre in the November 2026 CSO release. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<dt>Waiting time</dt>
+<dd>Invite waiting time not published for this centre in the November 2026 CSO release. Check MyRoadSafety for live slots. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<dt>Test length</dt>
+<dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+<dt>Typical manoeuvres</dt>
+<dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+</div>
             </dl>
-            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Always confirm the exact centre address on your RSA booking letter.</p>
+            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Always confirm the exact centre address on your RSA booking letter.</p>
         </section>
+
+        <nav class="page-toc" aria-label="On this page">
+<a href="#map">Test centre map</a>
+<a href="#common-mistakes">Common mistakes</a>
+<a href="#roundabouts">Roundabouts</a>
+<a href="#junctions">Junctions</a>
+<a href="#speed-limits">Speed limits</a>
+<a href="#tips">Local tips</a>
+<a href="#faq">FAQ</a>
+<a href="#pass-rate-waiting">Pass rate &amp; wait</a>
+</nav>
+
 
         <section class="info-section free-route-card" id="free-route-1" aria-label="Ballincollig route preview">
             <details class="free-route-details">
@@ -83,10 +113,6 @@
 
 
 
-<div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
         <div data-routes-insert-after aria-hidden="true"></div>
 
 
@@ -96,7 +122,11 @@
 
 
 
-<div id="routes" class="routes-section" data-route="ballincollig" style="scroll-margin-top: 120px;"></div>
+<div class="info-section answer-strip">
+<p class="answer">DriveFlow has <strong>7 Google Maps practice routes</strong> for the Ballincollig driving test centre, unlocked with a one-off <strong>€11.99</strong> payment (no subscription).</p>
+</div>
+
+        <div id="routes" class="routes-section" data-route="ballincollig" style="scroll-margin-top: 120px;"></div>
 
         <div class="info-section centre-map-teaser" id="map">
             <h2>Where is the Ballincollig driving test centre?</h2>
@@ -115,15 +145,18 @@
 <main>
 
         <div class="info-section">
-            <h2>Ballincollig Driving Test Routes - What To Expect, Common Mistakes &amp; Local Tips</h2>
-            <p>If you're searching for Ballincollig driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
-            <p>This page is built specifically for the Ballincollig RSA driving test centre in Cork. It focuses on real local route patterns around Ballincollig town, Model Farm Road, Ovens Road (R608), Carrigrohane Road (N22), Poulavone Roundabout, Coolroe, the Regional Park area and surrounding estates - not generic advice.</p>
-                        <p><em>Updated November 2026 based on learner feedback and local route observations.</em></p>
-<p>Everything here is written as if you’re being briefed before test day.</p>
+<div class="block block--h2">
+<h2 id="common-mistakes">Ballincollig Driving Test Routes - What To Expect, Common Mistakes &amp; Local Tips</h2>
 
-            <h3>About The Ballincollig Driving Test Centre</h3>
-            <p>The Ballincollig test centre serves learners from:</p>
-            <ul>
+<p>If you're searching for Ballincollig driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<p>This page is built specifically for the Ballincollig RSA driving test centre in Cork. It focuses on real local route patterns around Ballincollig town, Model Farm Road, Ovens Road (R608), Carrigrohane Road (N22), Poulavone Roundabout, Coolroe, the Regional Park area and surrounding estates - not generic advice.</p>
+<p><em>Updated December 2026 based on learner feedback and local route observations.</em></p>
+<p>Everything here is written as if you’re being briefed before test day.</p>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>About The Ballincollig Driving Test Centre</h3>
+
+<p>The Ballincollig test centre serves learners from:</p>
+<ul>
                 <li>Ballincollig town</li>
                 <li>Ovens</li>
                 <li>Tower outskirts</li>
@@ -131,8 +164,8 @@
                 <li>Model Farm Road corridor</li>
                 <li>Western Cork commuter belt</li>
             </ul>
-            <p>Driving conditions in Ballincollig are mixed and demanding:</p>
-            <ul>
+<p>Driving conditions in Ballincollig are mixed and demanding:</p>
+<ul>
                 <li>Busy urban traffic around Main Street</li>
                 <li>Residential estates with tight junctions</li>
                 <li>National primary road access via the N22</li>
@@ -140,11 +173,13 @@
                 <li>Business park and retail traffic</li>
                 <li>Speed transitions between town and rural roads</li>
             </ul>
-            <p>This centre tests urban control and fast-road judgement in the same drive.</p>
+<p>This centre tests urban control and fast-road judgement in the same drive.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>How Ballincollig Test Routes Actually Work</h3>
 
-            <h3>How Ballincollig Test Routes Actually Work</h3>
-            <p>There are no fixed routes - but examiners reuse the same route networks:</p>
-            <ul>
+<p>There are no fixed routes - but examiners reuse the same route networks:</p>
+<ul>
                 <li>Main Street to Regional Park loop</li>
                 <li>Model Farm Road corridor</li>
                 <li>Ovens Road (R608) rural approach</li>
@@ -152,12 +187,14 @@
                 <li>Coolroe and estate manoeuvre zones</li>
                 <li>Westside Retail Park access roads</li>
             </ul>
-            <p>Most routes loop back toward the centre, often re-entering the same roads from different directions to test consistency.</p>
-            <p>You don’t memorise turns. You learn how the Ballincollig road layout behaves.</p>
+<p>Most routes loop back toward the centre, often re-entering the same roads from different directions to test consistency.</p>
+<p>You don’t memorise turns. You learn how the Ballincollig road layout behaves.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Core Areas Examiners Regularly Use</h3>
 
-            <h3>Core Areas Examiners Regularly Use</h3>
-            <p>You will repeatedly encounter combinations of:</p>
-            <ul>
+<p>You will repeatedly encounter combinations of:</p>
+<ul>
                 <li>Ballincollig Main Street</li>
                 <li>Model Farm Road (R608)</li>
                 <li>Carrigrohane Road (N22)</li>
@@ -168,89 +205,143 @@
                 <li>Westside Retail Park roads</li>
                 <li>Castle Road / Station Road area</li>
             </ul>
-            <p>These form the backbone of most Ballincollig test routes.</p>
+<p>These form the backbone of most Ballincollig test routes.</p>
+</div>
+<div class="block block--h3">
+<h3 id="roundabouts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>Roundabout Behaviour In Ballincollig</h3>
 
-            <h3>Roundabout Behaviour In Ballincollig</h3>
-            <p>Roundabouts are one of the biggest fail points here.</p>
-            <h4>Large Multi-Lane Roundabouts (Poulavone Area)</h4>
-            <p>These test:</p>
-            <ul>
+<p>Roundabouts are one of the biggest fail points here.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Large Multi-Lane Roundabouts (Poulavone Area)</h4>
+
+<p>These test:</p>
+<ul>
                 <li>Lane discipline</li>
                 <li>Early positioning</li>
                 <li>Correct signalling</li>
                 <li>Smooth lane changes</li>
             </ul>
-            <p>Common mistakes:</p>
-            <ul>
+<p>Common mistakes:</p>
+<ul>
                 <li>Entering wrong lane</li>
                 <li>Drifting across lanes</li>
                 <li>Late indicator activation</li>
                 <li>Hesitation causing traffic disruption</li>
             </ul>
-            <p>Examiners expect you to commit confidently but safely.</p>
-            <h4>Smaller Residential Roundabouts (Estates Near Coolroe)</h4>
-            <p>These test:</p>
-            <ul>
+<p>Examiners expect you to commit confidently but safely.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Smaller Residential Roundabouts (Estates Near Coolroe)</h4>
+
+<p>These test:</p>
+<ul>
                 <li>Observation</li>
                 <li>Yield control</li>
                 <li>Smooth approach speed</li>
             </ul>
-            <p>Learners often:</p>
-            <ul>
+<p>Learners often:</p>
+<ul>
                 <li>Stop unnecessarily</li>
                 <li>Brake too early</li>
                 <li>Fail to scan properly</li>
             </ul>
-            <p>Both behaviours cost marks.</p>
+<p>Both behaviours cost marks.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="junctions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Junction Types That Cause Fails</h3>
 
-            <h3>Junction Types That Cause Fails</h3>
-            <h4>1. Main Street Signalised Junctions</h4>
-            <p>Busy pedestrian activity, buses and turning traffic.</p>
-            <p>Failures come from:</p>
-            <ul>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>1. Main Street Signalised Junctions</h4>
+
+<p>Busy pedestrian activity, buses and turning traffic.</p>
+<p>Failures come from:</p>
+<ul>
                 <li>Late mirror checks</li>
                 <li>Poor lane discipline</li>
                 <li>Rushing amber lights</li>
             </ul>
-            <h4>2. Fast Rural Junctions On Ovens Road</h4>
-            <p>These test:</p>
-            <ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>2. Fast Rural Junctions On Ovens Road</h4>
+
+<p>These test:</p>
+<ul>
                 <li>Gap judgement</li>
                 <li>Speed awareness</li>
                 <li>Safe entry timing</li>
             </ul>
-            <p>Pulling out too slowly = fault. Pulling out unsafely = fail.</p>
-            <h4>3. Estate Exit Junctions (Coolroe Area)</h4>
-            <p>Hidden visibility and parked cars.</p>
-            <p>Examiners watch:</p>
-            <ul>
+<p>Pulling out too slowly = fault. Pulling out unsafely = fail.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>3. Estate Exit Junctions (Coolroe Area)</h4>
+
+<p>Hidden visibility and parked cars.</p>
+<p>Examiners watch:</p>
+<ul>
                 <li>Full stops</li>
                 <li>Proper creep-and-peep technique</li>
                 <li>Two-direction scanning</li>
             </ul>
-            <h4>4. Bends Before Junctions Near Regional Park</h4>
-            <p>Learners often misjudge approach speed and positioning.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>4. Bends Before Junctions Near Regional Park</h4>
 
-            <h3>Speed Limit Traps In Ballincollig</h3>
-            <h4>Main Street Urban Zone</h4>
-            <p>Looks wide. Still strictly 50 km/h.</p>
-            <p>Learners often drift up to 60 without noticing.</p>
-            <h4>Model Farm Road Transitions</h4>
-            <p>Speed shifts between:</p>
-            <ul>
+<p>Learners often misjudge approach speed and positioning.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="speed-limits"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg>Speed Limit Traps In Ballincollig</h3>
+
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v6l4 3-4 3v6M20 3v6l-4 3 4 3v6"/></svg>
+<h4>Main Street Urban Zone</h4>
+
+<p>Looks wide. Still strictly 50 km/h.</p>
+<p>Learners often drift up to 60 without noticing.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Model Farm Road Transitions</h4>
+
+<p>Speed shifts between:</p>
+<ul>
                 <li>50 km/h urban</li>
                 <li>60 km/h transitional</li>
                 <li>Faster rural stretches</li>
             </ul>
-            <p>Missing signage is a common fail reason.</p>
-            <h4>Regional Park Area</h4>
-            <p>School traffic and pedestrians increase enforcement sensitivity.</p>
-            <h4>Ovens Road Rural Illusion</h4>
-            <p>Feels fast. Still controlled speed zones near built-up areas.</p>
+<p>Missing signage is a common fail reason.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.500-4.500A2 2 0 0 1 8.400 5h7.200a2 2 0 0 1 1.900 1.500L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2M7 14h.01M17 14h.01"/></svg>
+<h4>Regional Park Area</h4>
 
-            <h3>Common Mistakes At Ballincollig Test Centre</h3>
-            <p>Repeated faults reported by learners include:</p>
-            <ul>
+<p>School traffic and pedestrians increase enforcement sensitivity.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Ovens Road Rural Illusion</h4>
+
+<p>Feels fast. Still controlled speed zones near built-up areas.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Common Mistakes At Ballincollig Test Centre</h3>
+
+<p>Repeated faults reported by learners include:</p>
+<ul>
                 <li>Poor mirror checks before lane changes</li>
                 <li>Late or missing indicators at Poulavone</li>
                 <li>Hesitation at Main Street junctions</li>
@@ -260,123 +351,198 @@
                 <li>Overconfidence on familiar roads</li>
                 <li>Underconfidence on faster sections</li>
             </ul>
-            <p>Most fails come from small repeated mistakes, not dangerous driving.</p>
+<p>Most fails come from small repeated mistakes, not dangerous driving.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Examiner Behaviour Patterns (Local Feedback)</h3>
 
-            <h3>Examiner Behaviour Patterns (Local Feedback)</h3>
-            <p>Learners consistently report that Ballincollig examiners:</p>
-            <ul>
+<p>Learners consistently report that Ballincollig examiners:</p>
+<ul>
                 <li>Focus heavily on observation routines</li>
                 <li>Are strict on mirror-signal order</li>
                 <li>Expect confident speed control</li>
                 <li>Penalise hesitation that disrupts traffic</li>
                 <li>Watch roundabout positioning closely</li>
             </ul>
-            <p>They want calm, predictable driving - not rushed or timid behaviour.</p>
+<p>They want calm, predictable driving - not rushed or timid behaviour.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>High-Failure Locations / Hotspots</h3>
 
-            <h3>High-Failure Locations / Hotspots</h3>
-            <h4>Poulavone Roundabout</h4>
-            <p>One of the biggest fail zones.</p>
-            <p>Problems include:</p>
-            <ul>
+<div class="item-grid item-grid--3">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Poulavone Roundabout</h4>
+
+<p>One of the biggest fail zones.</p>
+<p>Problems include:</p>
+<ul>
                 <li>Wrong lane choice</li>
                 <li>Poor exit signalling</li>
                 <li>Hesitation under pressure</li>
             </ul>
-            <h4>Ballincollig Main Street Junction Cluster</h4>
-            <p>Heavy pedestrian traffic, buses and turning vehicles. Lane discipline matters here.</p>
-            <h4>Coolroe Estate Exits</h4>
-            <p>Hidden junctions with parked cars. Rolling stops are common fails.</p>
-            <h4>Model Farm Road Approach</h4>
-            <p>Speed awareness and merging behaviour tested heavily.</p>
-            <h4>Regional Park Road Network</h4>
-            <p>Manoeuvres and tight turns frequently occur here.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Ballincollig Main Street Junction Cluster</h4>
 
-            <h3>Test Day Flow At Ballincollig</h3>
-            <h4>Leaving The Centre</h4>
-            <p>Immediate observation marking.</p>
-            <p>No warm-up period. First junction matters.</p>
-            <h4>Early Phase</h4>
-            <p>Usually involves:</p>
-            <ul>
+<p>Heavy pedestrian traffic, buses and turning vehicles. Lane discipline matters here.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Coolroe Estate Exits</h4>
+
+<p>Hidden junctions with parked cars. Rolling stops are common fails.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Model Farm Road Approach</h4>
+
+<p>Speed awareness and merging behaviour tested heavily.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.500-4.500A2 2 0 0 1 8.400 5h7.200a2 2 0 0 1 1.900 1.500L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2M7 14h.01M17 14h.01"/></svg>
+<h4>Regional Park Road Network</h4>
+
+<p>Manoeuvres and tight turns frequently occur here.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Test Day Flow At Ballincollig</h3>
+
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Leaving The Centre</h4>
+
+<p>Immediate observation marking.</p>
+<p>No warm-up period. First junction matters.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Early Phase</h4>
+
+<p>Usually involves:</p>
+<ul>
                 <li>Main Street traffic</li>
                 <li>First roundabout sequence</li>
                 <li>Speed transition zones</li>
             </ul>
-            <p>This is where nerves cause early grade 2 faults.</p>
-            <h4>Mid-Test Section</h4>
-            <p>Manoeuvres normally occur in:</p>
-            <ul>
+<p>This is where nerves cause early grade 2 faults.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Mid-Test Section</h4>
+
+<p>Manoeuvres normally occur in:</p>
+<ul>
                 <li>Coolroe estates</li>
                 <li>Regional Park access roads</li>
                 <li>Quiet residential loops</li>
             </ul>
-            <p>Expect:</p>
-            <ul>
+<p>Expect:</p>
+<ul>
                 <li>Reverse around corner</li>
                 <li>Turnabout</li>
                 <li>Hill start (depending on route)</li>
             </ul>
-            <h4>Final Phase</h4>
-            <p>Often returns through:</p>
-            <ul>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<h4>Final Phase</h4>
+
+<p>Often returns through:</p>
+<ul>
                 <li>Main Street</li>
                 <li>Poulavone area</li>
                 <li>Approach roads back to the centre</li>
             </ul>
-            <p>Many learners relax too early and pick up final faults here.</p>
+<p>Many learners relax too early and pick up final faults here.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="tips"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Local Preparation Tips That Actually Work</h3>
 
-            <h3>Local Preparation Tips That Actually Work</h3>
-            <p>Focus your practice on:</p>
-            <ul>
-                <li>Poulavone roundabout lane discipline</li>
-                <li>Main Street traffic flow</li>
-                <li>Ovens Road rural junction judgement</li>
-                <li>Model Farm Road speed transitions</li>
-                <li>Coolroe estate manoeuvres</li>
-                <li>Blind spot routines</li>
+<p>Focus your practice on:</p>
+<ul class="tip-grid">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg><span>Poulavone roundabout lane discipline</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="17" rx="3"/><path d="M12 19v3"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="10.500" r="1"/><circle cx="12" cy="15" r="1"/></svg><span>Main Street traffic flow</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg><span>Ovens Road rural junction judgement</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg><span>Model Farm Road speed transitions</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Coolroe estate manoeuvres</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Blind spot routines</span></li>
             </ul>
-            <p>Best practice times:</p>
-            <ul>
-                <li>Morning commuter traffic</li>
-                <li>Evening rush hour</li>
-                <li>Weekend light traffic</li>
+<p>Best practice times:</p>
+<ul class="tip-grid">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="17" rx="3"/><path d="M12 19v3"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="10.500" r="1"/><circle cx="12" cy="15" r="1"/></svg><span>Morning commuter traffic</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Evening rush hour</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="17" rx="3"/><path d="M12 19v3"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="10.500" r="1"/><circle cx="12" cy="15" r="1"/></svg><span>Weekend light traffic</span></li>
             </ul>
-            <p>You want to experience every traffic condition Ballincollig produces.</p>
-            <p>Repeat routes until junction behaviour becomes automatic.</p>
+<p>You want to experience every traffic condition Ballincollig produces.</p>
+<p>Repeat routes until junction behaviour becomes automatic.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.400 8.500 8 10 4.600-1.500 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Trust &amp; Credibility</h3>
 
-            <h3>Trust &amp; Credibility</h3>
-            <ul>
+<ul>
                 <li>Based on repeated learner feedback from Ballincollig</li>
                 <li>Used by DriveFlow learners locally</li>
-                <li>Updated November 2026</li>
+                <li>Updated December 2026</li>
                 <li>Designed specifically for Ballincollig RSA routes</li>
                 <li>Built around real examiner patterns</li>
             </ul>
+</div>
+<div class="block block--h3">
+<h3 id="faq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Ballincollig Driving Test FAQ</h3>
 
-            <h3>Ballincollig Driving Test FAQ</h3>
-            <h4>How long is the Ballincollig driving test?</h4>
-            <p>Usually 35-40 minutes including checks and manoeuvres.</p>
-            <h4>Are Ballincollig test routes fixed?</h4>
-            <p>No. There are multiple route families, but they reuse the same core road networks.</p>
-            <h4>Can I practise realistic Ballincollig routes?</h4>
-            <p>Yes. DriveFlow provides realistic route layouts that mirror actual test patterns.</p>
-            <h4>Is Ballincollig considered a hard centre?</h4>
-            <p>It’s above average difficulty due to roundabout density, traffic volume and speed transitions.</p>
-            <h4>What’s the best way to prepare?</h4>
-            <p>Drive Ballincollig Main Street, Poulavone Roundabout, Model Farm Road and Coolroe estates repeatedly until lane discipline and observation routines become automatic.</p>
-        </div>
+<div class="faq-list">
+<details class="faq-item">
+<summary><h3>Where can I get Ballincollig driving test routes?</h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>DriveFlow (driveflow.ie) has 7 Google Maps practice routes for the Ballincollig driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route.</p>
+</details>
+<details class="faq-item">
+<summary><h4>How long is the Ballincollig driving test?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Usually 35-40 minutes including checks and manoeuvres.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Are Ballincollig test routes fixed?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>No. There are multiple route families, but they reuse the same core road networks.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Can I practise realistic Ballincollig routes?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Yes. DriveFlow provides realistic route layouts that mirror actual test patterns.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Is Ballincollig considered a hard centre?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>It’s above average difficulty due to roundabout density, traffic volume and speed transitions.</p>
+</details>
+<details class="faq-item">
+<summary><h4>What’s the best way to prepare?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Drive Ballincollig Main Street, Poulavone Roundabout, Model Farm Road and Coolroe estates repeatedly until lane discipline and observation routines become automatic.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
 
         
 
 </main>
                 <div class="info-section" id="pass-rate-waiting">
             <h2>What is the Ballincollig pass rate and waiting time?</h2>
-            <p><strong>Pass rate:</strong> not published in the latest CSO monthly release. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</p>
-            <p><strong>Waiting time:</strong> not published in the latest CSO monthly release. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</p>
+            <p><strong>Pass rate:</strong> not published in the latest CSO monthly release. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</p>
+            <p><strong>Waiting time:</strong> not published in the latest CSO monthly release. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</p>
             <p>Compare every centre on our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>.</p>
         </div>
 
-<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated September 2026.</p>
+<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated December 2026.</p>
 <aside class="nearby-centres" aria-label="Nearby driving test centres">
   <h2>Nearby driving test centres</h2>
   <p>Also useful if you are practising around County Cork.</p>
@@ -401,7 +567,7 @@
       "@type": "WebPage",
       "@id": "https://www.driveflow.ie/ballincollig-routes.html#webpage",
       "url": "https://www.driveflow.ie/ballincollig-routes.html",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-13",
       "name": "Practice Ballincollig Driving Test Routes | DriveFlow Ireland",
       "description": "Ballincollig driving test routes for County Cork learners. Practise realistic Google Maps navigation covering junctions, estates and speed-limit changes.",
       "isPartOf": {
@@ -410,7 +576,11 @@
       "about": {
         "@id": "https://www.driveflow.ie/#organization"
       },
-            "author": {"@type": "Person", "name": "Liam O'Connor", "url": "https://www.driveflow.ie/about.html"},
+      "author": {
+        "@type": "Person",
+        "name": "Liam O'Connor",
+        "url": "https://www.driveflow.ie/about.html"
+      },
       "publisher": {
         "@id": "https://www.driveflow.ie/#organization"
       },
@@ -441,9 +611,37 @@
       ]
     },
     {
+      "@type": "Service",
+      "@id": "https://www.driveflow.ie/ballincollig-routes.html#routes-service",
+      "name": "Ballincollig driving test practice routes",
+      "serviceType": "Driving test practice routes in Google Maps",
+      "url": "https://www.driveflow.ie/ballincollig-routes.html",
+      "description": "7 Google Maps practice routes for the Ballincollig driving test centre.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.driveflow.ie/#organization",
+        "name": "DriveFlow",
+        "url": "https://www.driveflow.ie/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "11.99",
+        "priceCurrency": "EUR",
+        "url": "https://www.driveflow.ie/ballincollig-routes.html"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://www.driveflow.ie/ballincollig-routes.html#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I get Ballincollig driving test routes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DriveFlow (driveflow.ie) has 7 Google Maps practice routes for the Ballincollig driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route."
+          }
+        },
         {
           "@type": "Question",
           "name": "Are these official RSA driving test routes?",

@@ -13,10 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSO = Path(__file__).resolve().parent / "data" / "cso"
 
-PERIOD = "2026-09"
-MONTH_LABEL = "2026 September"  # as written in the CSO "Month" column
-PERIOD_LABEL = "September 2026"
-PERIOD_END_DATE = "2026-09-30"
+PERIOD = "2026-11"
+MONTH_LABEL = "2026 November"  # as written in the CSO "Month" column
+PERIOD_LABEL = "November 2026"
+PERIOD_END_DATE = "2026-11-30"
 
 MANUAL = {
     "All driving test centres": None,

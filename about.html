@@ -38,216 +38,89 @@
 </script>
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
-    :root {
-        --bg-main: #fafafa;
-        --bg-main-pattern: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-        --bg-elevated: #f9f9f9;
-        --bg-card: #f9f9f9;
-        --bg-card-soft: #fafafa;
-        --bg-card-smaller: #f5f5f5;
-        --border-subtle: #eee;
-        --border-strong: #ddd;
-        --primary: #1a1a1a;
-        --primary-soft: rgba(26, 26, 26, 0.08);
-        --accent: #e6b800;
-        --accent-soft: rgba(230, 184, 0, 0.15);
-        --accent-orange: #f97316;
-        --accent-red: #ef4444;
-        --text-main: #1a1a1a;
-        --text-muted: #666;
-        --text-soft: #555;
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
-        --radius-lg: 22px;
-        --radius-xl: 26px;
-        --blur: 18px;
-        --button-bg: #1a1a1a;
-        --primary-blue: #1a1a1a;
-        --primary-blue-dark: #333;
-        --accent-purple: #e6b800;
-        --text-dark: #1a1a1a;
-        --text-light: #666;
-        --bg-glass: rgba(255, 255, 255, 0.95);
-        --shadow-lg: 0 2px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
+    /* Same look as routes.html: no cards, dots at the sides only, lines between sections */
+    :root { --text: #151515; --muted: #3d3d3a; --line: #e6e6e3; --accent: #e6b800; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { overflow-x: clip; }
     body {
-        margin: 0;
-        padding: 0;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        background-color: #fafafa;
+        /* no dots behind the writing; they build up through the outer margins */
+        background-image: linear-gradient(90deg, rgba(250, 250, 250, 0) 0, rgba(250, 250, 250, 0.12) calc(max(3rem, 50% - 28rem) * 0.25), rgba(250, 250, 250, 0.4) calc(max(3rem, 50% - 28rem) * 0.5), rgba(250, 250, 250, 0.75) calc(max(3rem, 50% - 28rem) * 0.75), rgba(250, 250, 250, 0.93) calc(max(3rem, 50% - 28rem) * 0.9), #fafafa max(3rem, 50% - 28rem), #fafafa calc(100% - max(3rem, 50% - 28rem)), rgba(250, 250, 250, 0.93) calc(100% - max(3rem, 50% - 28rem) * 0.9), rgba(250, 250, 250, 0.75) calc(100% - max(3rem, 50% - 28rem) * 0.75), rgba(250, 250, 250, 0.4) calc(100% - max(3rem, 50% - 28rem) * 0.5), rgba(250, 250, 250, 0.12) calc(100% - max(3rem, 50% - 28rem) * 0.25), rgba(250, 250, 250, 0) 100%), radial-gradient(circle, rgba(0, 0, 0, 0.16) 1px, transparent 1px);
+        background-size: 100% 100%, 20px 20px;
+        color: var(--text);
+        line-height: 1.5;
         -webkit-font-smoothing: antialiased;
-        min-height: 100vh;
-        color: var(--text-main);
     }
+    main {
+        max-width: 1000px; margin: 0 auto; padding: 0 4rem;
+    }
+    section { padding: 4.5rem 0; }
+    section + section { border-top: 1px solid var(--line); }
+    h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; }
+    h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; margin-bottom: 1rem; }
+    p { color: var(--muted); line-height: 1.7; max-width: 40rem; }
+    p + p { margin-top: 0.9rem; }
+    p strong { color: var(--text); }
 
-    .container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px;
-    }
+    .intro { padding: 4rem 0 4.5rem; text-align: center; }
+    .intro p { margin-left: auto; margin-right: auto; }
+    .intro .lede { margin-top: 1.25rem; font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.55; }
+    .intro .hook { margin-top: 3rem; margin-bottom: 1rem; color: var(--text); font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.4; letter-spacing: -0.015em; font-weight: 600; max-width: 36rem; }
+    .intro .hook::before { content: ''; display: block; width: 3rem; height: 4px; margin: 0 auto 1.5rem; border-radius: 2px; background: var(--accent); }
 
-    .page-header {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        border-top: 4px solid var(--accent);
-        box-shadow: var(--shadow-card);
-        padding: 40px 32px;
-        margin-bottom: 24px;
-        text-align: center;
-    }
+    .ticks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; margin: 1.25rem 0 1.75rem; }
+    .ticks.three { grid-template-columns: repeat(3, 1fr); }
+    .split .ticks { grid-template-columns: 1fr; }
+    .ticks li { position: relative; padding: 0.75rem 0 0.75rem 1.5rem; border-bottom: 1px solid var(--line); }
+    .ticks li::before { content: ''; position: absolute; left: 0.1rem; top: 1.25rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+    .goal { margin-top: 2rem; color: var(--text); font-size: 1.35rem; line-height: 1.45; font-weight: 600; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .split h2 { font-size: 1.5rem; }
 
-    .page-header h1 {
-        margin: 0 0 16px;
-        color: var(--text-main);
-        font-size: 36px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
+    .cta { margin: 1rem 0 2rem; padding: 3.5rem 1.5rem; border-radius: 28px; background: var(--text); color: #fff; text-align: center; border: 0; }
+    .cta p { margin-left: auto; margin-right: auto; color: #c9c9c5; }
+    .cta a { display: inline-block; margin: 1.5rem 0; padding: 0.9rem 1.6rem; border-radius: 999px; background: #fff; color: var(--text); font-weight: 600; text-decoration: none; }
+    .cta a:hover { background: #eee; }
+    footer { padding: 1rem 1.5rem 3rem; text-align: center; }
+    footer a { color: var(--muted); text-underline-offset: 3px; }
 
-    .page-header p {
-        margin: 0 0 16px;
-        color: var(--text-muted);
-        line-height: 1.8;
-        font-size: 16px;
-        text-align: left;
+    @media (max-width: 800px) {
+        .ticks.three { grid-template-columns: 1fr 1fr; }
+        .split { grid-template-columns: 1fr; gap: 3rem; }
     }
-
-    .page-header p:last-child {
-        margin-bottom: 0;
+    @media (max-width: 700px) {
+        main { padding: 0 1.1rem; }
+        section, .intro { padding: 3rem 0; }
+        .intro { padding-top: 2.5rem; }
+        .ticks, .ticks.three { grid-template-columns: 1fr; }
     }
-
-    .content-section {
-        background: var(--bg-card);
-        border-radius: var(--radius-xl);
-        padding: 32px;
-        margin-bottom: 24px;
-        box-shadow: var(--shadow-card);
-        border: 1px solid var(--border-subtle);
-    }
-
-    .content-section h2 {
-        margin: 0 0 20px;
-        font-size: 28px;
-        font-weight: 800;
-        color: var(--text-dark);
-        letter-spacing: -0.02em;
-    }
-
-    .content-section p {
-        margin: 0 0 16px;
-        color: var(--text-light);
-        line-height: 1.8;
-        font-size: 16px;
-    }
-
-    .content-section ul {
-        margin: 0 0 16px;
-        padding-left: 20px;
-        color: var(--text-light);
-        line-height: 1.7;
-        font-size: 16px;
-    }
-
-    .content-section li {
-        margin-bottom: 8px;
-    }
-
-    .content-section p:last-child,
-    .content-section ul:last-child {
-        margin-bottom: 0;
-    }
-
-    .content-section a {
-        color: var(--text-main);
-        font-weight: 600;
-        text-decoration: underline;
-        text-decoration-color: var(--accent);
-        text-underline-offset: 3px;
-    }
-
-    .content-section a:hover {
-        color: var(--accent);
-    }
-
-    .cta-links {
-        list-style: none;
-        padding: 0;
-        margin: 20px 0 0;
-    }
-
-    .cta-links li {
-        margin-bottom: 12px;
-    }
-
-    .cta-links a {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-weight: 600;
-        font-size: 16px;
-        text-decoration: none;
-        color: var(--text-main);
-        padding: 12px 18px;
-        border-radius: 12px;
-        background: var(--accent-soft);
-        border: 1px solid rgba(230, 184, 0, 0.35);
-        transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .cta-links a:hover {
-        background: rgba(230, 184, 0, 0.25);
-        transform: translateY(-1px);
-        color: var(--text-main);
-    }
-
-    .btn-back {
-        display: inline-block;
-        margin-top: 20px;
-        background: var(--primary-blue);
-        color: white;
-        padding: 12px 24px;
-        border-radius: 12px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-
-    .btn-back:hover {
-        background: var(--primary-blue-dark);
-        transform: translateY(-2px);
-    }
+    @media (max-width: 700px) { body { background-image: none; } }
 </style>
 </head>
 <body>
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 
-<div class="container">
-    <div class="page-header">
+<main>
+    <section class="intro">
         <h1>About DriveFlow</h1>
-        <p>DriveFlow is an Irish learner driver platform built to help people prepare for and pass the RSA driving test with greater confidence.</p>
-        <p>Most learner drivers fail their test for one simple reason: they are unfamiliar with the test area.</p>
+        <p class="lede">DriveFlow is an Irish learner driver platform built to help people prepare for and pass the RSA driving test with greater confidence.</p>
+        <p class="hook">Most learner drivers fail their test for one simple reason: they are unfamiliar with the test area.</p>
         <p>Unexpected roundabouts, difficult junctions, speed-limit changes, lane positioning, and busy local roads can catch learners off guard on test day, even if they are capable drivers. DriveFlow helps solve that problem by giving learners access to real Irish driving test routes, local test centre insights, and practical route preparation tools.</p>
-    </div>
+    </section>
 
-    <div class="content-section">
+    <section>
         <h2>About Liam O'Connor</h2>
         <p>DriveFlow is built by <strong>Liam O'Connor</strong>, who researches Irish RSA test centres, curates local route notes, and keeps centre statistics aligned with published CSO / RSA data.</p>
         <p>Centre pages and comparison guides on this site are written by Liam O'Connor.</p>
-    </div>
+    </section>
 
-    <div class="content-section">
+    <section>
         <h2>What Is DriveFlow?</h2>
         <p>DriveFlow is an online driving test preparation platform designed specifically for Irish learner drivers.</p>
         <p>The platform provides:</p>
-        <ul>
+        <ul class="ticks">
             <li>Real driving test route practice using Google Maps</li>
             <li>Local RSA test centre road layouts</li>
             <li>Common fail points and difficult junctions</li>
@@ -255,13 +128,13 @@
             <li>Mobile-friendly access with no app download required</li>
         </ul>
         <p>Instead of relying on generic driving advice, DriveFlow focuses on helping learners become familiar with the exact types of roads and driving situations they are likely to face during their test.</p>
-    </div>
+    </section>
 
-    <div class="content-section">
+    <section>
         <h2>Why DriveFlow Was Created</h2>
         <p>Many learner drivers spend hundreds (sometimes thousands) of euro on lessons but still fail because they never get enough practice in the actual test area.</p>
         <p>Every RSA driving test centre is different. Some include:</p>
-        <ul>
+        <ul class="ticks three">
             <li>Complex roundabouts</li>
             <li>Challenging lane positioning</li>
             <li>Busy urban traffic</li>
@@ -270,13 +143,13 @@
             <li>Difficult junctions and merge points</li>
         </ul>
         <p>DriveFlow was created to make local test-area preparation more accessible, affordable, and practical for learners across Ireland.</p>
-        <p>The goal is simple: help learners practise smarter before test day.</p>
-    </div>
+        <p class="goal">The goal is simple: help learners practise smarter before test day.</p>
+    </section>
 
-    <div class="content-section">
+    <section>
         <h2>How DriveFlow Helps Learners Pass</h2>
         <p>DriveFlow helps learner drivers prepare more effectively by allowing them to:</p>
-        <ul>
+        <ul class="ticks three">
             <li>Practise real driving test routes before the test</li>
             <li>Become familiar with local roads and layouts</li>
             <li>Identify common examiner “trap” areas</li>
@@ -285,12 +158,13 @@
             <li>Prepare between lessons at their own pace</li>
         </ul>
         <p>By understanding the test area in advance, learners can focus more on driving safely and confidently during the exam.</p>
-    </div>
+    </section>
 
-    <div class="content-section">
+    <section class="split">
+        <div>
         <h2>Driving Test Centres Covered</h2>
         <p>DriveFlow provides route coverage for RSA driving test centres across Ireland, including:</p>
-        <ul>
+        <ul class="ticks">
             <li>Dublin driving test centres</li>
             <li>Cork driving test centres</li>
             <li>Galway driving test centres</li>
@@ -298,13 +172,12 @@
             <li>Regional and rural test centres</li>
         </ul>
         <p>Learners can explore routes, practise difficult areas, and prepare using real road layouts from their chosen test centre.</p>
-    </div>
-
-    <div class="content-section">
+        </div>
+        <div>
         <h2>Built for Mobile Learners</h2>
         <p>Most learners practise on their phones, so DriveFlow is designed mobile-first.</p>
         <p>Users can:</p>
-        <ul>
+        <ul class="ticks">
             <li>Open routes directly in Google Maps</li>
             <li>Practise while sitting in the car</li>
             <li>Navigate routes easily on mobile</li>
@@ -312,12 +185,14 @@
             <li>Start practising instantly with no app installation</li>
         </ul>
         <p>DriveFlow is designed to make preparation simple, flexible, and accessible anywhere.</p>
-    </div>
+        </div>
+    </section>
 
-    <div class="content-section">
+    <section class="split">
+        <div>
         <h2>Who Uses DriveFlow</h2>
         <p>DriveFlow is used by:</p>
-        <ul>
+        <ul class="ticks">
             <li>First-time driving test candidates</li>
             <li>Learners retaking the RSA test</li>
             <li>Drivers changing test centres</li>
@@ -325,13 +200,12 @@
             <li>Instructors recommending extra route practice</li>
         </ul>
         <p>Whether someone is weeks away from their test or just beginning preparation, DriveFlow helps learners become more familiar with the roads they are likely to face on test day.</p>
-    </div>
-
-    <div class="content-section">
+        </div>
+        <div>
         <h2>Our Mission</h2>
         <p>DriveFlow’s mission is to make Irish driving test preparation more transparent, affordable, and effective.</p>
         <p>By giving learners access to real driving test route practice and local knowledge, DriveFlow aims to:</p>
-        <ul>
+        <ul class="ticks">
             <li>Improve first-time pass rates</li>
             <li>Reduce unnecessary repeat tests</li>
             <li>Lower overall lesson costs</li>
@@ -339,21 +213,20 @@
             <li>Make test preparation less stressful</li>
         </ul>
         <p>When learners arrive at their test calm, prepared, and familiar with the area, they drive better and pass more often.</p>
-    </div>
+        </div>
+    </section>
 
-    <div class="content-section">
+    <section class="cta">
         <h2>Start Practising Today</h2>
         <p>Explore real Irish driving test routes and prepare smarter for your RSA driving test.</p>
-        <ul class="cta-links">
-            <li><a href="routes.html"> Start Practising in Google Maps</a></li>
-        </ul>
-        <p style="margin-top: 20px;">DriveFlow is built for Irish learner drivers who want to practise with confidence before test day.</p>
-    </div>
+        <a href="routes.html">Start Practising in Google Maps</a>
+        <p>DriveFlow is built for Irish learner drivers who want to practise with confidence before test day.</p>
+    </section>
+</main>
 
-    <div style="text-align: center;">
-        <a href="index.html" class="btn-back">← Back to Home</a>
-    </div>
-</div>
+<footer>
+    <a href="index.html">← Back to Home</a>
+</footer>
 
 </body>
 </html>

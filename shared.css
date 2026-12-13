@@ -26,7 +26,7 @@
 
     html, body {
         width: 100%;
-        overflow-x: hidden;
+        overflow-x: clip; /* "hidden" would stop the header staying at the top */
     }
 
     body {
@@ -44,7 +44,7 @@
 
     .container {
         max-width: 1200px;
-        margin: 96px auto 40px;
+        margin: 16px auto 40px;
         padding: 0 20px 40px;
     }
 
@@ -704,7 +704,7 @@
 
     @media (max-width: 768px) {
         .container {
-            margin-top: 80px;
+            margin-top: 16px;
             padding: 0 16px 32px;
         }
 

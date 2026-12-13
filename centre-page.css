@@ -1,0 +1,244 @@
+/* Layout for test centre pages (body.centre-page). Loads after shared.css.
+   Same look as routes.html: no boxes, sections split by thin lines, line icons. */
+.centre-page {
+    --line: #e6e6e3; --ink: #151515; --soft: #3d3d3a;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    /* dots only in the outer margins */
+    background-image:
+        linear-gradient(90deg, rgba(250,250,250,0) 0, #fafafa calc(50% - 33rem), #fafafa calc(50% + 33rem), rgba(250,250,250,0) 100%),
+        radial-gradient(circle, rgba(0,0,0,.16) 1px, transparent 1px);
+    background-size: 100% 100%, 20px 20px;
+}
+.centre-page .container { max-width: 1040px; margin-top: 8px; }
+.centre-page [id] { scroll-margin-top: 96px; }
+
+/* Every block is flat */
+.centre-page .page-header,
+.centre-page .info-section,
+.centre-page .centre-snapshot,
+.centre-page .nearby-centres,
+.centre-page .about-driveflow-card,
+.centre-page #paywallContainer,
+.centre-page #purchaseSection {
+    background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important;
+}
+.centre-page .info-section,
+.centre-page .nearby-centres,
+.centre-page #paywallContainer,
+.centre-page #purchaseSection { border-top: 1px solid var(--line) !important; padding: 56px 0 !important; }
+
+/* Type scale: h1 > h2 > h3 > body */
+.centre-page .page-header h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; margin-bottom: 18px; }
+.centre-page .info-section h2, .centre-page .nearby-centres h2, .centre-page #paywallContainer h2 {
+    font-size: clamp(24px, 3.2vw, 30px) !important; font-weight: 700 !important; letter-spacing: -.025em; line-height: 1.2; margin: 0 0 14px;
+}
+.centre-page .info-section h3 { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; }
+.centre-page .info-section p, .centre-page .info-section li { font-size: 16px; line-height: 1.65; color: var(--soft); }
+.centre-page .ico { display: block; width: 28px; height: 28px; margin-bottom: 14px; color: var(--ink); }
+
+/* Hero */
+.centre-page .page-header {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center;
+    text-align: left; padding: 32px 0 48px;
+}
+.centre-page .page-header p { font-size: 16px; line-height: 1.65; margin-bottom: 10px; color: var(--soft); }
+.centre-page .page-header p.updated { font-size: 13px; margin: 0; }
+.centre-page .page-header a { border-radius: 999px; margin-top: 18px; padding: 13px 26px; font-size: 15px; }
+.centre-page .page-header-route-img { max-width: 100%; margin: 0; aspect-ratio: 1400 / 771; box-shadow: none; }
+
+/* Key facts */
+.centre-page .centre-snapshot { border-top: 1px solid var(--line) !important; padding: 40px 0 !important; }
+.centre-page .centre-snapshot h2 { font-size: 18px; margin: 0 0 28px; }
+.centre-page .centre-snapshot dl { grid-template-columns: repeat(4, 1fr); gap: 32px 28px; }
+.centre-page .fact:nth-of-type(5) { grid-column: 1 / -1; }
+.centre-page .fact dt { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+.centre-page .fact dd { font-size: 13.5px; line-height: 1.6; color: var(--soft); }
+.centre-page .stat { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.025em; color: var(--ink); line-height: 1.25; }
+.centre-page .centre-snapshot .snapshot-note { margin-top: 24px; font-size: 12px; }
+
+/* On this page */
+.centre-page .page-toc { display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 18px 0; border-top: 1px solid var(--line); }
+.centre-page .page-toc a { font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.centre-page .page-toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Route 1 preview: one row that opens */
+.centre-page .free-route-card { padding: 0 !important; overflow: visible; }
+.centre-page .free-route-summary { background: none; color: var(--ink); padding: 20px 0; }
+.centre-page .free-route-summary:hover { background: none; }
+.centre-page .free-route-panel { padding: 0 0 28px 36px; }
+.centre-page .free-route-cta a { border-radius: 999px; }
+
+/* Routes and purchase */
+.centre-page .answer { margin-top: 0; }
+.centre-page #routes-preview ul { list-style: none; padding: 0; columns: 2; column-gap: 48px; }
+.centre-page #routes-preview li { position: relative; break-inside: avoid; margin: 0; padding: 11px 0 11px 24px; border-bottom: 1px solid var(--line); }
+.centre-page #routes-preview li::before { content: ''; position: absolute; left: 2px; top: 20px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.centre-page #routes-preview a, .centre-page #tips a, .centre-page #pass-rate-waiting a { color: var(--ink); }
+.centre-page .routes-section { padding: 0; margin: 0; }
+.centre-page .routes-container { margin: 0 0 40px; gap: 0 32px; }
+.centre-page .route-card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 20px 0; }
+.centre-page .route-card:hover { transform: none; box-shadow: none; }
+.centre-page .route-btn { border-radius: 999px !important; }
+.centre-page #paywallContainer .route-btn, .centre-page #purchaseSection .route-btn { background: var(--ink) !important; color: #fff !important; }
+.centre-page #paywallContainer p a { color: var(--ink) !important; font-weight: 600; }
+
+/* Roads and manoeuvres: icon columns */
+.centre-page .road-list, .centre-page .move-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; margin-top: 36px; }
+.centre-page .item p, .centre-page .item li { font-size: 14.5px; margin: 6px 0; }
+.centre-page .item ul { padding-left: 18px; }
+
+/* Photo beside its text */
+.centre-page .seo-media-block { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; margin-top: 44px; }
+.centre-page .info-section .seo-figure { float: none; max-width: none; margin: 0; background: none; }
+.centre-page .seo-media-block::after { display: none; }
+
+/* Local tips: icon grid */
+.centre-page .tip-grid { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px 28px; }
+.centre-page .tip-grid li { margin: 0; font-size: 14.5px; line-height: 1.55; }
+
+/* FAQ rows */
+.centre-page .faq-list { margin-top: 20px; }
+.centre-page .faq-item { border-bottom: 1px solid var(--line); }
+.centre-page .faq-item summary { display: flex; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; list-style: none; }
+.centre-page .faq-item summary::-webkit-details-marker { display: none; }
+.centre-page .faq-item summary h3 { flex: 1; margin: 0; font-weight: 500; }
+.centre-page .faq-item summary:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.centre-page .faq-item .chevron { width: 16px; height: 16px; flex-shrink: 0; transition: transform .25s ease; }
+.centre-page .faq-item[open] .chevron { transform: rotate(180deg); }
+.centre-page .faq-item p { margin: 0 0 18px; font-size: 15px; }
+
+.centre-page .centre-map-teaser__wrap { border-radius: 16px; }
+.centre-page .author-byline { margin: 0 0 40px; }
+
+@media (max-width: 900px) {
+    .centre-page .page-header { grid-template-columns: 1fr; gap: 24px; }
+    .centre-page .road-list, .centre-page .move-list { grid-template-columns: repeat(2, 1fr); }
+    .centre-page .tip-grid { grid-template-columns: repeat(2, 1fr); }
+    .centre-page .centre-snapshot dl { grid-template-columns: repeat(2, 1fr); }
+    .centre-page .seo-media-block { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .centre-page .info-section, .centre-page .nearby-centres { padding: 40px 0 !important; }
+    .centre-page .free-route-card { padding: 0 !important; }
+    .centre-page .road-list, .centre-page .move-list { grid-template-columns: 1fr; gap: 32px; }
+    .centre-page #routes-preview ul { columns: 1; }
+    .centre-page .free-route-panel { padding-left: 0; }
+    /* tips: icon beside the text, so ten of them don't become a long tower */
+    .centre-page .tip-grid { grid-template-columns: 1fr; gap: 22px; }
+    .centre-page .tip-grid li { display: flex; gap: 16px; }
+    .centre-page .tip-grid .ico { flex-shrink: 0; margin: 0; }
+}
+
+/* Nearby centres: even rows with a chevron, like the region list on routes.html */
+.centre-page .nearby-centres ul { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
+.centre-page .nearby-centres li { margin: 0; border-bottom: 1px solid var(--line); }
+.centre-page .nearby-centres li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; font-weight: 600; text-decoration: none; }
+.centre-page .nearby-centres li a::after { content: ''; flex: 0 0 8px; height: 8px; border-top: 2px solid #55554f; border-right: 2px solid #55554f; transform: rotate(45deg); transition: transform .2s ease; }
+.centre-page .nearby-centres li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.centre-page .nearby-centres li a:hover::after { transform: translateX(3px) rotate(45deg); }
+.centre-page .nearby-centres > p:last-child { margin: 0 !important; }
+
+/* Footer (from route-footer.html): about on the left, links on the right, full width */
+.centre-page .about-driveflow-card {
+    max-width: none; text-align: left; padding: 48px 0 24px; border-top: 1px solid var(--line) !important;
+    display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 64px;
+}
+.centre-page .about-driveflow-card h3 { font-size: 20px; letter-spacing: -.02em; }
+.centre-page .about-driveflow-card p { font-size: 15px; line-height: 1.6; max-width: 30rem; margin-bottom: 18px; color: var(--soft); }
+.centre-page .about-driveflow-card > .route-btn { justify-self: start; align-self: start; font-size: 14px; }
+.centre-page .about-driveflow-card .route-footer-links {
+    grid-column: 2; grid-row: 1 / -1; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; align-content: start; justify-content: stretch;
+}
+.centre-page .about-driveflow-card .route-footer-links a { color: var(--ink); text-decoration: none; }
+.centre-page .about-driveflow-card .route-footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 800px) {
+    .centre-page .nearby-centres ul { grid-template-columns: 1fr; }
+    .centre-page .about-driveflow-card { grid-template-columns: 1fr; grid-template-rows: auto; padding-bottom: 64px; }
+    .centre-page .about-driveflow-card .route-footer-links { grid-column: 1; grid-row: auto; margin-top: 32px; }
+}
+
+/* ---- Pieces used by the longer guide pages ---- */
+.centre-page .page-header p:empty { display: none; }
+.centre-page .page-header-route-img { height: auto; }
+.centre-page img[src*="blurred-route-preview"] { aspect-ratio: 960 / 596; }
+.centre-page .hero-copy .article-meta { font-size: 13px; color: var(--soft); margin-top: 14px; }
+.centre-page .answer-strip { padding: 28px 0 0 !important; }
+
+/* h3 blocks are split by a line and get a small icon; h4 sits under them */
+.centre-page .block--h2 + .block--h2 { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 40px; }
+.centre-page .block--h3 { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 32px; }
+.centre-page .info-section .block--h3 > h3 { display: flex; align-items: center; gap: 14px; font-size: 21px; font-weight: 700; letter-spacing: -.015em; margin: 0 0 14px; }
+.centre-page .block--h3 > h3 .ico { width: 26px; height: 26px; margin: 0; flex-shrink: 0; }
+.centre-page .block--h4 { margin-top: 24px; }
+.centre-page .info-section h4 { font-size: 16px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.centre-page .block > p, .centre-page .block > ul, .centre-page .block > ol { max-width: 46rem; }
+
+.centre-page .item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 28px; align-items: start; }
+.centre-page .item-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.centre-page .item h4, .centre-page .item h3 { margin: 0 0 6px; }
+
+/* Bulleted lists: gold dots */
+.centre-page .info-section ul:not([class]) { list-style: none; padding: 0; }
+.centre-page .info-section ul:not([class]) li { position: relative; padding-left: 20px; margin: 6px 0; }
+.centre-page .info-section ul:not([class]) li::before { content: ''; position: absolute; left: 1px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.centre-page .info-section ul.tip-grid li { padding-left: 0; }
+.centre-page .info-section ul.tip-grid li::before { display: none; }
+
+/* Contents lists, quotes, tables and notes some pages already have: all flat */
+.centre-page nav.toc, .centre-page nav.content-section, .centre-page div.content-section,
+.centre-page .internal-links-box, .centre-page .bottom-line, .centre-page .eeat-note,
+body.centre-page .callout-box, body.centre-page .pass-rate, body.centre-page .trust-block, body.centre-page .footer-note {
+    background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 16px 0 !important; margin: 0 !important; text-align: left;
+}
+.centre-page nav.toc, .centre-page nav.content-section { border-top: 1px solid var(--line) !important; margin: 24px 0 0 !important; }
+.centre-page nav.toc ol, .centre-page nav.content-section ol, .centre-page nav.content-section ul { columns: 2; column-gap: 48px; }
+.centre-page nav.toc a, .centre-page nav.content-section a, .centre-page .internal-links-box a, .centre-page .bottom-line a { color: var(--ink) !important; }
+.centre-page .testimonial-block { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 8px 0 !important; font-size: 18px; }
+.centre-page .testimonial-block::before { content: '\201C'; display: block; height: 2.6rem; font: 700 4rem/1 Georgia, serif; color: var(--accent); }
+.centre-page .difficulty-table th { background: none !important; color: var(--ink) !important; border-bottom: 2px solid var(--ink); }
+.centre-page .difficulty-table td { background: none !important; border-bottom: 1px solid var(--line) !important; }
+body.centre-page .article-shell { font-size: 16px; }
+body.centre-page .article-divider { display: none; }
+body.centre-page .article-shell { max-width: none; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+body.centre-page .hotspot-card h4 { text-transform: none; letter-spacing: 0; font-size: 16px; }
+body.centre-page .article-shell > h2:not(:first-child) { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--line); }
+body.centre-page .hotspot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+body.centre-page .hotspot-card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+body.centre-page .pass-rate .number { color: var(--ink); }
+.centre-page .routes-section a, .centre-page .info-section > a.route-btn { text-decoration: none; }
+.centre-page .info-section a.route-btn { display: inline-block; width: auto; background: var(--ink) !important; color: #fff !important; }
+.centre-page .info-section a:not(.route-btn):not(.centre-map-teaser__directions) { color: var(--ink); }
+
+@media (max-width: 900px) {
+    .centre-page .item-grid, body.centre-page .hotspot-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+    .centre-page .item-grid, body.centre-page .hotspot-grid { grid-template-columns: 1fr; gap: 28px; }
+    .centre-page nav.toc ol, .centre-page nav.content-section ol, .centre-page nav.content-section ul { columns: 1; }
+    .centre-page .info-section table { display: block; overflow-x: auto; }
+}
+
+/* A road list with photos: plain roads pair up first, then each photo road gets a wide row
+   (big photo on one side, its heading and text on the other). Visual order only. */
+.centre-page .item-grid:has(.seo-media-block) { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+.centre-page .item:has(.seo-media-block) {
+    order: 1; grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 48px;
+    border-top: 1px solid var(--line); padding-top: 40px;
+}
+.centre-page .item:has(.seo-media-block) .seo-media-block { display: contents; }
+.centre-page .item:has(.seo-media-block) .seo-figure { grid-column: 1; grid-row: 1 / -1; margin: 0; max-width: none; float: none; align-self: center; }
+.centre-page .item:has(.seo-media-block) > .ico { grid-column: 2; grid-row: 2; align-self: end; }
+.centre-page .item:has(.seo-media-block) > h3 { grid-column: 2; grid-row: 3; font-size: 20px; margin-bottom: 8px; }
+.centre-page .item:has(.seo-media-block) p { grid-column: 2; grid-row: 4; align-self: start; font-size: 16px; margin: 0; }
+.centre-page .item:has(.seo-media-block) ~ .item:has(.seo-media-block) { grid-template-columns: 1fr 1fr; }
+.centre-page .item:has(.seo-media-block) ~ .item:has(.seo-media-block) .seo-figure { grid-column: 2; }
+.centre-page .item:has(.seo-media-block) ~ .item:has(.seo-media-block) > :is(.ico, h3),
+.centre-page .item:has(.seo-media-block) ~ .item:has(.seo-media-block) p { grid-column: 1; }
+
+@media (max-width: 700px) {
+    .centre-page .item-grid:has(.seo-media-block) { grid-template-columns: 1fr; gap: 28px; }
+    .centre-page .item:has(.seo-media-block) { display: flex; flex-direction: column; padding-top: 28px; }
+    .centre-page .item:has(.seo-media-block) .seo-figure { order: 1; margin-top: 14px; align-self: stretch; }
+    .centre-page .item:has(.seo-media-block) > .ico { align-self: flex-start; }
+}

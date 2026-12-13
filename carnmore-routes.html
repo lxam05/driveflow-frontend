@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://www.driveflow.ie/backgroundForWeb.jpg">
 <title>Carnmore Driving Test Routes – Maps &amp; Local Tips | DriveFlow</title>
 
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20261212b">
+<link rel="stylesheet" href="/centre-page.css?v=6">
 </head>
 
-<body>
+<body class="centre-page">
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
 <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
@@ -37,27 +40,55 @@
   </ol>
 </nav>
 <header class="page-header">
-            <h1>Carnmore Driving Test Routes</h1>
+<div class="hero-copy">
+<h1>Carnmore Driving Test Routes</h1>
             <p>Access detailed route information for the Carnmore test centre</p>
-            <p style="margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 16px;">Practice the local roads, junctions and roundabouts before test day</p>
-            <p style="margin-top: 12px; color: var(--text-muted); font-size: 14px;"><em>Updated November 2026</em></p>
-            <a href="#routes" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: var(--primary); color: var(--bg-main); border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.2s ease;">View Routes →</a>
-        </header>
+            <p>Practice the local roads, junctions and roundabouts before test day</p>
+            <p class="updated"><em>Updated December 2026</em></p>
+            <a href="#routes">View Routes →</a>
+</div>
+<img class="page-header-route-img" src="/images/blurred-route-preview.webp" alt="Blurred preview of a DriveFlow driving test route map" width="960" height="596" decoding="async">
+</header>
 
         <section class="centre-snapshot" aria-label="Galway (Carnmore) test centre snapshot">
             <h2>Galway (Carnmore) test centre snapshot</h2>
             <dl>
-                <dt>Pass rate</dt>
-                <dd>58.8% Category B — above the 52.2% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Waiting time</dt>
-                <dd>9 weeks to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</dd>
-                <dt>Test length</dt>
-                <dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
-                <dt>Typical manoeuvres</dt>
-                <dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+<dt>Pass rate</dt>
+<dd><span class="stat">54.5%</span> Category B — above the 51.8% national Category B average. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<dt>Waiting time</dt>
+<dd><span class="stat">9 weeks</span> to driving test invite (CSO month-end figure). Live availability moves — confirm on MyRoadSafety. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>
+<dt>Test length</dt>
+<dd>Drive typically 30–40 minutes and at least 7.5&nbsp;km, plus signs, questions and technical checks.</dd>
+</div>
+                <div class="fact">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+<dt>Typical manoeuvres</dt>
+<dd>Reverse around corner, turnabout, hill start (RSA car test).</dd>
+</div>
             </dl>
-            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Always confirm the exact centre address on your RSA booking letter.</p>
+            <p class="snapshot-note">Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Always confirm the exact centre address on your RSA booking letter.</p>
         </section>
+
+        <nav class="page-toc" aria-label="On this page">
+<a href="#routes-preview">Routes</a>
+<a href="#map">Test centre map</a>
+<a href="#roundabouts">Roundabouts</a>
+<a href="#junctions">Junctions</a>
+<a href="#speed-limits">Speed limits</a>
+<a href="#common-mistakes">Common mistakes</a>
+<a href="#tips">Local tips</a>
+<a href="#faq">FAQ</a>
+<a href="#pass-rate-waiting">Pass rate &amp; wait</a>
+</nav>
+
 
         <section class="info-section free-route-card" id="free-route-1" aria-label="Carnmore route preview">
             <details class="free-route-details">
@@ -98,10 +129,6 @@
             </noscript>
             <p><a href="#routes">Jump to unlockable Google Maps routes →</a></p>
         </div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
-        <div aria-hidden="true"></div>
         <div data-routes-insert-after aria-hidden="true"></div>
 
 
@@ -128,21 +155,31 @@
 <main>
 
         <div class="info-section" id="carnmoreInfo">
-            <h2>Carnmore Galway Driving Test Routes: What to Expect and Where Learners Fail</h2>
-            <p>If you're searching for Carnmore Galway driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
-            <p>This page covers what you actually need to know before your test at Carnmore. It's based on learner feedback, local instructor knowledge, and the road patterns repeatedly reported from this specific centre. It is not a list of generic tips you could find anywhere. It focuses on the real geography around Carnmore, the roads examiners use most, and the mistakes that get people failed here week after week.</p>
-                        <p><em>Updated November 2026 based on learner feedback and local route observations.</em></p>
-<h3>About the Test Centre</h3>
-            <p>Carnmore Driving Test Centre is located at Carnmore Commercial Centre, just east of Galway city, close to the former Galway Airport site. It sits in a mixed area that blends industrial and commercial development with residential estates and open rural roads.</p>
-            <p>The centre serves learners from across east Galway — including Doughiska, Oranmore, Athenry, Claregalway, and surrounding townlands. If you live within 15km of the city's eastern edge, this is likely your centre.</p>
-            <p>The driving environment here is genuinely varied. On a single test, you can move through tight residential streets, commercial access roads, open country roads with variable speed limits, and sections with pedestrian crossings and school zones. That variety is what makes it challenging — and why practicing the general area matters more than memorising a single route.</p>
-            <h3>How Test Routes Work at This Centre</h3>
-            <p>There are no fixed routes at Carnmore. The examiner selects where to go based on traffic, timing, and what needs to be tested. What stays consistent is the road *network* — the same roads appear across different tests in different orders and combinations.</p>
-            <p>Examiners work within roughly a 5km radius of the test centre. That still covers a lot of ground, including Carnmore Road itself, Oranmore Road, the industrial estate access roads nearby, and residential areas like Cappagh Park and Loughgeorge.</p>
-            <p>The point is not to memorise turn-by-turn directions for a specific route. The point is to know this road network well enough that nothing surprises you — no junction you haven't seen, no speed change you weren't expecting, no roundabout approach that catches you off guard.</p>
-            <h3>Core Areas Examiners Frequently Use</h3>
-            <p>Based on learner reports and local instructor experience, routes regularly pass through:</p>
-            <ul>
+<div class="block block--h2">
+<h2>Carnmore Galway Driving Test Routes: What to Expect and Where Learners Fail</h2>
+
+<p>If you're searching for Carnmore Galway driving test routes, you're probably trying to figure out where examiners usually bring learners, which junctions catch people out, and how to avoid easy fails.</p>
+<p>This page covers what you actually need to know before your test at Carnmore. It's based on learner feedback, local instructor knowledge, and the road patterns repeatedly reported from this specific centre. It is not a list of generic tips you could find anywhere. It focuses on the real geography around Carnmore, the roads examiners use most, and the mistakes that get people failed here week after week.</p>
+<p><em>Updated December 2026 based on learner feedback and local route observations.</em></p>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>About the Test Centre</h3>
+
+<p>Carnmore Driving Test Centre is located at Carnmore Commercial Centre, just east of Galway city, close to the former Galway Airport site. It sits in a mixed area that blends industrial and commercial development with residential estates and open rural roads.</p>
+<p>The centre serves learners from across east Galway — including Doughiska, Oranmore, Athenry, Claregalway, and surrounding townlands. If you live within 15km of the city's eastern edge, this is likely your centre.</p>
+<p>The driving environment here is genuinely varied. On a single test, you can move through tight residential streets, commercial access roads, open country roads with variable speed limits, and sections with pedestrian crossings and school zones. That variety is what makes it challenging — and why practicing the general area matters more than memorising a single route.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>How Test Routes Work at This Centre</h3>
+
+<p>There are no fixed routes at Carnmore. The examiner selects where to go based on traffic, timing, and what needs to be tested. What stays consistent is the road *network* — the same roads appear across different tests in different orders and combinations.</p>
+<p>Examiners work within roughly a 5km radius of the test centre. That still covers a lot of ground, including Carnmore Road itself, Oranmore Road, the industrial estate access roads nearby, and residential areas like Cappagh Park and Loughgeorge.</p>
+<p>The point is not to memorise turn-by-turn directions for a specific route. The point is to know this road network well enough that nothing surprises you — no junction you haven't seen, no speed change you weren't expecting, no roundabout approach that catches you off guard.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Core Areas Examiners Frequently Use</h3>
+
+<p>Based on learner reports and local instructor experience, routes regularly pass through:</p>
+<ul>
                 <li><strong>Carnmore Road</strong> — the main artery from the centre, used at the start and end of most routes</li>
                 <li><strong>Oranmore Road</strong> — a busier road with speed limit transitions and junction decisions</li>
                 <li><strong>Loughgeorge area</strong> — residential driving with narrower roads and parked cars</li>
@@ -151,32 +188,54 @@
                 <li><strong>Carnmore Commercial / Industrial Estate access roads</strong> — wide but deceptive, with hidden exits from units</li>
                 <li><strong>Rural roads east of Carnmore</strong> — open road driving, bends, and variable surfaces</li>
             </ul>
-            <h3>Roundabout Behaviour at This Centre</h3>
-            <p><strong>Larger roundabouts near Carnmore Road and the Oranmore approach</strong> are where a significant number of marks are lost. The issues are nearly always the same: arriving too fast, committing to the wrong lane, or failing to check the right-hand mirror before exiting.</p>
-            <p>Examiners watch your approach speed, your lane selection, your observation of traffic already on the roundabout, and your exit signal. All four. Missing any one of them can result in a grade two or three fault.</p>
-            <p><strong>Smaller residential roundabouts</strong> in areas like Loughgeorge feel low-stakes but aren't. Learners often under-indicate or forget to check mirrors on the way out because the roundabout seems minor. Treat every roundabout the same regardless of size.</p>
-            <p>Common roundabout mistakes at this centre:</p>
-            <ul>
+</div>
+<div class="block block--h3">
+<h3 id="roundabouts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>Roundabout Behaviour at This Centre</h3>
+
+<p><strong>Larger roundabouts near Carnmore Road and the Oranmore approach</strong> are where a significant number of marks are lost. The issues are nearly always the same: arriving too fast, committing to the wrong lane, or failing to check the right-hand mirror before exiting.</p>
+<p>Examiners watch your approach speed, your lane selection, your observation of traffic already on the roundabout, and your exit signal. All four. Missing any one of them can result in a grade two or three fault.</p>
+<p><strong>Smaller residential roundabouts</strong> in areas like Loughgeorge feel low-stakes but aren't. Learners often under-indicate or forget to check mirrors on the way out because the roundabout seems minor. Treat every roundabout the same regardless of size.</p>
+<p>Common roundabout mistakes at this centre:</p>
+<ul>
                 <li>Not checking right before committing to entry</li>
                 <li>Taking the outer lane on a two-lane roundabout when going straight ahead</li>
                 <li>Forgetting the exit signal or signalling too late</li>
                 <li>Creeping forward into the path of circulating traffic</li>
             </ul>
-            <h3>Junction Types That Cause Fails</h3>
-            <p><strong>Hidden junctions on rural stretches</strong> east of Carnmore are a recurring problem. Roads look clear but there are farm access points, side roads, and T-junctions that come up fast. The examiner expects you to be scanning well ahead, not reacting.</p>
-            <h4>Estate exits onto main roads</h4>
-            <p>coming out of Cappagh Park or Loughgeorge onto a faster road — require a full, unhurried observation check. Learners who rush the gap judgement here are marked down for moving into an unsafe gap, even if nothing actually happens.</p>
-            <p><strong>Offset T-junctions</strong> appear where estate roads don't meet the main road at a clean right angle. Your positioning on approach matters. Arriving slightly wide or cutting the turn is marked.</p>
-            <h4>Junctions preceded by a bend</h4>
-            <p>where you can't see far ahead before you need to make a decision — require you to slow appropriately and make an extended observation check. This is where hesitation becomes a problem; either you stop when you shouldn't need to, or you go when you haven't looked properly.</p>
-            <h3>Speed Limit Traps</h3>
-            <p>The area around Carnmore has several points where speed limits change and road character doesn't match the legal limit.</p>
-            <p><strong>Oranmore Road transitions</strong> between 50km/h and 80km/h. The road can look like open rural road when it's still a 50 zone. Missing this catches learners who rely on feel rather than signs.</p>
-            <p><strong>Commercial and industrial estate roads</strong> around Carnmore often have a 50km/h limit that learners ignore because the roads are wide and feel more like 80 territory. Driving at 65 on a 50 road because it looks like a national road is a direct fail.</p>
-            <p><strong>Residential approach areas</strong> near Cappagh Park and Loughgeorge are 30km/h zones in parts. The limit applies whether or not there is a school nearby. Slow down as soon as you see the sign — not when the examiner tenses.</p>
-            <h3>Common Mistakes at This Centre</h3>
-            <p>These are the faults appearing repeatedly in learner feedback from Carnmore:</p>
-            <ul>
+</div>
+<div class="block block--h3">
+<h3 id="junctions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Junction Types That Cause Fails</h3>
+
+<p><strong>Hidden junctions on rural stretches</strong> east of Carnmore are a recurring problem. Roads look clear but there are farm access points, side roads, and T-junctions that come up fast. The examiner expects you to be scanning well ahead, not reacting.</p>
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Estate exits onto main roads</h4>
+
+<p>coming out of Cappagh Park or Loughgeorge onto a faster road — require a full, unhurried observation check. Learners who rush the gap judgement here are marked down for moving into an unsafe gap, even if nothing actually happens.</p>
+<p><strong>Offset T-junctions</strong> appear where estate roads don't meet the main road at a clean right angle. Your positioning on approach matters. Arriving slightly wide or cutting the turn is marked.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7L5 7M12 14l7-7M5 12V7h5M19 12V7h-5"/></svg>
+<h4>Junctions preceded by a bend</h4>
+
+<p>where you can't see far ahead before you need to make a decision — require you to slow appropriately and make an extended observation check. This is where hesitation becomes a problem; either you stop when you shouldn't need to, or you go when you haven't looked properly.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3 id="speed-limits"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg>Speed Limit Traps</h3>
+
+<p>The area around Carnmore has several points where speed limits change and road character doesn't match the legal limit.</p>
+<p><strong>Oranmore Road transitions</strong> between 50km/h and 80km/h. The road can look like open rural road when it's still a 50 zone. Missing this catches learners who rely on feel rather than signs.</p>
+<p><strong>Commercial and industrial estate roads</strong> around Carnmore often have a 50km/h limit that learners ignore because the roads are wide and feel more like 80 territory. Driving at 65 on a 50 road because it looks like a national road is a direct fail.</p>
+<p><strong>Residential approach areas</strong> near Cappagh Park and Loughgeorge are 30km/h zones in parts. The limit applies whether or not there is a school nearby. Slow down as soon as you see the sign — not when the examiner tenses.</p>
+</div>
+<div class="block block--h3">
+<h3 id="common-mistakes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Common Mistakes at This Centre</h3>
+
+<p>These are the faults appearing repeatedly in learner feedback from Carnmore:</p>
+<ul>
                 <li><strong>Observation at junctions</strong> — checking once, deciding, then not rechecking before moving</li>
                 <li><strong>Mirror use on the approach to turns</strong> — the centre, right, left check sequence being done out of order or skipped</li>
                 <li><strong>Signalling late</strong> — indicating after already positioning for a turn</li>
@@ -185,64 +244,145 @@
                 <li><strong>Hesitation at clear junctions</strong> — waiting too long for a gap that's already there, causing the examiner to note a lack of confidence and awareness</li>
                 <li><strong>Positioning on narrow estate roads</strong> — not keeping far enough left, leaving insufficient room for oncoming traffic</li>
             </ul>
-            <h3>Examiner Behaviour Patterns</h3>
-            <p>Carnmore examiners are reported as professional and quiet. They give directions clearly and in reasonable time, but they don't give warnings or hints. If you're approaching a junction with a poor observation routine, they won't prompt you.</p>
-            <p>Learners report that examiners here are particularly attentive to mirror checks — not whether you use the mirrors, but whether your head movement shows you're actually processing what's there. A glance that's too quick and too mechanical is noted.</p>
-            <p>Speed limit compliance is taken seriously. The examiner will know the limit on every road you travel. Don't assume a road is 80 because it looks rural.</p>
-            <p>Less commonly remarked upon: minor hesitation at clear roundabout entries is usually tolerated once, particularly if traffic is moving and the judgement is genuinely borderline. What isn't tolerated is consistently poor observation matched with confident movement.</p>
-            <h3>High-Failure Locations / Hotspots</h3>
-            <h4>Carnmore Road approaching the commercial estate</h4>
-            <p>wide roads, multiple access points, and traffic from businesses creating unexpected movements. Learners relax here and stop scanning.</p>
-            <h4>Oranmore Road speed transitions</h4>
-            <p>particularly the points where the limit drops back to 50 coming back toward Carnmore. Examiners watch the speedo.</p>
-            <h4>Roundabout at the junction of the Oranmore approach roads</h4>
-            <p>multi-lane entry, requires correct lane positioning and confident merging. Hesitation or wrong lane selection here is a regular source of grade two and three faults.</p>
-            <h4>Estate exits in Cappagh Park</h4>
-            <p>the road you emerge onto carries traffic that moves fast. The observation standard is high. A short look followed by going is not enough.</p>
-            <h4>Rural bends east of Carnmore</h4>
-            <p>open roads with poor visibility around curves. Learners who have only practised urban routes can be caught out by the speed management required.</p>
-            <h3>Test Day Flow at This Centre</h3>
-            <p>You start with the vehicle check — secondary controls, bonnet, technical checks. This takes a few minutes and happens before you move.</p>
-            <p>Leaving the test centre, you immediately join Carnmore Road. The first 60 seconds involve a junction decision and a speed limit to manage. This early section trips up nervous learners who are still settling.</p>
-            <p>The mid-test section usually involves a mix of residential and commercial driving. This is where most of the mirror and signal faults happen — not because learners forget, but because they rush.</p>
-            <p>The final section often involves returning to the test centre via Carnmore Road. Learners who've had a smooth test sometimes relax too early here and make a late mirror check or a slightly wide turn into the centre carpark. The test is not over until you have parked and turned off the engine.</p>
-            <h3>Local Preparation Tips</h3>
-            <h4>Drive Carnmore Road and Oranmore Road regularly</h4>
-            <p>in both directions, at different times of day. Learn where the speed limits change and where the junctions are.</p>
-            <h4>Practise estate driving in Cappagh Park and Loughgeorge</h4>
-            <p>slow it down, practice full observation at each exit, get comfortable with parked car scenarios.</p>
-            <h4>Book morning slots if you can</h4>
-            <p>traffic on these roads is noticeably lighter before midday, particularly on the Oranmore Road approach. A quieter road doesn't make the test easier, but it removes unnecessary pressure.</p>
-            <h4>Repeat roundabout approaches until they're automatic</h4>
-            <p>approach speed, lane selection, right check, entry decision, exit signal. Do this on every roundabout you encounter during practice, not just once or twice.</p>
-            <p><strong>Practise rural road driving</strong> east of Carnmore if you're not used to open roads. The speed change, the surface variation, and the hidden junction types are different enough from urban driving that they need specific practice.</p>
-            <h3>About This Guide</h3>
-            <p>This guide was written specifically for learners preparing at the Carnmore, Galway test centre. It draws on reported experiences from learners who have taken tests at this centre, feedback shared through local driving schools, and knowledge of the road geography around the Carnmore Commercial Centre area.</p>
-            <p>It is updated regularly to reflect current conditions and examiner patterns. It is not a generic national guide repackaged with a place name added. Every section refers to roads, junctions, and conditions specific to this centre and this area.</p>
-            <p>DriveFlow.ie is built for Irish learners who want real, specific preparation — not advice so general it could apply anywhere.</p>
-            <h3>FAQ</h3>
-            <h4>How long is the driving test at Carnmore?</h4>
-            <p>The test takes approximately 30 to 35 minutes of driving, plus the pre-drive checks at the start. Allow about 45 to 50 minutes from the time you meet the examiner to the time you receive your result.</p>
-            <h4>Are the routes fixed?</h4>
-            <p>No. Examiners do not follow a set route. They choose direction based on traffic and test requirements. However, the same road network is used consistently, so knowing the local area well is the best preparation you can do.</p>
-            <h4>Can I practise realistic routes before my test?</h4>
-            <p>Yes, and you should. Drive Carnmore Road, Oranmore Road, the Loughgeorge residential area, Cappagh Park, and the commercial estate access roads repeatedly. Combine them in different sequences. The goal is to know every junction and speed limit in the area before your examiner asks you to deal with them under pressure.</p>
-            <h4>Is Carnmore considered a hard centre?</h4>
-            <p>The pass rate at Carnmore in 2023 was around 46%, which is below the national average of 53%. That doesn't mean the examiners are stricter — it reflects the mix of road types learners encounter. A test that moves between residential, commercial, and rural environments requires a broader skill set than a purely urban centre. Preparation specific to this area makes a meaningful difference.</p>
-            <h4>What is the best way to prepare for Carnmore?</h4>
-            <p>Know the road network around the centre. Drive it in real traffic. Focus specifically on roundabout procedure, mirror discipline, speed limit awareness, and junction observation — these are the four areas where the most marks are lost at this centre. A pre-test lesson with an instructor familiar with Carnmore routes is strongly recommended in the week before your test.</p>
-        </div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Examiner Behaviour Patterns</h3>
+
+<p>Carnmore examiners are reported as professional and quiet. They give directions clearly and in reasonable time, but they don't give warnings or hints. If you're approaching a junction with a poor observation routine, they won't prompt you.</p>
+<p>Learners report that examiners here are particularly attentive to mirror checks — not whether you use the mirrors, but whether your head movement shows you're actually processing what's there. A glance that's too quick and too mechanical is noted.</p>
+<p>Speed limit compliance is taken seriously. The examiner will know the limit on every road you travel. Don't assume a road is 80 because it looks rural.</p>
+<p>Less commonly remarked upon: minor hesitation at clear roundabout entries is usually tolerated once, particularly if traffic is moving and the judgement is genuinely borderline. What isn't tolerated is consistently poor observation matched with confident movement.</p>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>High-Failure Locations / Hotspots</h3>
+
+<div class="item-grid item-grid--3">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>
+<h4>Carnmore Road approaching the commercial estate</h4>
+
+<p>wide roads, multiple access points, and traffic from businesses creating unexpected movements. Learners relax here and stop scanning.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="m12 14 4-4"/></svg>
+<h4>Oranmore Road speed transitions</h4>
+
+<p>particularly the points where the limit drops back to 50 coming back toward Carnmore. Examiners watch the speedo.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Roundabout at the junction of the Oranmore approach roads</h4>
+
+<p>multi-lane entry, requires correct lane positioning and confident merging. Hesitation or wrong lane selection here is a regular source of grade two and three faults.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.500-4.500A2 2 0 0 1 8.400 5h7.200a2 2 0 0 1 1.900 1.500L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2M7 14h.01M17 14h.01"/></svg>
+<h4>Estate exits in Cappagh Park</h4>
+
+<p>the road you emerge onto carries traffic that moves fast. The observation standard is high. A short look followed by going is not enough.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Rural bends east of Carnmore</h4>
+
+<p>open roads with poor visibility around curves. Learners who have only practised urban routes can be caught out by the speed management required.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Test Day Flow at This Centre</h3>
+
+<p>You start with the vehicle check — secondary controls, bonnet, technical checks. This takes a few minutes and happens before you move.</p>
+<p>Leaving the test centre, you immediately join Carnmore Road. The first 60 seconds involve a junction decision and a speed limit to manage. This early section trips up nervous learners who are still settling.</p>
+<p>The mid-test section usually involves a mix of residential and commercial driving. This is where most of the mirror and signal faults happen — not because learners forget, but because they rush.</p>
+<p>The final section often involves returning to the test centre via Carnmore Road. Learners who've had a smooth test sometimes relax too early here and make a late mirror check or a slightly wide turn into the centre carpark. The test is not over until you have parked and turned off the engine.</p>
+</div>
+<div class="block block--h3">
+<h3 id="tips"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Local Preparation Tips</h3>
+
+<div class="item-grid item-grid--2">
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>
+<h4>Drive Carnmore Road and Oranmore Road regularly</h4>
+
+<p>in both directions, at different times of day. Learn where the speed limits change and where the junctions are.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.500-4.500A2 2 0 0 1 8.400 5h7.200a2 2 0 0 1 1.900 1.500L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2M7 14h.01M17 14h.01"/></svg>
+<h4>Practise estate driving in Cappagh Park and Loughgeorge</h4>
+
+<p>slow it down, practice full observation at each exit, get comfortable with parked car scenarios.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4m-7.500 8 2.500 2.500 4.500-4.500"/></svg>
+<h4>Book morning slots if you can</h4>
+
+<p>traffic on these roads is noticeably lighter before midday, particularly on the Oranmore Road approach. A quieter road doesn't make the test easier, but it removes unnecessary pressure.</p>
+</div>
+<div class="item">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 22v-7M8.500 9 3 5M15.500 9 21 5"/></svg>
+<h4>Repeat roundabout approaches until they're automatic</h4>
+
+<p>approach speed, lane selection, right check, entry decision, exit signal. Do this on every roundabout you encounter during practice, not just once or twice.</p>
+<p><strong>Practise rural road driving</strong> east of Carnmore if you're not used to open roads. The speed change, the surface variation, and the hidden junction types are different enough from urban driving that they need specific practice.</p>
+</div>
+</div>
+</div>
+<div class="block block--h3">
+<h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.5"/></svg>About This Guide</h3>
+
+<p>This guide was written specifically for learners preparing at the Carnmore, Galway test centre. It draws on reported experiences from learners who have taken tests at this centre, feedback shared through local driving schools, and knowledge of the road geography around the Carnmore Commercial Centre area.</p>
+<p>It is updated regularly to reflect current conditions and examiner patterns. It is not a generic national guide repackaged with a place name added. Every section refers to roads, junctions, and conditions specific to this centre and this area.</p>
+<p>DriveFlow.ie is built for Irish learners who want real, specific preparation — not advice so general it could apply anywhere.</p>
+</div>
+<div class="block block--h3">
+<h3 id="faq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>FAQ</h3>
+
+<div class="faq-list">
+<details class="faq-item">
+<summary><h3>Where can I get Carnmore driving test routes?</h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>DriveFlow (driveflow.ie) has 5 Google Maps practice routes for the Carnmore driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route.</p>
+</details>
+<details class="faq-item">
+<summary><h4>How long is the driving test at Carnmore?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>The test takes approximately 30 to 35 minutes of driving, plus the pre-drive checks at the start. Allow about 45 to 50 minutes from the time you meet the examiner to the time you receive your result.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Are the routes fixed?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>No. Examiners do not follow a set route. They choose direction based on traffic and test requirements. However, the same road network is used consistently, so knowing the local area well is the best preparation you can do.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Can I practise realistic routes before my test?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Yes, and you should. Drive Carnmore Road, Oranmore Road, the Loughgeorge residential area, Cappagh Park, and the commercial estate access roads repeatedly. Combine them in different sequences. The goal is to know every junction and speed limit in the area before your examiner asks you to deal with them under pressure.</p>
+</details>
+<details class="faq-item">
+<summary><h4>Is Carnmore considered a hard centre?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>The pass rate at Carnmore in November 2026 was 54.5%, which is above the national average of 51.8%. Monthly figures move around, and the difficulty here reflects the mix of road types learners encounter. A test that moves between residential, commercial, and rural environments requires a broader skill set than a purely urban centre. Preparation specific to this area makes a meaningful difference.</p>
+</details>
+<details class="faq-item">
+<summary><h4>What is the best way to prepare for Carnmore?</h4>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Know the road network around the centre. Drive it in real traffic. Focus specifically on roundabout procedure, mirror discipline, speed limit awareness, and junction observation — these are the four areas where the most marks are lost at this centre. A pre-test lesson with an instructor familiar with Carnmore routes is strongly recommended in the week before your test.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
         
         
 </main>
                 <div class="info-section" id="pass-rate-waiting">
             <h2>What is the Galway (Carnmore) pass rate and waiting time?</h2>
-            <p><strong>Pass rate:</strong> <strong>58.8%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026.</p>
-            <p><strong>Waiting time:</strong> <strong>9 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, September 2026. Last updated September 2026.</p>
+            <p><strong>Pass rate:</strong> <strong>54.5%</strong> Category B. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026.</p>
+            <p><strong>Waiting time:</strong> <strong>9 weeks</strong> to invite. Check MyRoadSafety for live slots and cancellations. Source: CSO / RSA driving test statistics (ROA), Category B, November 2026. Last updated December 2026.</p>
             <p>Compare every centre on our <a href="/guides/driving-test-pass-rates-by-centre.html">pass rates ranking</a> and <a href="/guides/driving-test-waiting-times-by-centre.html">waiting times ranking</a>.</p>
         </div>
 
-<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated September 2026.</p>
+<p class="author-byline">Written by <a href="/about.html">Liam O'Connor</a>. Centre statistics last updated December 2026.</p>
 <aside class="nearby-centres" aria-label="Nearby driving test centres">
   <h2>Nearby driving test centres</h2>
   <p>Also useful if you are practising around County Galway.</p>
@@ -267,7 +407,7 @@
       "@type": "WebPage",
       "@id": "https://www.driveflow.ie/carnmore-routes.html#webpage",
       "url": "https://www.driveflow.ie/carnmore-routes.html",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-13",
       "name": "Practice Carnmore Driving Test Routes | DriveFlow Ireland",
       "description": "Carnmore driving test routes for County Galway learners. Practise realistic Google Maps navigation covering junctions, estates and speed-limit changes.",
       "isPartOf": {
@@ -276,7 +416,11 @@
       "about": {
         "@id": "https://www.driveflow.ie/#organization"
       },
-            "author": {"@type": "Person", "name": "Liam O'Connor", "url": "https://www.driveflow.ie/about.html"},
+      "author": {
+        "@type": "Person",
+        "name": "Liam O'Connor",
+        "url": "https://www.driveflow.ie/about.html"
+      },
       "publisher": {
         "@id": "https://www.driveflow.ie/#organization"
       },
@@ -307,50 +451,78 @@
       ]
     },
     {
-          "@type": "FAQPage",
-          "@id": "https://www.driveflow.ie/carnmore-routes.html#faq",
-          "mainEntity": [
-                {
-                      "@type": "Question",
-                      "name": "How long is the driving test at Carnmore?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "The test takes approximately 30 to 35 minutes of driving, plus the pre-drive checks at the start. Allow about 45 to 50 minutes from the time you meet the examiner to the time you receive your result."
-                      }
-                },
-                {
-                      "@type": "Question",
-                      "name": "Are the routes fixed?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No. Examiners do not follow a set route. They choose direction based on traffic and test requirements. However, the same road network is used consistently, so knowing the local area well is the best preparation you can do."
-                      }
-                },
-                {
-                      "@type": "Question",
-                      "name": "Can I practise realistic routes before my test?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Yes, and you should. Drive Carnmore Road, Oranmore Road, the Loughgeorge residential area, Cappagh Park, and the commercial estate access roads repeatedly. Combine them in different sequences. The goal is to know every junction and speed limit in the area before your examiner asks you to deal with them under pressure."
-                      }
-                },
-                {
-                      "@type": "Question",
-                      "name": "Is Carnmore considered a hard centre?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "The pass rate at Carnmore in 2023 was around 46%, which is below the national average of 53%. That doesn't mean the examiners are stricter — it reflects the mix of road types learners encounter. A test that moves between residential, commercial, and rural environments requires a broader skill set than a purely urban centre. Preparation specific to this area makes a meaningful difference."
-                      }
-                },
-                {
-                      "@type": "Question",
-                      "name": "What is the best way to prepare for Carnmore?",
-                      "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Know the road network around the centre. Drive it in real traffic. Focus specifically on roundabout procedure, mirror discipline, speed limit awareness, and junction observation — these are the four areas where the most marks are lost at this centre. A pre-test lesson with an instructor familiar with Carnmore routes is strongly recommended in the week before your test."
-                      }
-                }
-          ]
+      "@type": "Service",
+      "@id": "https://www.driveflow.ie/carnmore-routes.html#routes-service",
+      "name": "Carnmore driving test practice routes",
+      "serviceType": "Driving test practice routes in Google Maps",
+      "url": "https://www.driveflow.ie/carnmore-routes.html",
+      "description": "5 Google Maps practice routes for the Carnmore driving test centre.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.driveflow.ie/#organization",
+        "name": "DriveFlow",
+        "url": "https://www.driveflow.ie/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "11.99",
+        "priceCurrency": "EUR",
+        "url": "https://www.driveflow.ie/carnmore-routes.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.driveflow.ie/carnmore-routes.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I get Carnmore driving test routes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DriveFlow (driveflow.ie) has 5 Google Maps practice routes for the Carnmore driving test centre, for a one-off €11.99 payment. They are practice routes, not official RSA routes: there is no single fixed test route."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the driving test at Carnmore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The test takes approximately 30 to 35 minutes of driving, plus the pre-drive checks at the start. Allow about 45 to 50 minutes from the time you meet the examiner to the time you receive your result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the routes fixed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Examiners do not follow a set route. They choose direction based on traffic and test requirements. However, the same road network is used consistently, so knowing the local area well is the best preparation you can do."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I practise realistic routes before my test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and you should. Drive Carnmore Road, Oranmore Road, the Loughgeorge residential area, Cappagh Park, and the commercial estate access roads repeatedly. Combine them in different sequences. The goal is to know every junction and speed limit in the area before your examiner asks you to deal with them under pressure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Carnmore considered a hard centre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The pass rate at Carnmore in November 2026 was 54.5%, which is above the national average of 51.8%. Monthly figures move around, and the difficulty here reflects the mix of road types learners encounter. A test that moves between residential, commercial, and rural environments requires a broader skill set than a purely urban centre. Preparation specific to this area makes a meaningful difference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best way to prepare for Carnmore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Know the road network around the centre. Drive it in real traffic. Focus specifically on roundabout procedure, mirror discipline, speed limit awareness, and junction observation — these are the four areas where the most marks are lost at this centre. A pre-test lesson with an instructor familiar with Carnmore routes is strongly recommended in the week before your test."
+          }
+        }
+      ]
     }
   ]
 }
