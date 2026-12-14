@@ -520,7 +520,7 @@ const VIEWS = {
       section("To do") + needsPanel("two-thirds") +
       panel("From visit to purchase", funnel, { size: "third", sub: `Last ${days} days` }) +
       section("Learners") + metric("signups") +
-      panel("Most opened routes", from("overview", "Routes", o => ranked("topRoutes", o.routes.top, { top: 7, empty: "No routes opened in this period." })), { sub: "Which routes people practise", side: goto("routes", "All routes") }) +
+      panel("Most opened routes", from("overview", "Routes", o => ranked("topRoutes", o.routes.top, { top: 7, empty: "No routes opened yet. Counting has just started." })), { sub: "Which routes people practise", side: goto("routes", "All routes") }) +
       section("Money") + metric("sales") +
       panel("Revenue", revenue + byCentre, { sub: `Last ${days} days`, side: goto("money", "Money page") });
   },
@@ -574,7 +574,7 @@ const VIEWS = {
     const p = data.payments, o = ready("overview") ? data.overview : null;
     const sales = salesData();
     const salesPanel = sales ? panel("Sales per day", graph("salesPlot", { type: "bar", dates: dates(sales.series), before: sales.before, series: [{ key: "v", name: "Sales", color: "var(--blue)", values: values(sales.series) }] }), { wide: true }) : "";
-    const codes = o ? panel("Discount codes used", ranked("codes", o.discounts, { empty: "No codes used in this period." })) : "";
+    const codes = p?.discounts ? panel("Discount codes used", ranked("codes", p.discounts, { empty: "No codes used in this period." })) : "";
     if (!p || p.failed || !p.connected || p.net == null) {
       // Stripe isn't ready: show what the database already knows instead of a spinner
       const why = !p ? "Loading…" : p.failed || p.error ? `Stripe couldn't load: ${esc(p.failed || p.error)}`
