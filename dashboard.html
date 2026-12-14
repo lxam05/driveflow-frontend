@@ -218,7 +218,9 @@ async function load() {
   const token = localStorage.getItem("auth_token");
   if (!token) return location.replace("login.html");
   try {
-    await get(API + "/auth/protected", token);
+    const session = await get(API + "/auth/protected", token);
+    // Admins get the admin dashboard; ?view=user still shows the learner one
+    if (session.isAdmin && !new URLSearchParams(location.search).has("view")) return location.replace("admin.html");
   } catch (err) {
     if (err.status === 401 || err.status === 403) {
       localStorage.removeItem("auth_token");

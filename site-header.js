@@ -35,12 +35,10 @@
     nav a.pill, nav a.pill:hover { color: #fff; }
     nav a.pill:hover { background: #333; }
     details { position: relative; }
-    summary { list-style: none; padding: 0 1rem 0 0.45rem; user-select: none; }
+    summary { list-style: none; height: 2.25rem; padding: 0 0.95rem; font-size: 0.9rem; user-select: none; }
     summary::-webkit-details-marker { display: none; }
     summary:hover { background: #333; }
-    .initial { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; flex-shrink: 0; border-radius: 50%; background: #fff; color: #151515; font-size: 0.8rem; font-weight: 700; }
-    .chevron { width: 12px; height: 12px; flex-shrink: 0; transition: transform 0.18s ease; }
-    details[open] .chevron { transform: rotate(180deg); }
+    .name { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; }
     a:focus-visible, summary:focus-visible { outline: 2px solid #151515; outline-offset: 2px; }
     /* The menu is a card cut from the same cloth as the header bar, hung just below it */
     .menu {
@@ -56,7 +54,7 @@
     .menu a { display: flex; align-items: center; height: 2.5rem; padding: 0 0.85rem; border-radius: 999px; font-size: 0.92rem; font-weight: 500; }
     .menu a:hover { background: #f0f0ed; color: #1a1a1a; }
     .menu .narrow { display: none; }
-    @media (prefers-reduced-motion: reduce) { .menu { animation: none; } .chevron { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .menu { animation: none; } }
     @media (max-width: 640px) {
       .space { padding: 0.75rem 0.5rem; }
       .bar { padding: 0.35rem 0.35rem 0.35rem 0.9rem; gap: 0.5rem; }
@@ -65,9 +63,8 @@
       .pill { padding: 0 0.9rem; }
       .signed-in .extra { display: none; } /* moves into the menu */
       .menu .narrow { display: flex; }
-      /* signed in: just the initial circle, the name won't fit */
-      summary { gap: 0; padding: 0 0.4rem; }
-      .name, .chevron { display: none; }
+      summary { height: 2rem; padding: 0 0.75rem; font-size: 0.8rem; }
+      .name { max-width: 7rem; }
     }
     @media print { :host { display: none; } }
   `;
@@ -76,14 +73,13 @@
     <div class="space"><header class="bar">
       <a href="/index.html" class="logo"><img src="/favicon.png" alt="" width="32" height="32">Driveflow</a>
       <nav>
-        <a href="/guides.html">Guides</a>
         <a href="/index.html#help-others" class="extra" data-action="help">Help Others</a>
-        <a href="/dashboard.html" id="dashboard" hidden>Dashboard</a>
         <a href="/login.html" class="pill" id="login">Log in</a>
         <details id="userMenu" hidden>
-          <summary aria-label="Account menu"><span class="initial" id="initial">U</span><span class="name" id="userName">User</span><svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary aria-label="Account menu"><span class="name" id="userName">Account</span></summary>
           <div class="menu">
             <div class="who"><strong id="whoName">User</strong><span id="whoEmail"></span></div>
+            <a href="/dashboard.html" id="dashboardLink">Dashboard</a>
             <a href="/routes.html">Test routes</a>
             <a href="/index.html#help-others" class="narrow" data-action="help">Help Others</a>
             <a href="/contact.html" data-action="contact">Contact</a>
@@ -146,15 +142,18 @@
       try {
         var res = await fetch(API_URL + '/auth/protected', { headers: { Authorization: 'Bearer ' + token } });
         if (!res.ok) return; // leave signing out to the pages that need a login
-        var user = (await res.json()).user;
+        var body = await res.json();
+        var user = body.user;
+        if (body.isAdmin) {
+          root.getElementById('dashboardLink').href = '/admin.html';
+          localStorage.setItem('df_no_track', '1'); // your own visits aren't counted
+        }
         var name = user.username || (user.email || '').split('@')[0] || 'User';
-        root.getElementById('userName').textContent = 'Hi, ' + name;
+        root.getElementById('userName').textContent = 'Hi, ' + name.trim().split(/\s+/)[0];
         root.getElementById('whoName').textContent = name;
         root.getElementById('whoEmail').textContent = user.email || '';
-        root.getElementById('initial').textContent = name.charAt(0).toUpperCase();
         root.querySelector('nav').classList.add('signed-in');
         root.getElementById('login').hidden = true;
-        root.getElementById('dashboard').hidden = false;
         root.getElementById('userMenu').hidden = false;
       } catch (err) {
         console.warn('Header could not check the login:', err);

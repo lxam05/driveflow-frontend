@@ -440,9 +440,23 @@
         ? (centreParam ? 'payment.html?centre=' + encodeURIComponent(centreParam) : 'payment.html')
         : 'index.html';
 
+    // Admins land on the admin dashboard, unless they were on their way to pay
+    async function goAfterSignIn() {
+        let url = paymentUrl;
+        if (!redirectToPayment) {
+            try {
+                const res = await fetch(`${API_URL}/auth/protected`, { headers: { Authorization: 'Bearer ' + localStorage.getItem('auth_token') } });
+                if (res.ok && (await res.json()).isAdmin) url = 'admin.html';
+            } catch (err) {
+                console.warn('Could not check for admin:', err);
+            }
+        }
+        window.location.href = url;
+    }
+
     // If logged in, redirect based on intent
     if (localStorage.getItem('auth_token')) {
-        window.location.href = paymentUrl;
+        goAfterSignIn();
     }
 
     const signupIntro = document.getElementById('signupIntro');
@@ -499,7 +513,7 @@
             localStorage.setItem('auth_token', data.token);
             showSuccess('Signed in with Google! Redirecting...');
             setTimeout(() => {
-                window.location.href = paymentUrl;
+                goAfterSignIn();
             }, 800);
         } catch (err) {
             showError('Cannot reach server.');
@@ -644,7 +658,7 @@
             showSuccess('Account created successfully! Redirecting...');
 
             setTimeout(() => {
-                window.location.href = paymentUrl;
+                goAfterSignIn();
             }, 800);
 
         } catch (err) {

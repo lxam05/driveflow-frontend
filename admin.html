@@ -6,183 +6,196 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Admin — DriveFlow</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
-  :root { --ink: #151515; --muted: #6b6b68; --line: #e6e6e3; --grid: #efefec; --page: #fcfcfb; --blue: #257de0; --orange: #f47230; --good: #0a7d24; --warn: #a86500; --bad: #c22f30; }
+  :root { --ink: #151515; --muted: #6b6b68; --line: #e7e5e0; --grid: #efeeea; --page: #f4f3f0; --panel: #fff; --blue: #257de0; --orange: #f47230; --good: #0a7d24; --warn: #a86500; --bad: #c22f30; --side: #11100f; --serif: 'Newsreader', ui-serif, 'Iowan Old Style', Georgia, serif; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--page); color: var(--ink); line-height: 1.5; font-size: 14px; }
   a { color: inherit; }
-
-  /* Header */
-  header { position: sticky; top: 0; z-index: 10; background: var(--page); border-bottom: 1px solid var(--line); }
-  .bar-top { max-width: 1180px; margin: 0 auto; padding: 0 24px; min-height: 60px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .brand { font-weight: 800; letter-spacing: -.02em; font-size: 16px; text-decoration: none; }
-  nav { display: flex; gap: 20px; overflow-x: auto; }
-  nav a { text-decoration: none; color: var(--muted); font-weight: 500; white-space: nowrap; }
-  nav a:hover { color: var(--ink); }
-  .controls { margin-left: auto; display: flex; gap: 10px; align-items: center; padding: 10px 0; }
-  .range { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
-  button { font: inherit; cursor: pointer; border: 0; background: none; color: var(--ink); }
-  .range button { padding: 5px 13px; border-radius: 999px; font-weight: 600; color: var(--muted); }
-  .range button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .outline { border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-weight: 600; }
-  .outline:hover { border-color: var(--ink); }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; }
   :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  svg.icon { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-  /* Page: flat sections split by rules, no boxes anywhere */
-  main { max-width: 1180px; margin: 0 auto; padding: 36px 24px 80px; }
-  h1 { font-size: 34px; letter-spacing: -.035em; line-height: 1.1; }
-  h2 { font-size: 21px; letter-spacing: -.02em; line-height: 1.25; }
-  h3 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  /* Sidebar */
+  .side { position: fixed; inset: 0 auto 0 0; width: 228px; background: var(--side); color: #c9c7c1; padding: 22px 12px 16px; display: flex; flex-direction: column; gap: 26px; z-index: 30; overflow-y: auto; }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px; color: #fff; font: 500 21px var(--serif); text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .side nav { display: grid; gap: 3px; }
+  .side a.item { display: flex; align-items: center; gap: 12px; padding: 8px 11px; border-radius: 8px; text-decoration: none; }
+  .side a.item:hover { color: #fff; background: #1d1c1a; }
+  .side a.item[aria-current="page"] { color: #fff; background: #282725; }
+  .side .count { margin-left: auto; font-size: 12px; color: #96948e; }
+  .side .foot { margin-top: auto; display: grid; gap: 3px; }
+  .who { display: flex; align-items: center; gap: 11px; border-top: 1px solid #2a2927; margin-top: 10px; padding: 16px 11px 4px; }
+  .who b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #e9e7e2; color: var(--ink); }
+  .who div { min-width: 0; line-height: 1.3; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who small { display: block; color: #96948e; }
+  .menu-button { display: none; }
+
+  /* Page */
+  main { margin-left: 228px; padding: 36px 36px 90px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+  h1 { font: 400 40px/1.1 var(--serif); letter-spacing: -.01em; }
   .muted { color: var(--muted); }
-  section { border-top: 1px solid var(--line); padding: 40px 0; scroll-margin-top: 70px; }
-  .head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-  .head h2 svg { width: 20px; height: 20px; vertical-align: -3px; margin-right: 9px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 48px; }
-  .below { margin-top: 36px; }
+  .controls { display: flex; gap: 10px; align-items: center; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+  .seg button { padding: 6px 13px; border-radius: 999px; font-weight: 500; color: var(--muted); }
+  .seg button:hover { color: var(--ink); background: var(--grid); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .controls .seg { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+  .outline { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 16px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .outline:hover { border-color: var(--ink); }
+
+  /* One level of panels: nothing is ever boxed inside a panel */
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+  .panel { grid-column: span 3; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; min-width: 0; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .wide { grid-column: 1 / -1; }
+  .two-thirds { grid-column: span 4; }
+  .third { grid-column: span 2; }
+  .section { grid-column: 1 / -1; font: 400 28px/1.2 var(--serif); margin-top: 26px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; }
+  h2 { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .more { font-weight: 500; font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .more:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  button.more { margin-top: 12px; }
+
+  /* Banner */
+  .banner { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 18px; text-align: left; }
+  .banner:hover { border-color: var(--ink); }
+  .banner b.mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--ink); color: #fff; flex-shrink: 0; }
+  .banner .go { margin-left: auto; color: var(--muted); }
 
   /* Figures */
-  .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .figures > div { padding: 0 24px; border-left: 1px solid var(--line); }
-  .figures > div:first-child { border-left: 0; padding-left: 0; }
-  .figures dt { color: var(--muted); }
-  .figures dd.value { font-size: 36px; font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }
-  .figures dd.note { color: var(--muted); font-size: 13px; }
-  .figures.small dd.value { font-size: 24px; }
-  .up { color: var(--good); font-weight: 600; }
-  .down { color: var(--bad); font-weight: 600; }
-  #headline { padding: 28px 0 32px; }
+  .strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; }
+  .strip .panel { grid-column: auto; }
+  .big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font: 400 52px/1.05 var(--serif); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+  .strip .big { font-size: 38px; }
+  .label { color: var(--muted); margin-top: 4px; }
+  .strip .label { margin: 0 0 6px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .delta { font: 600 13px -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: 0; }
+  .up { color: var(--good); }
+  .down { color: var(--bad); }
 
-  /* Attention list */
-  #attention { list-style: none; border-top: 1px solid var(--line); padding: 14px 0; display: flex; flex-wrap: wrap; gap: 6px 28px; }
-  #attention a { text-decoration: none; }
-  #attention a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .flag::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); margin-right: 8px; }
-  .flag.bad::before { background: var(--bad); }
+  /* Graphs */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+  .key { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+  .key i { width: 9px; height: 9px; border-radius: 50%; }
+  button.key[aria-pressed="false"] { color: var(--muted); }
+  button.key[aria-pressed="false"] i { opacity: .25; }
+  .plot { position: relative; touch-action: pan-y; }
+  .plot svg { display: block; width: 100%; overflow: visible; cursor: crosshair; }
+  .plot svg:focus:not(:focus-visible) { outline: none; }
+  .plot text { font-size: 11.5px; fill: var(--muted); }
+  .tip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 8px 12px; border-radius: 8px; white-space: nowrap; z-index: 5; }
+  .tip b { display: block; }
+  .day { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; }
+  .nothing { display: grid; place-content: center; text-align: center; color: var(--muted); background: #faf9f7; border-radius: 8px; padding: 20px; }
+  .nothing strong { color: var(--ink); font: 400 20px var(--serif); }
 
-  /* Charts */
-  .legend { display: flex; gap: 16px; color: var(--muted); font-size: 13px; }
-  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
-  .plot { position: relative; min-height: 220px; }
-  .plot svg { display: block; width: 100%; overflow: visible; }
-  .plot text { font: 12px inherit; fill: var(--muted); }
-  .col:hover { opacity: .7; }
-  .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 8px)); background: var(--ink); color: #fff; font-size: 12px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; z-index: 5; }
-
-  /* Ranked bars */
+  /* Ranked bars: name, bar, figure on one line */
   .rank { list-style: none; }
-  .rank li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 7px 0; font-variant-numeric: tabular-nums; }
-  .rank .track { grid-column: 1 / -1; height: 6px; }
-  .rank .track i { display: block; height: 100%; border-radius: 0 3px 3px 0; background: var(--blue); min-width: 3px; }
+  .rank li { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) minmax(3.5em, auto); align-items: center; gap: 14px; padding: 8px 0; font-variant-numeric: tabular-nums; }
+  .rank li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rank li > span:last-child { text-align: right; color: var(--muted); }
+  .rank .track { height: 6px; background: var(--grid); border-radius: 3px; }
+  .rank .track i { display: block; height: 100%; border-radius: 3px; background: var(--blue); min-width: 3px; transition: opacity .15s; }
+  .rank:hover .track i { opacity: .35; }
+  .rank li:hover .track i { opacity: 1; }
+  .rank .share { display: none; }
+  .rank li:hover .share { display: inline; }
+
+  /* Things that need you */
+  .needs h2 { font: 400 26px/1.2 var(--serif); }
+  .needs .seg { margin-bottom: 14px; }
+  .rows { list-style: none; }
+  .rows > li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .rows > li:last-child { padding-bottom: 0; }
+  .tile { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: #e8f1fc; color: #1b5fae; flex-shrink: 0; }
+  .tile.warn { background: #fbf0db; color: #875100; }
+  .tile.bad { background: #fbe9e9; color: var(--bad); }
+  .grow { flex: 1; min-width: 0; }
+  .grow strong { font-weight: 500; font-size: 15px; }
 
   /* Tables and lists */
   .scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; }
-  th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th, td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
   th:last-child, td:last-child { text-align: right; padding-right: 0; }
-  .mail { list-style: none; }
-  .mail li { display: grid; grid-template-columns: 10px 190px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .mail li { display: grid; grid-template-columns: 10px 190px minmax(0, 1fr) auto; align-items: baseline; }
   .mail li > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; align-self: center; }
-  .mail .unread .dot { background: var(--blue); }
-  .mail .unread .who, .mail .unread .subject { font-weight: 700; }
-
-  /* Usage meters */
-  .service { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .service:first-child { border-top: 1px solid var(--line); }
-  .service:last-child { border-bottom: 0; padding-bottom: 0; }
-  .meter + .meter { margin-top: 16px; }
+  .mail .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); visibility: hidden; align-self: center; }
+  .mail .unread .dot { visibility: visible; }
+  .mail .unread .who-from, .mail .unread .subject { font-weight: 700; }
+  .meter { padding: 12px 0; }
   .meter div { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
   .meter .track { display: block; height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; }
   .meter .track i { display: block; height: 100%; background: var(--blue); border-radius: 4px; }
   .meter.warn .track i { background: var(--warn); }
   .meter.bad .track i { background: var(--bad); }
-
+  input[type="search"] { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; background: var(--panel); margin-bottom: 8px; }
   .empty { color: var(--muted); padding: 6px 0; }
+  .ghost { border-radius: 8px; background: var(--grid); animation: pulse 1.2s ease-in-out infinite alternate; }
+  .ghost + .ghost { margin-top: 10px; }
+  @keyframes pulse { to { opacity: .5; } }
   code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
   #message { padding: 80px 0; text-align: center; color: var(--muted); }
 
-  @media (max-width: 860px) {
-    .split { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; }
-    .figures > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  @media (max-width: 1080px) {
+    .two-thirds, .third { grid-column: 1 / -1; }
+  }
+  @media (max-width: 820px) {
+    .side { position: static; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 12px 16px; gap: 0; overflow: visible; }
+    .menu-button { display: block; color: #fff; border: 1px solid #3a3a38; border-radius: 8px; padding: 6px 14px; font-weight: 500; }
+    .side nav, .side .foot { display: none; width: 100%; }
+    .side.open nav, .side.open .foot { display: grid; margin-top: 12px; }
+    main { margin-left: 0; padding: 22px 14px 60px; }
+    h1 { font-size: 32px; }
+    .grid { gap: 14px; }
+    .grid > .panel { grid-column: 1 / -1; }
+    .panel { padding: 18px 16px; }
+    .big { font-size: 44px; }
+    .rank li { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) auto; }
     .mail li { grid-template-columns: 10px minmax(0, 1fr) auto; row-gap: 2px; }
     .mail .subject { grid-column: 2 / -1; grid-row: 2; }
-    .service { grid-template-columns: 1fr; gap: 10px; }
-    nav { order: 3; width: 100%; padding-bottom: 10px; scrollbar-width: none; }
-    header { position: static; }
-    section { scroll-margin-top: 0; }
-    .controls { margin-left: 0; }
   }
+  @media (prefers-reduced-motion: reduce) { .ghost { animation: none; } }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="bar-top">
-    <a class="brand" href="index.html">DriveFlow Admin</a>
-    <nav aria-label="Sections">
-      <a href="#revenue">Revenue</a><a href="#users">Users</a><a href="#inbox">Inbox</a><a href="#usage">Usage limits</a><a href="#demand">Demand</a>
-    </nav>
-    <div class="controls">
-      <div class="range" role="group" aria-label="Date range">
-        <button data-days="7">7d</button><button data-days="30">30d</button><button data-days="90">90d</button>
-      </div>
-      <button class="outline" id="refresh">Refresh</button>
-    </div>
+<aside class="side" id="side">
+  <a class="brand" href="index.html"><img src="favicon.png" alt="">DriveFlow</a>
+  <button class="menu-button" id="menuButton" aria-expanded="false">Menu</button>
+  <nav id="nav" aria-label="Admin pages"></nav>
+  <div class="foot">
+    <a class="item" href="index.html">View website</a>
+    <a class="item" href="dashboard.html?view=user">Learner dashboard</a>
+    <a class="item" href="login.html" id="logout">Log out</a>
+    <div class="who"><b id="initial">A</b><div><span id="whoName">Admin</span><small>Admin account</small></div></div>
   </div>
-</header>
+</aside>
 
 <main>
-  <div id="message" role="status">Loading…</div>
-
-  <div id="page" hidden>
-    <h1>Overview</h1>
-    <p class="muted" id="updated"></p>
-
-    <dl class="figures" id="headline"></dl>
-    <ul id="attention"></ul>
-
-    <section id="revenue" aria-labelledby="revenueTitle">
-      <div class="head">
-        <h2 id="revenueTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/></svg>Revenue</h2>
-        <span class="muted" id="revenueNote"></span>
+  <div class="wrap">
+    <div class="top">
+      <div><h1 id="title">Overview</h1><p class="muted" id="subtitle">&nbsp;</p></div>
+      <div class="controls">
+        <div class="seg" id="range" role="group" aria-label="Date range">
+          <button data-days="7">7d</button><button data-days="30">30d</button><button data-days="90">90d</button>
+        </div>
+        <button class="outline" id="refresh">Refresh</button>
       </div>
-      <div id="revenueBody"></div>
-    </section>
-
-    <section id="users" aria-labelledby="usersTitle">
-      <div class="head">
-        <h2 id="usersTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3 2.6 3 5.2"/></svg>Users</h2>
-        <div class="legend" id="usersLegend"></div>
-      </div>
-      <div id="usersBody"></div>
-    </section>
-
-    <section id="inbox" aria-labelledby="inboxTitle">
-      <div class="head">
-        <h2 id="inboxTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Inbox</h2>
-        <span id="inboxLink"></span>
-      </div>
-      <div id="inboxBody"></div>
-    </section>
-
-    <section id="usage" aria-labelledby="usageTitle">
-      <div class="head">
-        <h2 id="usageTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-4"/><circle cx="12" cy="14" r="1"/></svg>Usage limits</h2>
-        <span class="muted">Keys stay on the server</span>
-      </div>
-      <div id="usageBody"></div>
-    </section>
-
-    <section id="demand" aria-labelledby="demandTitle">
-      <div class="head">
-        <h2 id="demandTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Demand and activity</h2>
-      </div>
-      <div id="demandBody"></div>
-    </section>
+    </div>
+    <div id="message" role="status" hidden></div>
+    <div id="view" class="grid"></div>
   </div>
 </main>
 
@@ -196,68 +209,111 @@ const number = n => Number(n).toLocaleString("en-IE", { maximumFractionDigits: 2
 const euro = n => Number(n).toLocaleString("en-IE", { style: "currency", currency: "EUR" });
 const zone = { timeZone: "Europe/Dublin" };
 const shortDay = d => new Date(d).toLocaleDateString("en-IE", { day: "numeric", month: "short", ...zone });
+const longDay = d => new Date(d).toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short", ...zone });
 const time = d => new Date(d).toLocaleTimeString("en-IE", { hour: "2-digit", minute: "2-digit", ...zone });
 const plural = (n, word) => `${number(n)} ${word}${n === 1 ? "" : "s"}`;
+const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (_) { return null; } };
 
-let days = 30;
-try { days = Number(localStorage.getItem("admin_days")) || 30; } catch (_) {}
-let data = {}, loadId = 0;
+const icon = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const PAGES = {
+  overview: ["Overview", '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>'],
+  visitors: ["Visitors", '<path d="M4 19h16M5 15l4-5 4 3 6-8"/>'],
+  users: ["Users", '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3 2.6 3 5.2"/>'],
+  routes: ["Routes and tests", '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],
+  money: ["Money", '<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>'],
+  inbox: ["Inbox", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>'],
+  system: ["System", '<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>'],
+};
 
-/* ---------- loading ---------- */
-async function get(name, fresh) {
-  const res = await fetch(`${API}/admin/${name}?days=${days}${fresh ? "&fresh=1" : ""}`, { headers: { Authorization: "Bearer " + localStorage.getItem("auth_token") } });
+let days = Number(store("admin_days")) || 30;
+let page = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
+let data = {}, loadId = 0, updatedAt = 0, pollTimer;
+const ui = { compare: true, off: {}, day: {}, expanded: {}, filter: "all", search: "", found: null };
+
+/* ---------- loading: every source arrives on its own and never holds up the others ---------- */
+async function get(path, fresh) {
+  const res = await fetch(`${API}/admin/${path}${path.includes("?") ? "&" : "?"}days=${days}${fresh ? "&fresh=1" : ""}`, { headers: { Authorization: "Bearer " + store("auth_token") } });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(body.error || "HTTP " + res.status), { status: res.status });
   return body;
 }
 
-async function load(fresh) {
-  if (!localStorage.getItem("auth_token")) return location.replace("login.html");
-  const id = ++loadId;
-  document.querySelectorAll(".range button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.days) === days));
-  $("refresh").textContent = "Loading…";
-  // Each source loads on its own, so one failing never blanks the others
-  const names = ["overview", "payments", "inbox", "services"];
-  const results = await Promise.all(names.map(n => get(n, fresh).catch(err => ({ failed: err.message, status: err.status }))));
-  if (id !== loadId) return;
-  $("refresh").textContent = "Refresh";
-  const denied = results[0].status;
-  if (denied === 401) { localStorage.removeItem("auth_token"); return location.replace("login.html"); }
-  if (denied) {
-    $("page").hidden = true;
-    $("message").hidden = false;
-    $("message").textContent = denied === 403 ? "This account isn't an admin, or your sign-in has expired."
-      : denied === 404 ? "The server doesn't have the admin routes yet. Restart it, then refresh."
-      : "Couldn't load the dashboard: " + results[0].failed;
-    return;
+function denied(err) {
+  if (err.status === 401 || (err.status === 403 && err.message !== "Admin only")) {
+    localStorage.removeItem("auth_token");
+    location.replace("login.html");
+    return true;
   }
-  data = Object.fromEntries(names.map((n, i) => [n, results[i]]));
-  $("message").hidden = true;
-  $("page").hidden = false;
+  if (err.status !== 403) return false;
+  $("view").innerHTML = "";
+  $("message").hidden = false;
+  $("message").textContent = "This account isn't an admin.";
+  return true;
+}
+
+async function fetchInto(name, id, fresh) {
+  let result;
+  try { result = await get(name, fresh); }
+  catch (err) {
+    if (id !== loadId || denied(err)) return;
+    result = { failed: err.status === 404 ? "the server needs a restart" : err.message };
+  }
+  if (id !== loadId) return;
+  if (name === "overview" && !result.failed) store("df_no_track", "1"); // your own visits aren't counted
+  data[name] = result;
+  updatedAt = Date.now();
   render();
+  // Stripe is still being fetched on the server: look again shortly, without blocking anything
+  clearTimeout(pollTimer);
+  const p = data.payments;
+  if (p && (p.pending || p.updating)) pollTimer = setTimeout(() => fetchInto("payments", loadId), 5000);
+}
+
+function load(fresh) {
+  if (!store("auth_token")) return location.replace("login.html");
+  const id = ++loadId;
+  data = {};
+  ui.day = {};
+  render();
+  ["overview", "traffic", "payments", "inbox", "services"].forEach(name => fetchInto(name, id, fresh));
 }
 
 /* ---------- pieces ---------- */
-function figure(label, value, note) {
-  return `<div><dt>${label}</dt><dd class="value">${value}</dd><dd class="note">${note || ""}</dd></div>`;
+const ready = name => data[name] && !data[name].failed;
+const ghost = (h = 18, n = 3) => Array.from({ length: n }, () => `<div class="ghost" style="height:${h}px"></div>`).join("");
+const failed = (name, label) => `<p class="empty">${label} couldn't load: ${esc(data[name].failed)}</p>`;
+/* A panel's body: placeholder until its source arrives, then the content */
+const from = (name, label, content, h) => !data[name] ? ghost(h) : data[name].failed ? failed(name, label) : content(data[name]);
+
+function panel(title, body, { wide, side, sub, size = "" } = {}) {
+  return `<section class="panel${wide ? " wide" : ""} ${size}"><div class="head"><div><h2>${title}</h2>${sub ? `<div class="sub">${sub}</div>` : ""}</div>${side || ""}</div>${body}</section>`;
 }
+const section = name => `<h2 class="section">${name}</h2>`;
+const goto = (to, text) => `<a class="more" href="#${to}">${text} →</a>`;
 
 function change(now, before) {
-  if (!before) return now ? `Nothing in the ${days} days before` : `Same as the ${days} days before`;
+  if (!before) return now ? `None the ${days} days before` : "No change";
   const pct = Math.round((now - before) / Math.abs(before) * 100);
   if (!pct) return `Same as the ${days} days before`;
   return `<span class="${pct > 0 ? "up" : "down"}">${pct > 0 ? "▲" : "▼"} ${Math.abs(pct)}%</span> on the ${days} days before`;
 }
-
-function notReady(source, label) {
-  if (source.failed || source.error) return `<p class="empty">${label} couldn't load: ${esc(source.failed || source.error)}</p>`;
-  return `<p class="empty">${label} isn't connected. Add ${(source.needs || []).map(n => `<code>${n}</code>`).join(", ")} to the server's variables.</p>`;
+function delta(now, before) {
+  const pct = before ? Math.round((now - before) / Math.abs(before) * 100) : 0;
+  return pct ? `<span class="delta ${pct > 0 ? "up" : "down"}" title="Compared with the ${days} days before">${pct > 0 ? "▲" : "▼"} ${Math.abs(pct)}%</span>` : "";
 }
 
-function ranked(list, format, empty) {
+function figure(label, value, note) {
+  return `<div class="panel"><div class="label">${label}</div><div class="big">${value}</div><div class="note">${note || "&nbsp;"}</div></div>`;
+}
+const strip = items => `<div class="strip">${items.join("")}</div>`;
+
+function ranked(key, list, { format = number, empty = "Nothing yet.", top = 6, name = r => r.name } = {}) {
   if (!list.length) return `<p class="empty">${empty}</p>`;
   const max = Math.max(...list.map(r => r.value)) || 1;
-  return `<ul class="rank">${list.slice(0, 8).map(r => `<li><span>${esc(r.name)}</span><span>${format(r.value)}</span><span class="track"><i style="width:${r.value / max * 100}%"></i></span></li>`).join("")}</ul>`;
+  const total = list.reduce((t, r) => t + r.value, 0) || 1;
+  const shown = ui.expanded[key] ? list : list.slice(0, top);
+  return `<ul class="rank">${shown.map(r => `<li tabindex="0"><span title="${esc(name(r))}">${esc(name(r))}</span><span class="track"><i style="width:${r.value / max * 100}%"></i></span><span><span class="share">${Math.round(r.value / total * 100)}% · </span>${format(r.value)}</span></li>`).join("")}</ul>` +
+    (list.length > top ? `<button class="more" data-expand="${key}">${ui.expanded[key] ? "Show fewer" : `Show all ${list.length}`}</button>` : "");
 }
 
 function table(headings, lines, empty) {
@@ -265,214 +321,387 @@ function table(headings, lines, empty) {
   return `<div class="scroll"><table><thead><tr>${headings.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${lines.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
-/* A column with a rounded top and square base */
-function column(x, y, w, h, fill) {
-  const r = Math.min(4, w / 2, h);
-  return `<path fill="${fill}" d="M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z"/>`;
+const pageName = path => {
+  if (path === "/") return "Home";
+  const words = path.replace(/^\/|\/$/g, "").replace(/-/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+/* ---------- graphs ---------- */
+let plots = [];
+/* A graph is registered while the HTML is built, then drawn once it is on the page */
+function graph(id, options) {
+  const height = options.height || 200;
+  const all = [...options.series.flatMap(s => s.values), ...(options.before || [])];
+  if (!all.some(v => v > 0)) return `<div class="nothing" style="min-height:${height}px"><strong>Nothing to show yet</strong><span>${options.emptyText || "This graph fills in as things happen."}</span></div>`;
+  plots.push({ id, ...options });
+  const keys = options.series.map(s => options.series.length > 1
+    ? `<button class="key" data-series="${id}:${s.key}" aria-pressed="${!ui.off[id + ":" + s.key]}"><i style="background:${s.color}"></i>${s.name}</button>`
+    : `<span class="key"><i style="background:${s.color}"></i>${s.name}</span>`).join("");
+  const before = options.before ? `<button class="key" data-compare aria-pressed="${ui.compare}"><i style="background:#c4c2bc"></i>${days} days before</button>` : "";
+  return `<div class="plot" id="${id}" style="min-height:${height}px"></div><div class="day" id="${id}Day" aria-live="polite" hidden></div><div class="legend">${keys}${before}</div>`;
 }
 
-/* Daily columns, stacked when there is more than one series */
-function chart(id, series, parts, format) {
+function draw({ id, dates, series, before, format = number, height = 200, type = "line", detail }) {
   const plot = $(id);
-  if (!plot) return;
-  const W = Math.max(plot.clientWidth, 260), H = 220, left = 44, top = 8, base = H - 24;
-  const highest = Math.max(...series.map(d => parts.reduce((t, p) => t + Math.max(d[p.key], 0), 0)));
-  // Round the scale up so the three gridlines land on whole, clean numbers
+  if (!plot || !dates.length) return;
+  const W = Math.max(plot.clientWidth, 240), H = height, left = 46, right = 6, top = 10, base = H - 24;
+  const shown = series.filter(s => !ui.off[id + ":" + s.key]);
+  const ghostly = before && ui.compare ? before : null;
+  const sums = dates.map((_, i) => shown.reduce((t, s) => t + s.values[i], 0));
+  const highest = Math.max(0, ...(type === "bar" ? sums : shown.flatMap(s => s.values)), ...(ghostly || []));
   const power = 10 ** Math.floor(Math.log10(Math.max(highest, 4) / 4));
-  const tick = [1, 2, 2.5, 5, 10].map(m => m * power).find(t => t * 4 >= highest && (t >= 1 && Number.isInteger(t))) || Math.ceil(highest / 4) || 1;
-  const max = tick * 4, y = v => base - v / max * (base - top);
-  const step = (W - left) / series.length, width = Math.min(24, Math.max(2, step - 2));
+  const tick = [1, 2, 2.5, 5, 10].map(m => m * power).find(t => t * 4 >= highest && Number.isInteger(t)) || Math.ceil(highest / 4) || 1;
+  const max = tick * 4;
+  const step = (W - left - right) / dates.length;
+  const x = i => left + step * i + step / 2;
+  const y = v => base - Math.max(v, 0) / max * (base - top);
+  const path = values => values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+
   let svg = "";
-  for (let i = 0; i <= 4; i++) svg += `<line x1="${left}" x2="${W}" y1="${y(i * tick)}" y2="${y(i * tick)}" stroke="${i ? "var(--grid)" : "#cfcfc9"}"/><text x="${left - 8}" y="${y(i * tick) + 4}" text-anchor="end">${format(i * tick, true)}</text>`;
-  series.forEach((d, i) => {
-    const x = left + i * step + (step - width) / 2;
-    const shown = parts.filter(p => d[p.key] > 0);
-    let below = 0, marks = "";
-    shown.forEach((p, j) => {
-      const h = d[p.key] / max * (base - top);
-      const gap = j ? 2 : 0;
-      const yy = base - below - h, hh = Math.max(h - gap, 1);
-      marks += j === shown.length - 1 ? column(x, yy, width, hh, p.color) : `<rect x="${x}" y="${yy}" width="${width}" height="${hh}" fill="${p.color}"/>`;
-      below += h;
+  for (let i = 0; i <= 4; i++) svg += `<line x1="${left}" x2="${W - right}" y1="${y(i * tick)}" y2="${y(i * tick)}" stroke="${i ? "var(--grid)" : "#cfcfc9"}"/><text x="${left - 8}" y="${y(i * tick) + 4}" text-anchor="end">${format(i * tick, true)}</text>`;
+  if (type === "bar") {
+    const width = Math.min(9, Math.max(2, step * .42));
+    dates.forEach((_, i) => {
+      let below = 0;
+      shown.forEach(s => {
+        const h = Math.max(s.values[i], 0) / max * (base - top);
+        if (h) svg += `<rect x="${x(i) - width / 2}" y="${base - below - h}" width="${width}" height="${h}" rx="2" fill="${s.color}"/>`;
+        below += h;
+      });
     });
-    const detail = parts.map(p => `${parts.length > 1 ? p.name + " " : ""}${format(d[p.key])}`).join(", ");
-    svg += `<g class="col" data-tip="${shortDay(d.date)}: ${detail}" data-x="${left + i * step + step / 2}" data-y="${base - below}"><rect x="${left + i * step}" y="${top}" width="${step}" height="${base - top}" fill="transparent"/>${marks}</g>`;
+  } else {
+    shown.forEach((s, n) => {
+      if (!n) svg += `<path d="${path(s.values)}L${x(dates.length - 1)} ${base}L${x(0)} ${base}Z" fill="${s.color}" opacity=".09"/>`;
+      svg += `<path d="${path(s.values)}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+  }
+  // The earlier period is a soft curve behind the bars' tops, so it reads as background
+  const smooth = vs => vs.map((v, i) => i ? `C${x(i - .5)} ${y(vs[i - 1])} ${x(i - .5)} ${y(v)} ${x(i)} ${y(v)}` : `M${x(0)} ${y(v)}`).join("");
+  if (ghostly) svg += `<path d="${smooth(ghostly)}" fill="none" stroke="#c4c2bc" stroke-width="2" stroke-linecap="round"/>`;
+  [0, Math.floor((dates.length - 1) / 2), dates.length - 1].forEach((i, n) => {
+    svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="${["start", "middle", "end"][n]}">${shortDay(dates[i])}</text>`;
   });
-  [0, Math.floor((series.length - 1) / 2), series.length - 1].forEach((i, n) => {
-    svg += `<text x="${left + i * step + step / 2}" y="${H - 6}" text-anchor="${["start", "middle", "end"][n]}">${shortDay(series[i].date)}</text>`;
-  });
-  const total = series.reduce((t, d) => t + parts.reduce((s, p) => s + d[p.key], 0), 0);
-  plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(format(total))} over ${series.length} days, by day">${svg}</svg>`;
-  plot.onpointermove = plot.onclick = e => {
-    const mark = e.target.closest("[data-tip]");
+  svg += `<line class="cross" y1="${top}" y2="${base}" stroke="var(--ink)" stroke-width="1" visibility="hidden"/><g class="points"></g>`;
+  plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" tabindex="0" role="img" aria-label="Graph by day. Use the arrow keys to move between days.">${svg}</svg>`;
+
+  const cross = plot.querySelector(".cross"), points = plot.querySelector(".points");
+  let at = dates.length - 1;
+  function point(i) {
+    at = Math.max(0, Math.min(dates.length - 1, i));
+    cross.setAttribute("x1", x(at)); cross.setAttribute("x2", x(at)); cross.setAttribute("visibility", "visible");
+    points.innerHTML = type === "bar" ? "" : shown.map(s => `<circle cx="${x(at)}" cy="${y(s.values[at])}" r="4.5" fill="${s.color}" stroke="#fff" stroke-width="2"/>`).join("");
     plot.querySelector(".tip")?.remove();
-    if (!mark) return;
-    const tip = Object.assign(document.createElement("div"), { className: "tip", textContent: mark.dataset.tip });
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    tip.innerHTML = `<b>${longDay(dates[at])}</b>${shown.map(s => `${s.name}: ${format(s.values[at])}`).join("<br>")}${ghostly ? `<br><span style="color:#b9b9b4">${days} days earlier: ${format(ghostly[at])}</span>` : ""}`;
     plot.append(tip);
-    const half = tip.offsetWidth / 2;
-    tip.style.left = Math.min(Math.max(Number(mark.dataset.x), half), W - half) + "px";
-    tip.style.top = mark.dataset.y + "px";
+    // Beside the pointer, so it never covers the day being read
+    const beside = x(at) + 12 + tip.offsetWidth > W ? x(at) - 12 - tip.offsetWidth : x(at) + 12;
+    tip.style.left = Math.max(0, beside) + "px";
+  }
+  function clear() { plot.querySelector(".tip")?.remove(); points.innerHTML = ""; cross.setAttribute("visibility", "hidden"); }
+  function pin(i) {
+    ui.day[id] = dates[i];
+    const box = $(id + "Day");
+    box.hidden = false;
+    box.innerHTML = `<strong>${longDay(dates[i])}</strong>${(detail ? detail(i) : shown.map(s => `${s.name}: ${format(s.values[i])}`)).map(t => `<span>${t}</span>`).join("")}`;
+  }
+  const nearest = e => Math.floor((e.clientX - plot.getBoundingClientRect().left - left) / step);
+  plot.onpointermove = e => point(nearest(e));
+  plot.onpointerleave = clear;
+  plot.onclick = e => { point(nearest(e)); pin(at); };
+  plot.onkeydown = e => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); point(at + (e.key === "ArrowLeft" ? -1 : 1)); pin(at); }
   };
-  plot.onpointerleave = () => plot.querySelector(".tip")?.remove();
+  const pinned = dates.indexOf(ui.day[id]);
+  if (pinned >= 0) pin(pinned);
 }
 
+const values = series => series.map(d => d.value);
+const dates = series => series.map(d => d.date);
+/* Sales come from Stripe once it is ready, and from the database until then */
+function salesData() {
+  const p = data.payments, s = data.overview?.sales;
+  if (p?.countSeries) return { series: p.countSeries, before: p.countBefore, period: p.sales, previous: p.previousSales };
+  return s || null;
+}
+const userValues = users => users.series.map(d => d.website + d.app);
 const money = (v, axis) => axis ? "€" + number(v) : euro(v);
-const count = word => (v, axis) => axis ? number(v) : plural(v, word);
 
-/* ---------- sections ---------- */
-function renderHeadline() {
-  const { overview: o, payments: p, inbox: m } = data;
-  const u = o.users;
-  $("headline").innerHTML =
-    figure("Net revenue", p.connected ? euro(p.net) : "—", p.connected ? change(p.net, p.previousNet) : "Stripe not connected") +
-    figure("Sales", p.connected ? number(p.sales) : "—", p.connected ? change(p.sales, p.previousSales) : "Stripe not connected") +
-    figure("New users today", number(u.today), `${number(u.yesterday)} yesterday, ${number(u.total)} in total`) +
-    figure("Unread emails", m.connected ? (m.unread >= 200 ? "200+" : number(m.unread)) : "—", m.connected ? "In your Zoho inbox" : "Zoho not connected");
+/* A big figure with its graph underneath */
+function metric(key, size = "") {
+  const t = ready("traffic") ? data.traffic : null, o = ready("overview") ? data.overview : null;
+  const since = t?.since ? `Counting since ${shortDay(t.since)}, without your own visits.` : "Counting starts with the next visit to the site.";
+  const M = {
+    views: { label: "Page views", src: "traffic", d: t && t.views, note: since },
+    visitors: { label: "Visitors", src: "traffic", d: t && t.visitors, note: since },
+    signups: { label: "New sign-ups", src: "overview", d: o && { ...o.users, series: o.users.series.map(x => ({ date: x.date, value: x.website + x.app })) } },
+    sales: { label: "Sales", src: "overview", d: salesData() },
+  }[key];
+  const d = M.d;
+  const body = d
+    ? `<div class="big">${number(d.period)} ${delta(d.period, d.previous)}</div><div class="label">${M.label} in the last ${days} days</div><div style="height:18px"></div>` +
+      graph(key + "Plot", { type: "bar", dates: dates(d.series), before: d.before, height: 190, emptyText: M.note, series: [{ key: "v", name: M.label, color: "var(--blue)", values: values(d.series) }] })
+    : from(M.src, M.label, () => ghost(), 80);
+  return `<section class="panel ${size}" aria-label="${M.label}">${body}</section>`;
 }
 
+/* ---------- things that need you ---------- */
 function meterState(m) {
   if (!m.limit) return "";
   const used = m.used / m.limit;
   return used >= .95 ? "bad" : used >= .8 ? "warn" : "";
 }
 
-function renderAttention() {
-  const { payments: p, inbox: m, services: s, overview: o } = data;
-  const items = [];
-  (s.services || []).forEach(service => {
-    if (service.error) items.push(["bad", "#usage", `${service.name} is returning an error`]);
+function needs() {
+  const o = data.overview, m = data.inbox, p = data.payments, s = data.services, items = [];
+  const add = (kind, state, to, title, note, button) => items.push({ kind, state, to, title, note, button });
+  if (p?.disputes) add("Money", "bad", "money", plural(p.disputes, "disputed payment"), "Reply in Stripe before the deadline.", "View");
+  [["overview", "system", "The user figures"], ["traffic", "system", "Page views"], ["payments", "money", "Stripe"], ["inbox", "inbox", "Zoho Mail"], ["services", "system", "Service usage"]].forEach(([name, to, label]) => {
+    const failure = data[name]?.failed || (name === "payments" && data[name]?.error);
+    if (failure) add("Errors", "bad", to, `${label} didn't load`, failure, "View");
+  });
+  (s?.services || []).forEach(service => {
+    if (service.error) add("Errors", "bad", "system", `${service.name} is returning an error`, service.error, "View");
     (service.meters || []).forEach(meter => {
-      const state = meterState(meter);
-      if (state) items.push([state, "#usage", `${service.name}: ${meter.label.toLowerCase()} at ${Math.round(meter.used / meter.limit * 100)}% of its limit`]);
+      if (meterState(meter)) add("Errors", meterState(meter), "system", `${service.name} is nearly full`, `${meter.label}: ${Math.round(meter.used / meter.limit * 100)}% of the limit.`, "View");
     });
   });
-  if (p.failed) items.push(["bad", "#revenue", "Stripe didn't load"]);
-  if (p.disputes) items.push(["bad", "#revenue", plural(p.disputes, "disputed payment")]);
-  if (m.failed) items.push(["bad", "#inbox", "Zoho didn't load"]);
-  if (m.unread) items.push(["", "#inbox", plural(m.unread, "unread email")]);
-  if (o.licences.expiringSoon) items.push(["", "#users", `${plural(o.licences.expiringSoon, "licence")} ending in the next 14 days`]);
-  if (o.warnings.length) items.push(["bad", "#usage", o.warnings[0].startsWith("Can't reach") ? o.warnings[0] : `Some database figures are missing: ${o.warnings[0]}`]);
-  $("attention").hidden = !items.length;
-  $("attention").innerHTML = items.map(([state, href, text]) => `<li class="flag ${state}"><a href="${href}">${esc(text)}</a></li>`).join("");
+  if (o?.warnings?.length) add("Errors", "bad", "system", "Some figures are missing", o.warnings[0], "View");
+  if (m?.unread) add("Email", "", "inbox", plural(m.unread, "unread email"), "Waiting in your inbox.", "Open");
+  if (o?.licences?.ending.length) add("Licences", "warn", "users", `${plural(o.licences.ending.length, "licence")} ending soon`, "Within the next 14 days.", "View");
+  return items;
 }
 
-function renderRevenue() {
-  const p = data.payments;
-  if (!p.connected) { $("revenueNote").textContent = ""; $("revenueBody").innerHTML = notReady(p, "Stripe"); return; }
-  $("revenueNote").textContent = (p.testMode ? "Stripe test mode. " : "") + "Website payments only; App Store sales aren't in Stripe.";
-  $("revenueBody").innerHTML = `
-    <dl class="figures small">
-      ${figure("Gross", euro(p.gross), `${euro(p.today)} today after refunds`)}
-      ${figure("Refunds", euro(p.refunds))}
-      ${figure("Stripe fees", euro(p.fees))}
-      ${figure("Stripe balance", p.balance ? euro(p.balance.available) : "—", p.balance ? `${euro(p.balance.pending)} pending` : "")}
-    </dl>
-    <div class="split below">
-      <div><h3>Sales per day, after refunds</h3><div class="plot" id="revenuePlot"></div></div>
-      <div><h3>By test centre</h3>${ranked(p.byCentre, euro, "No sales in this period.")}</div>
-    </div>
-    <div class="below"><h3>Latest payments</h3>${table(["When", "Customer", "Centre", "Amount"],
-      p.recent.map(c => [`${shortDay(c.created_at)}, ${time(c.created_at)}`, esc(c.email || "Not given"), esc(c.centre), (c.refunded ? `<span class="muted">${euro(c.refunded)} refunded · </span>` : "") + euro(c.amount)]),
-      "No payments in this period.")}
-      ${p.lastPayout ? `<p class="muted below">Last payout ${euro(p.lastPayout.amount)}, ${esc(p.lastPayout.status.replace(/_/g, " "))}, ${shortDay(p.lastPayout.arrives)}.</p>` : ""}
-    </div>`;
-  chart("revenuePlot", p.series, [{ key: "value", color: "var(--blue)" }], money);
+const KIND_ICON = { Money: PAGES.money[1], Errors: '<path d="M12 4 2.8 20h18.4zM12 10v4M12 17h.01"/>', Email: PAGES.inbox[1], Licences: PAGES.users[1] };
+
+function needsPanel(size) {
+  const items = needs();
+  const waiting = !data.overview || !data.inbox;
+  const kinds = [...new Set(items.map(i => i.kind))];
+  if (ui.filter !== "all" && !kinds.includes(ui.filter)) ui.filter = "all";
+  const chips = items.length > 1 ? `<div class="seg" role="group" aria-label="Filter">${["all", ...kinds].map(k => `<button data-filter="${k}" aria-pressed="${ui.filter === k}">${k === "all" ? "All" : k} ${k === "all" ? items.length : items.filter(i => i.kind === k).length}</button>`).join("")}</div>` : "";
+  const list = items.filter(i => ui.filter === "all" || i.kind === ui.filter);
+  const body = list.length
+    ? `<ul class="rows">${list.map(i => `<li><span class="tile ${i.state}">${icon(KIND_ICON[i.kind])}</span><div class="grow"><strong>${esc(i.title)}</strong><div class="sub">${esc(i.note)}</div></div><a class="outline" href="#${i.to}">${i.button}</a></li>`).join("")}</ul>`
+    : waiting ? ghost(34, 2) : '<p class="empty">You\'re all caught up.</p>';
+  const title = items.length ? `${plural(items.length, "thing")} ${items.length === 1 ? "needs" : "need"} you` : "Nothing needs you";
+  return `<section class="panel needs ${size}" id="needs"><div class="head"><div><h2>${title}</h2><div class="sub">Most urgent first</div></div></div>${chips}${body}</section>`;
 }
 
-function renderUsers() {
-  const o = data.overview, u = o.users;
-  $("usersLegend").innerHTML = u.appConnected ? '<span><i style="background:var(--blue)"></i>Website</span><span><i style="background:var(--orange)"></i>App only</span>' : "";
-  $("usersBody").innerHTML = `
-    <dl class="figures small">
-      ${figure("All accounts", number(u.total), u.appConnected ? "Website and app" : "Website only")}
-      ${figure(`New in ${days} days`, number(u.period), change(u.period, u.previous))}
-      ${figure("Active licences", number(o.licences.active), "Including ones you granted")}
-      ${figure("Ending within 14 days", number(o.licences.expiringSoon))}
-    </dl>
-    <div class="split below">
-      <div><h3>Sign-ups per day</h3><div class="plot" id="userPlot"></div></div>
-      <div><h3>Active licences by centre</h3>${ranked(o.licences.byCentre, number, "No active licences.")}</div>
-    </div>
-    <div class="below"><h3>Signed up today</h3>${table(["Time", "Username", "Email", "Bought"],
-      u.todayList.map(x => [time(x.created_at), esc(x.username), esc(x.email), x.centres ? esc(x.centres) : '<span class="muted">Nothing yet</span>']),
-      "Nobody has signed up on the website today.")}</div>`;
-  chart("userPlot", u.series, u.appConnected
-    ? [{ key: "website", name: "Website", color: "var(--blue)" }, { key: "app", name: "App", color: "var(--orange)" }]
-    : [{ key: "website", color: "var(--blue)" }], count("sign-up"));
+function banner() {
+  const items = needs();
+  if (!items.length) return "";
+  return `<button class="banner" data-jump="needs"><b class="mark">${items.length}</b><span><strong>${items.length === 1 ? "Thing needs" : "Things need"} you</strong> <span class="muted">· ${esc(items[0].title)}</span></span><span class="go">See list ↓</span></button>`;
 }
 
-function renderInbox() {
-  const m = data.inbox;
-  $("inboxLink").innerHTML = m.connected ? `<a href="${m.open}" target="_blank" rel="noopener">Open Zoho Mail ↗</a>` : "";
-  if (!m.connected) { $("inboxBody").innerHTML = notReady(m, "Zoho Mail"); return; }
-  const today = shortDay(Date.now());
-  $("inboxBody").innerHTML = m.messages.length ? `<ul class="mail">${m.messages.map(x => `
-    <li class="${x.unread ? "unread" : ""}">
-      <span class="dot"${x.unread ? ' role="img" aria-label="Unread"' : ""}></span>
-      <span class="who" title="${esc(x.address)}">${esc(x.from)}</span>
-      <span class="subject">${esc(x.subject || "(no subject)")} <span class="muted">${esc(x.summary || "")}</span></span>
-      <span class="muted">${shortDay(x.received) === today ? time(x.received) : shortDay(x.received)}</span>
-    </li>`).join("")}</ul>` : '<p class="empty">Your inbox is empty.</p>';
-}
+/* ---------- pages ---------- */
+const trafficList = (key, pick, opts) => from("traffic", "Page views", t => ranked(key, pick(t), opts));
 
-function renderUsage() {
-  const s = data.services, o = data.overview;
-  if (s.failed) { $("usageBody").innerHTML = notReady(s, "Usage"); return; }
-  const meter = m => `<div class="meter ${meterState(m)}">
-    <div><span>${m.label}</span><span>${m.unit === "$" ? "$" : ""}${number(m.used)}${m.unit === "MB" ? " MB" : ""}${m.limit ? ` of ${m.unit === "$" ? "$" : ""}${number(m.limit)}${m.unit === "MB" ? " MB" : ""} · ${Math.round(m.used / m.limit * 100)}%${meterState(m) ? " · nearly full" : ""}` : ""}</span></div>
-    ${m.limit ? `<span class="track"><i style="width:${Math.min(100, m.used / m.limit * 100)}%"></i></span>` : `<p class="muted">No limit set. Add <code>${m.limitVar}</code> to see how close you are.</p>`}
-  </div>`;
-  const rows = s.services.map(x => `<div class="service"><div><strong>${x.name}</strong><p class="muted">${esc(x.note || (x.connected ? "Connected" : ""))}</p></div>
-    <div>${x.connected ? x.meters.map(meter).join("") : notReady(x, x.name)}</div></div>`);
-  rows.push(`<div class="service"><div><strong>Chatbot</strong><p class="muted">4 questions per person per day</p></div>
-    <div><p>${plural(o.chat.today, "question")} today from ${o.chat.peopleToday} ${o.chat.peopleToday === 1 ? "person" : "people"}</p></div></div>`);
-  $("usageBody").innerHTML = rows.join("");
-}
+const VIEWS = {
+  overview() {
+    const funnel = from("overview", "Sign-ups", o => {
+      if (!data.traffic) return ghost();
+      const seen = ready("traffic") ? data.traffic.visitors.period : null;
+      const steps = [["Visitors", seen, ""], ["Signed up", o.users.period, seen ? `${number(Math.round(o.users.period / seen * 1000) / 10)}% of visitors` : ""], ["Bought", o.buyers, o.users.period ? `${Math.round(o.buyers / o.users.period * 100)}% of sign-ups` : ""]];
+      return `<ul class="rows">${steps.map(([n, v, note]) => `<li><div class="grow"><strong>${n}</strong><div class="sub">${note || "&nbsp;"}</div></div><span class="big" style="font-size:30px">${v == null ? "–" : number(v)}</span></li>`).join("")}</ul>`;
+    });
+    /* Money comes last, and only shows euro once Stripe's figures are ready; nothing here waits for it */
+    const s = salesData(), p = ready("payments") && data.payments.net != null ? data.payments : null;
+    const revenue = p
+      ? `<div class="big">${euro(p.net)} ${delta(p.net, p.previousNet)}</div><div class="label">Net revenue, after refunds and fees</div>`
+      : `<div class="big">${s ? number(s.period) : "–"}</div><div class="label">Sales. Euro amounts appear once Stripe answers.</div>`;
+    const byCentre = p ? `<div style="height:18px"></div>` + ranked("overviewCentres", p.byCentre, { format: euro, top: 4, empty: "No sales in this period." }) : "";
+    return banner() +
+      section("Traffic") + metric("views") + metric("visitors") +
+      panel("Top pages", trafficList("topPages", t => t.pages, { name: r => pageName(r.name), empty: "No page views yet." }), { sub: "Most viewed pages", side: goto("visitors", "All pages") }) +
+      panel("Where visitors come from", trafficList("topSources", t => t.sources, { empty: "No visitors yet." }), { sub: "First place each visitor arrived from", side: goto("visitors", "Details") }) +
+      section("To do") + needsPanel("two-thirds") +
+      panel("From visit to purchase", funnel, { size: "third", sub: `Last ${days} days` }) +
+      section("Learners") + metric("signups") +
+      panel("Most opened routes", from("overview", "Routes", o => ranked("topRoutes", o.routes.top, { top: 7, empty: "No routes opened in this period." })), { sub: "Which routes people practise", side: goto("routes", "All routes") }) +
+      section("Money") + metric("sales") +
+      panel("Revenue", revenue + byCentre, { sub: `Last ${days} days`, side: goto("money", "Money page") });
+  },
 
-function renderDemand() {
-  const o = data.overview;
-  $("demandBody").innerHTML = `
-    <div class="split">
-      <div><h3>Theory tests taken per day</h3><p class="muted">${plural(o.tests.period, "test")}, ${o.tests.period ? Math.round(o.tests.passed / o.tests.period * 100) : 0}% passed</p><div class="plot" id="testPlot"></div></div>
-      <div><h3>Centres people are asking for</h3>${ranked(o.demand.map(d => ({ name: d.name, value: d.requests + d.waitlist })), number, "No requests or waitlist sign-ups yet.")}</div>
-    </div>
-    <div class="split below">
-      <div><h3>Chatbot questions per day</h3><div class="plot" id="chatPlot"></div></div>
-      <div><h3>Discount codes used</h3>${ranked(o.discounts, number, "No codes used in this period.")}</div>
-    </div>`;
-  chart("testPlot", o.tests.series, [{ key: "value", color: "var(--blue)" }], count("test"));
-  chart("chatPlot", o.chat.series, [{ key: "value", color: "var(--blue)" }], count("question"));
-}
+  visitors() {
+    return metric("views") + metric("visitors") +
+      panel("Pages", trafficList("pages", t => t.pages, { top: 15, name: r => pageName(r.name), empty: "No page views yet." }), { sub: "Every page, most viewed first", wide: true }) +
+      panel("Where they come from", trafficList("sources", t => t.sources, { top: 10, empty: "No visitors yet." })) +
+      panel("Phone or computer", trafficList("devices", t => t.devices, { empty: "No visitors yet." }));
+  },
 
+  users() {
+    const o = ready("overview") ? data.overview : null;
+    if (!o) return panel("Users", from("overview", "Users", () => "", 60), { wide: true });
+    const u = o.users, app = u.appConnected;
+    const people = ui.found ?? u.recent;
+    const rows = people.map(x => [x.created_at ? `${shortDay(x.created_at)}, ${time(x.created_at)}` : "–", esc(x.username), esc(x.email), x.centres ? esc(x.centres) : '<span class="muted">Nothing yet</span>']);
+    return strip([
+        figure("All accounts", number(u.total), app ? "Website and app" : "Website only"),
+        figure(`New in ${days} days`, number(u.period), change(u.period, u.previous)),
+        figure("Active licences", number(o.licences.active), "Including ones you granted"),
+        figure("Ending within 14 days", number(o.licences.ending.length)),
+      ]) +
+      panel("Sign-ups per day", graph("userPlot", {
+        type: "bar", dates: dates(u.series), before: u.before, height: 230,
+        series: app ? [{ key: "web", name: "Website", color: "var(--blue)", values: u.series.map(d => d.website) }, { key: "app", name: "App", color: "var(--orange)", values: u.series.map(d => d.app) }]
+          : [{ key: "web", name: "Sign-ups", color: "var(--blue)", values: u.series.map(d => d.website) }],
+      }), { wide: true }) +
+      panel("Active licences by centre", ranked("licences", o.licences.byCentre, { empty: "No active licences." })) +
+      panel("Licences ending soon", table(["Customer", "Centre", "Ends"], o.licences.ending.map(x => [esc(x.email), esc(x.centre), shortDay(x.expires)]), "None in the next 14 days.")) +
+      panel(ui.found ? "Search results" : "Latest sign-ups", `<input type="search" id="search" placeholder="Search by email or username" aria-label="Search users" value="${esc(ui.search)}">` + table(["Signed up", "Username", "Email", "Bought"], rows, "Nobody matches."), { wide: true });
+  },
+
+  routes() {
+    const o = ready("overview") ? data.overview : null;
+    if (!o) return panel("Routes and tests", from("overview", "Routes", () => "", 60), { wide: true });
+    const passed = o.tests.period ? Math.round(o.tests.passed / o.tests.period * 100) : 0;
+    return strip([
+        figure("Routes opened", number(o.routes.period), change(o.routes.period, o.routes.previous)),
+        figure("Theory tests taken", number(o.tests.period), change(o.tests.period, o.tests.previous)),
+        figure("Test pass rate", o.tests.period ? passed + "%" : "–"),
+      ]) +
+      panel("Routes opened per day", graph("routePlot", { dates: dates(o.routes.series), before: o.routes.before, height: 230, series: [{ key: "v", name: "Opened", color: "var(--blue)", values: values(o.routes.series) }] }), { wide: true }) +
+      panel("Most opened routes", ranked("allRoutes", o.routes.top, { top: 10, empty: "No routes opened in this period." })) +
+      panel("By test centre", ranked("routeCentres", o.routes.byCentre, { top: 10, empty: "No routes opened in this period." })) +
+      panel("Theory tests per day", graph("testPlot", { type: "bar", dates: dates(o.tests.series), before: o.tests.before, series: [{ key: "v", name: "Tests", color: "var(--blue)", values: values(o.tests.series) }] })) +
+      panel("Centres people are asking for", ranked("demand", o.demand, { empty: "No requests yet." }));
+  },
+
+  money() {
+    const p = data.payments, o = ready("overview") ? data.overview : null;
+    const sales = salesData();
+    const salesPanel = sales ? panel("Sales per day", graph("salesPlot", { type: "bar", dates: dates(sales.series), before: sales.before, series: [{ key: "v", name: "Sales", color: "var(--blue)", values: values(sales.series) }] }), { wide: true }) : "";
+    const codes = o ? panel("Discount codes used", ranked("codes", o.discounts, { empty: "No codes used in this period." })) : "";
+    if (!p || p.failed || !p.connected || p.net == null) {
+      // Stripe isn't ready: show what the database already knows instead of a spinner
+      const why = !p ? "Loading…" : p.failed || p.error ? `Stripe couldn't load: ${esc(p.failed || p.error)}`
+        : !p.connected ? `Stripe isn't connected. Add ${(p.needs || []).map(n => `<code>${n}</code>`).join(", ")} to the server's variables.`
+        : "Euro amounts are being fetched from Stripe in the background and will appear here. Sales below come from your own database in the meantime.";
+      return panel("Revenue", `<p class="empty">${why}</p>`, { wide: true }) + salesPanel + codes;
+    }
+    return strip([
+        figure("Net revenue", euro(p.net), change(p.net, p.previousNet)),
+        figure("Sales", number(p.sales), change(p.sales, p.previousSales)),
+        figure("Today", euro(p.today), "After refunds"),
+        figure("Stripe balance", p.balance ? euro(p.balance.available) : "–", p.balance ? `${euro(p.balance.pending)} pending` : ""),
+      ]) +
+      panel("Takings per day, after refunds", graph("revenuePlot", { type: "bar", format: money, dates: dates(p.series), before: p.before, height: 260, series: [{ key: "v", name: "Takings", color: "var(--blue)", values: values(p.series) }] }) +
+        `<p class="sub">${p.testMode ? "Stripe test mode. " : ""}Website payments only; App Store sales aren't in Stripe. Stripe figures from ${time(p.asOf)}.</p>`, { wide: true }) +
+      panel("By test centre", ranked("moneyCentres", p.byCentre, { format: euro, empty: "No sales in this period." })) +
+      panel("Where the money goes", ranked("split", [{ name: "You keep", value: Math.max(p.net, 0) }, { name: "Stripe fees", value: p.fees }, { name: "Refunds", value: p.refunds }], { format: euro }) +
+        (p.lastPayout ? `<p class="sub">Last payout ${euro(p.lastPayout.amount)}, ${esc(p.lastPayout.status.replace(/_/g, " "))}, ${shortDay(p.lastPayout.arrives)}.</p>` : "")) +
+      panel("Latest payments", table(["When", "Customer", "Centre", "Amount"], p.recent.map(c => [`${shortDay(c.created_at)}, ${time(c.created_at)}`, esc(c.email || "Not given"), esc(c.centre), (c.refunded ? `<span class="muted">${euro(c.refunded)} refunded · </span>` : "") + euro(c.amount)]), "No payments in this period."), { wide: true }) +
+      codes;
+  },
+
+  inbox() {
+    const body = from("inbox", "Zoho Mail", m => {
+      if (!m.connected) return `<p class="empty">Zoho Mail isn't connected. Add ${(m.needs || []).map(n => `<code>${n}</code>`).join(", ")} to the server's variables.</p>`;
+      const today = shortDay(Date.now());
+      const list = [...m.messages].sort((a, b) => b.unread - a.unread || b.received - a.received);
+      return list.length ? `<ul class="rows mail">${list.map(x => `<li class="${x.unread ? "unread" : ""}"><span class="dot"${x.unread ? ' role="img" aria-label="Unread"' : ""}></span><span class="who-from" title="${esc(x.address)}">${esc(x.from)}</span><span class="subject">${esc(x.subject || "(no subject)")} <span class="muted">${esc(x.summary || "")}</span></span><span class="muted">${shortDay(x.received) === today ? time(x.received) : shortDay(x.received)}</span></li>`).join("")}</ul>` : '<p class="empty">Your inbox is empty.</p>';
+    }, 30);
+    const link = data.inbox?.open ? `<a class="more" href="${esc(data.inbox.open)}" target="_blank" rel="noopener">Open Zoho Mail ↗</a>` : "";
+    return panel("Latest emails", body, { wide: true, side: link });
+  },
+
+  system() {
+    const meter = m => `<div class="meter ${meterState(m)}"><div><span>${esc(m.label)}</span><span>${number(m.used)}${m.unit === "MB" ? " MB" : ""}${m.limit ? ` of ${number(m.limit)}${m.unit === "MB" ? " MB" : ""} · ${Math.round(m.used / m.limit * 100)}%` : ""}</span></div>${m.limit ? `<span class="track"><i style="width:${Math.min(100, m.used / m.limit * 100)}%"></i></span>` : `<p class="sub">No limit set. Add <code>${m.limitVar}</code> to see how close you are.</p>`}</div>`;
+    const services = !data.services ? panel("Services", ghost(), { wide: true })
+      : data.services.failed ? panel("Services", failed("services", "Service usage"), { wide: true })
+      : data.services.services.map(s => panel(esc(s.name), s.connected ? s.meters.map(meter).join("") : `<p class="empty">${s.error ? esc(s.error) : `Not connected. Add ${(s.needs || []).map(n => `<code>${n}</code>`).join(", ")} to the server's variables.`}</p>`, { side: s.note ? `<span class="sub">${esc(s.note)}</span>` : "" })).join("");
+    const errors = needs().filter(i => i.kind === "Errors");
+    return services + panel("Errors", errors.length ? `<ul class="rows">${errors.map(i => `<li><span class="dot bad"></span><div class="grow"><strong>${esc(i.title)}</strong><div class="sub">${esc(i.note)}</div></div></li>`).join("")}</ul>` : '<p class="empty">Nothing is failing.</p>', { wide: true });
+  },
+};
+
+/* ---------- drawing the page ---------- */
 function render() {
-  $("updated").textContent = `${new Date().toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", ...zone })} · last ${days} days · updated ${time(Date.now())}`;
-  renderHeadline();
-  renderAttention();
-  renderRevenue();
-  renderUsers();
-  renderInbox();
-  renderUsage();
-  renderDemand();
+  const unread = data.inbox?.unread;
+  $("nav").innerHTML = Object.entries(PAGES).map(([key, [name, path]]) => `<a class="item" href="#${key}"${key === page ? ' aria-current="page"' : ""}>${icon(path)}${name}${key === "inbox" && unread ? `<span class="count">${unread}</span>` : ""}</a>`).join("");
+  $("title").textContent = PAGES[page][0];
+  $("subtitle").textContent = `${new Date().toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", ...zone })}${updatedAt ? ` · updated ${time(updatedAt)}` : ""}`;
+  $("range").hidden = page === "inbox" || page === "system";
+  document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.days) === days));
+
+  const searching = document.activeElement?.id === "search";
+  plots = [];
+  $("message").hidden = true;
+  $("view").innerHTML = VIEWS[page]();
+  plots.forEach(draw);
+  if (searching && $("search")) { $("search").focus(); $("search").setSelectionRange(99, 99); }
 }
 
-document.querySelectorAll(".range button").forEach(b => b.onclick = () => {
-  days = Number(b.dataset.days);
-  try { localStorage.setItem("admin_days", days); } catch (_) {}
-  load();
+$("view").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.jump) return $(d.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  else if (d.filter) ui.filter = d.filter;
+  else if (d.expand) ui.expanded[d.expand] = !ui.expanded[d.expand];
+  else if (d.series) ui.off[d.series] = !ui.off[d.series];
+  else if ("compare" in d) ui.compare = !ui.compare;
+  else return;
+  render();
 });
+
+let searchTimer;
+$("view").addEventListener("input", e => {
+  if (e.target.id !== "search") return;
+  ui.search = e.target.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(async () => {
+    const term = ui.search.trim();
+    let found = null;
+    if (term.length >= 2) found = await get(`find?q=${encodeURIComponent(term)}`).then(r => r.users).catch(() => []);
+    if (term !== ui.search.trim()) return;
+    ui.found = found;
+    render();
+  }, 250);
+});
+
+$("range").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b || Number(b.dataset.days) === days) return;
+  days = Number(b.dataset.days);
+  store("admin_days", days);
+  load();
+};
 $("refresh").onclick = () => load(true);
+$("logout").onclick = () => localStorage.removeItem("auth_token");
+$("menuButton").onclick = () => $("menuButton").setAttribute("aria-expanded", $("side").classList.toggle("open"));
+
+addEventListener("hashchange", () => {
+  page = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
+  $("side").classList.remove("open");
+  $("menuButton").setAttribute("aria-expanded", "false");
+  scrollTo(0, 0);
+  render();
+});
 
 let resizing, lastWidth = innerWidth;
 addEventListener("resize", () => {
   clearTimeout(resizing);
   resizing = setTimeout(() => {
-    if (!data.overview || innerWidth === lastWidth) return;
+    if (innerWidth === lastWidth) return;
     lastWidth = innerWidth;
     render();
   }, 150);
 });
 
+async function showAccount() {
+  const res = await fetch(`${API}/auth/protected`, { headers: { Authorization: "Bearer " + store("auth_token") } }).catch(() => null);
+  if (!res?.ok) return;
+  const name = (await res.json()).user?.username || "Admin";
+  $("whoName").textContent = name;
+  $("initial").textContent = name.charAt(0).toUpperCase();
+}
+
 load();
+showAccount();
 </script>
 </body>
 </html>

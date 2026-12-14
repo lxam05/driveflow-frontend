@@ -164,3 +164,19 @@
     }
   }
 })();
+
+/* DriveFlow's own page view count: no cookies, and nothing that identifies the visitor */
+(function () {
+  try {
+    if (window.__dfCounted || navigator.webdriver || localStorage.getItem('df_no_track')) return;
+    window.__dfCounted = true;
+    var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    var from = document.referrer ? new URL(document.referrer).hostname : '';
+    fetch((local ? 'http://localhost:8080' : 'https://driving-test-backend-production.up.railway.app') + '/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: location.pathname, ref: from }),
+      keepalive: true
+    }).catch(function () {});
+  } catch (e) {}
+})();
