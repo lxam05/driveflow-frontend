@@ -13,6 +13,9 @@
   const HOLD_SCREENS = 0.3;        // then it stays at full size for this much
   const FILL = 0.9;                // how much of the screen it takes up when fully grown
   const START_ZOOM = 1.1;          // map starts slightly zoomed and settles as it opens
+  const PHONE = 640;               // screens this narrow get a short grow and no blur
+  const PHONE_SCROLL_SCREENS = 0.2;
+  const PHONE_GAP = 8;             // space left at each side when grown on a phone
   const SMOOTHING = 0.12;          // how quickly it catches up with the scroll (1 = instantly)
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -101,12 +104,16 @@
     const room = screenHeight - headerHeight;     // screen space under the sticky header
     // Shrink width and height by the same amount: changing only the height leaves gaps at the sides
     const fit = FILL * room / screenHeight;
-    const fullWidth = root.clientWidth * fit, fullHeight = screenHeight * fit;
+    const phone = root.clientWidth <= PHONE;
+    const fullWidth = phone ? root.clientWidth - 2 * PHONE_GAP : root.clientWidth * fit;
+    // A phone frame only gets as tall as the map can fill with the whole route showing
+    const fullHeight = phone ? fullWidth * MAP.height / ROUTE.width : screenHeight * fit;
     const endTop = headerHeight + (room - fullHeight) / 2;
     const imageTop = box.top + scrollY;
     // Pin once the image reaches the middle of the screen (or at once if it starts higher)
     const pinTop = Math.max(headerHeight, Math.min(imageTop, headerHeight + (room - box.height) / 2));
-    const distance = screenHeight * SCROLL_SCREENS;
+    const distance = screenHeight * (phone ? PHONE_SCROLL_SCREENS : SCROLL_SCREENS);
+    const hold = screenHeight * (phone ? 0 : HOLD_SCREENS);
 
     size = {
       width: box.width,
@@ -121,9 +128,9 @@
       start: Math.max(0, imageTop - pinTop),
     };
     root.classList.add("hero-grow");
-    frame.prepend(backdrop);
+    if (!phone) frame.prepend(backdrop);
     // Room to stay pinned while it grows, then hold at full size
-    wrapper.style.height = distance + screenHeight * HOLD_SCREENS + endTop + fullHeight - pinTop + "px";
+    wrapper.style.height = distance + hold + endTop + fullHeight - pinTop + "px";
     current = target();
     draw();
   }

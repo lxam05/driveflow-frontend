@@ -20,7 +20,7 @@ html.hero-grow .hero-frame iframe {
   border-radius: 0;
 }
 
-/* Fills the screen behind the map on tall phones, where the whole route can't fit otherwise */
+/* Fills the space behind the map on tall screens such as tablets; phones don't use it */
 .hero-grow-backdrop {
   position: absolute;
   inset: -48px;
