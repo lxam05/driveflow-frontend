@@ -148,8 +148,84 @@
   code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
   #message { padding: 80px 0; text-align: center; color: var(--muted); }
 
+  /* Games */
+  .column { display: grid; gap: 18px; align-content: start; min-width: 0; }
+  .column > .panel { grid-column: auto; }
+  .column.two-thirds { grid-column: span 4; }
+  .column.third { grid-column: span 2; }
+  @media (min-width: 1081px) { .shelf { position: sticky; top: 18px; align-self: start; max-height: calc(100vh - 36px); overflow-y: auto; } }
+  .games { list-style: none; }
+  .shot { display: block; width: 88px; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 6px; flex-shrink: 0; pointer-events: none; }
+  .games li { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid var(--line); border-radius: 6px; }
+  .games li:first-child { border-top: 0; }
+  .games .when { width: 92px; flex-shrink: 0; font-weight: 500; }
+  .games .what { flex: 1; min-width: 0; line-height: 1.3; }
+  .games .what strong { display: block; font-weight: 500; overflow-wrap: anywhere; }
+  .games small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+  [data-drag] { cursor: grab; user-select: none; -webkit-user-select: none; }
+  .grip { display: inline-grid; place-items: center; width: 22px; height: 30px; flex-shrink: 0; color: #a5a39d; touch-action: none; }
+  .grip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .pick { font: inherit; max-width: 190px; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; }
+  .remove { padding: 4px 8px; border-radius: 6px; color: var(--muted); }
+  .remove:hover { color: var(--bad); background: var(--grid); }
+  .lifted { opacity: .4; }
+  .games li.prev { display: block; }
+  .prevrow { display: flex; align-items: center; gap: 10px; }
+  .drivers { list-style: none; margin: 8px 0 2px 32px; max-height: 320px; overflow-y: auto; max-width: 560px; }
+  .games .drivers li { display: grid; grid-template-columns: 2.5em minmax(0, 1fr) 5em 5em; gap: 10px; padding: 6px 4px; }
+  .drivers li span { color: var(--muted); }
+  .drivers li strong { font-weight: 500; overflow-wrap: anywhere; }
+  .drivers em { font-style: normal; font-size: 12px; font-weight: 600; }
+  .drivers em.pass { color: var(--good); }
+  .drivers em.fail { color: var(--bad); }
+  .drivers li b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+  /* the pipeline: a rail of days, today on top */
+  .pipeline-top { padding: 18px 24px; }
+  .pstats { display: flex; flex-wrap: wrap; gap: 14px 40px; }
+  .pstat { min-width: 0; max-width: 260px; }
+  .pstat b { display: block; font: 400 24px/1.2 var(--serif); overflow-wrap: anywhere; }
+  .pstat span { color: var(--muted); font-size: 13px; }
+  .pipe { position: relative; --when: 96px; }
+  .pipe::before { content: ""; position: absolute; left: calc(var(--when) + 22px); top: 24px; bottom: 22px; width: 2px; background: repeating-linear-gradient(var(--line) 0 100%); }
+  .pipe .when { width: var(--when); flex-shrink: 0; line-height: 1.25; }
+  .pipe .when b { display: block; font-weight: 600; }
+  .pipe .node { position: relative; z-index: 1; width: 14px; height: 14px; margin: 0 2px; border-radius: 50%; background: var(--panel); border: 2px solid #c4c1b9; flex-shrink: 0; }
+  .live { display: flex; align-items: flex-start; gap: 10px; padding: 6px 4px 14px; }
+  .live .node { margin-top: 4px; background: var(--good); border-color: var(--good); box-shadow: 0 0 0 5px rgba(10,125,36,.14); }
+  .live .shot { width: 200px; }
+  .live .what { flex: 1; min-width: 0; }
+  .live .what strong { display: block; font: 400 26px/1.15 var(--serif); margin: 4px 0 2px; }
+  .live-side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+  .live-side .more { margin: 0; }
+  .badge-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--good); }
+  .badge-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); animation: pulse 1s ease-in-out infinite alternate; }
+  .stage { position: relative; z-index: 1; margin: 2px 0 2px calc(var(--when) + 40px); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pipe .games li { position: relative; }
+  .stop.next .node { background: var(--orange); border-color: var(--orange); }
+  .pipe-end { display: flex; align-items: center; gap: 10px; padding: 12px 4px 0; color: var(--muted); font-size: 13px; }
+  .pipe-end .node { border-style: dashed; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--grid); color: var(--muted); white-space: nowrap; }
+  .tag.real { background: #e8f1fc; color: var(--blue); }
+  .tag.auto { background: #fff4e5; color: var(--warn); }
+  .subhead { margin: 10px 0 2px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .subhead:first-child { margin-top: 0; }
+  .warn-text { color: var(--warn); }
+  /* where a dragged game will land: a labelled line in the gap between two rows */
+  [data-list] { position: relative; }
+  .games li { position: relative; }
+  .insline { position: absolute; left: 0; right: 0; height: 0; margin-top: -2px; border-top: 4px solid var(--blue); border-radius: 2px; z-index: 3; pointer-events: none; }
+  .insline::before { content: ""; position: absolute; left: -6px; top: -9px; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(37,125,224,.2); }
+  .insline span { position: absolute; right: 10px; top: -14px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .ins-empty { outline: 2px dashed var(--blue); outline-offset: 4px; border-radius: 8px; }
+  body.dragging, body.dragging * { cursor: grabbing !important; }
+  .dragghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 500; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .gamebar { position: fixed; left: calc(228px + 50%); transform: translateX(-50%); margin-left: -114px; bottom: 18px; z-index: 40; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; width: max-content; max-width: min(680px, calc(100vw - 260px)); background: var(--panel); border: 1px solid var(--ink); border-radius: 12px; padding: 12px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .gamebar.bad { border-color: var(--bad); color: var(--bad); }
+  .outline.solid { background: var(--ink); border-color: var(--ink); color: #fff; }
+
   @media (max-width: 1080px) {
     .two-thirds, .third { grid-column: 1 / -1; }
+    .column.two-thirds, .column.third, .pipeline-top { grid-column: 1 / -1; }
   }
   @media (max-width: 820px) {
     .side { position: static; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 12px 16px; gap: 0; overflow: visible; }
@@ -165,6 +241,15 @@
     .rank li { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) auto; }
     .mail li { grid-template-columns: 10px minmax(0, 1fr) auto; row-gap: 2px; }
     .mail .subject { grid-column: 2 / -1; grid-row: 2; }
+    .games li, .prevrow { flex-wrap: wrap; }
+    .games li .pick { flex-basis: 100%; max-width: none; margin-left: 32px; }
+    .games .when { width: 84px; white-space: nowrap; font-size: 13px; }
+    .pipe { --when: 64px; }
+    .pipe .shot { width: 64px; }
+    .live { flex-wrap: wrap; }
+    .live .shot { width: 100%; order: 5; }
+    .pipe .tag { display: none; }
+    .gamebar { left: 12px; right: 12px; transform: none; margin: 0; width: auto; max-width: none; }
   }
   @media (prefers-reduced-motion: reduce) { .ghost { animation: none; } }
 </style>
@@ -220,6 +305,8 @@ const PAGES = {
   visitors: ["Visitors", '<path d="M4 19h16M5 15l4-5 4 3 6-8"/>'],
   users: ["Users", '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3 2.6 3 5.2"/>'],
   routes: ["Routes and tests", '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],
+  games: ["Games", '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/>'],
+  replays: ["Replays", '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/>'],
   money: ["Money", '<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>'],
   inbox: ["Inbox", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>'],
   system: ["System", '<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>'],
@@ -275,7 +362,8 @@ function load(fresh) {
   data = {};
   ui.day = {};
   render();
-  ["overview", "traffic", "payments", "inbox", "services"].forEach(name => fetchInto(name, id, fresh));
+  ["overview", "traffic", "payments", "inbox", "services", "games"].forEach(name => fetchInto(name, id, fresh));
+  fetchInto("games/ghosts", id, fresh);
 }
 
 /* ---------- pieces ---------- */
@@ -597,6 +685,16 @@ const VIEWS = {
       codes;
   },
 
+  games: () => Games.view(),
+
+  replays() {
+    const body = from("games/ghosts", "Replays", r => table(["Day", "Game", "Drivers", "Ghosts", ""], r.days.map(d => [
+      `${shortDay(d.day)} <span class="muted">#${d.number}</span>`, esc(pageName("/" + d.level)), number(d.players), number(d.ghosts),
+      d.ghosts ? `<a class="outline" href="daily/ghosts.html?day=${esc(d.day)}">Watch</a>` : '<span class="muted">None yet</span>',
+    ]), "No game days yet."), 30);
+    return panel("Ghost replays", body, { wide: true, sub: "Opens the game with every driver's best run, ready to filter and record" });
+  },
+
   inbox() {
     const body = from("inbox", "Zoho Mail", m => {
       if (!m.connected) return `<p class="empty">Zoho Mail isn't connected. Add ${(m.needs || []).map(n => `<code>${n}</code>`).join(", ")} to the server's variables.</p>`;
@@ -620,17 +718,20 @@ const VIEWS = {
 
 /* ---------- drawing the page ---------- */
 function render() {
+  if (Games.dragging) return; // redrawing would pull the row out from under the pointer
   const unread = data.inbox?.unread;
   $("nav").innerHTML = Object.entries(PAGES).map(([key, [name, path]]) => `<a class="item" href="#${key}"${key === page ? ' aria-current="page"' : ""}>${icon(path)}${name}${key === "inbox" && unread ? `<span class="count">${unread}</span>` : ""}</a>`).join("");
   $("title").textContent = PAGES[page][0];
   $("subtitle").textContent = `${new Date().toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", ...zone })}${updatedAt ? ` · updated ${time(updatedAt)}` : ""}`;
-  $("range").hidden = page === "inbox" || page === "system";
+  $("range").hidden = ["inbox", "system", "games", "replays"].includes(page);
   document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.days) === days));
 
   const searching = document.activeElement?.id === "search";
   plots = [];
   $("message").hidden = true;
+  const shelfAt = document.querySelector(".shelf")?.scrollTop;
   $("view").innerHTML = VIEWS[page]();
+  if (shelfAt) document.querySelector(".shelf")?.scrollTo(0, shelfAt);
   plots.forEach(draw);
   if (searching && $("search")) { $("search").focus(); $("search").setSelectionRange(99, 99); }
 }
@@ -680,6 +781,8 @@ addEventListener("hashchange", () => {
   $("menuButton").setAttribute("aria-expanded", "false");
   scrollTo(0, 0);
   render();
+  if (page === "games") fetchInto("games", loadId); // always what players are getting now
+  if (page === "replays") fetchInto("games/ghosts", loadId);
 });
 
 let resizing, lastWidth = innerWidth;
@@ -700,6 +803,9 @@ async function showAccount() {
   $("initial").textContent = name.charAt(0).toUpperCase();
 }
 
+</script>
+<script src="admin-games.js"></script>
+<script>
 load();
 showAccount();
 </script>

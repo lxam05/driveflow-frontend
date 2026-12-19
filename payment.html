@@ -537,6 +537,9 @@ function gtag_report_conversion(url, transactionId) {
     .package-btn.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
     .package-name { font-size: 15px; font-weight: 600; }
     .package-price { font-size: 28px; font-weight: 800; }
+    .package-price.struck { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+    .package-new { margin-top: -4px; font-size: 17px; font-weight: 700; color: var(--accent-green, #16a34a); }
+    .package-new[hidden] { display: none; }
     .package-detail { font-size: 13px; }
     .package-detail s { color: var(--text-muted); }
     .ribbon { position: absolute; top: -2px; right: 14px; width: 54px; padding: 8px 4px 16px; background: var(--accent); color: var(--text-main); font-size: 12px; font-weight: 800; line-height: 1.25; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
@@ -605,12 +608,14 @@ function gtag_report_conversion(url, transactionId) {
                             <button type="button" id="singlePackageBtn" class="package-btn active" aria-pressed="true" onclick="selectPackage('single')">
                                 <span class="package-name">Single Centre</span>
                                 <span class="package-price">€11.99</span>
+                                <span class="package-new" hidden></span>
                                 <span class="package-detail">1 test centre</span>
                             </button>
                             <button type="button" id="bundlePackageBtn" class="package-btn" aria-pressed="false" onclick="selectPackage('bundle')">
                                 <span class="ribbon">SAVE<br>47%</span>
                                 <span class="package-name">Bundle Deal</span>
                                 <span class="package-price">€18.99</span>
+                                <span class="package-new" hidden></span>
                                 <span class="package-detail">3 test centres · <s>€35.97</s></span>
                             </button>
                         </div>
@@ -793,6 +798,7 @@ function gtag_report_conversion(url, transactionId) {
         renderPicker();
 
         // Hide discount messages when switching packages
+        showCardPrice(0, false);
         document.getElementById('discountMessage').style.display = 'none';
         document.getElementById('codeDiscountMessage').style.display = 'none';
         document.getElementById('discountCodeMessage').style.display = 'none';
@@ -1138,11 +1144,28 @@ function gtag_report_conversion(url, transactionId) {
         await validateDiscountCode(code);
     }
 
+    // On the chosen package card, cross out the usual price and show the discounted one under it
+    function showCardPrice(priceInCents, hasDiscount, originalPriceInCents) {
+        const usual = { single: 1199, bundle: 1899 };
+        ['single', 'bundle'].forEach((type) => {
+            const card = document.getElementById(`${type}PackageBtn`);
+            const priceEl = card.querySelector('.package-price');
+            const newEl = card.querySelector('.package-new');
+            const original = type === currentPackage && originalPriceInCents ? originalPriceInCents : usual[type];
+            priceEl.textContent = `€${(original / 100).toFixed(2)}`;
+            const discounted = type === currentPackage && hasDiscount && priceInCents < original;
+            priceEl.classList.toggle('struck', discounted);
+            newEl.hidden = !discounted;
+            newEl.textContent = discounted ? `€${(priceInCents / 100).toFixed(2)}` : '';
+        });
+    }
+
     // Update price display (the pay button carries the price)
     function updatePriceDisplay(priceInCents, hasDiscount, originalPriceInCents = null, discountSource = null) {
         const price = (priceInCents / 100).toFixed(2);
         const bundle = currentPackage === 'bundle';
         document.getElementById('unlockBtn').textContent = `Unlock ${bundle ? 'Bundle' : 'Routes'} (€${price})`;
+        showCardPrice(priceInCents, hasDiscount, originalPriceInCents);
 
         const returning = !bundle && hasDiscount && discountSource === 'returning';
         document.getElementById('discountMessage').style.display = returning ? 'block' : 'none';

@@ -1019,8 +1019,8 @@
             "Beginning of central reserve or obstruction.",
             "Beware of vehicle with a wide load."
         ],
-        "correct_answer": "Beginning of central reserve or obstruction.",
-        "explanation": "Explantion:This roadworks warning sign tells you that traffic previously separated by the central reserve or an obstruction will revert to two-way traffic.",
+        "correct_answer": "Dual carriageway ends ahead.",
+        "explanation": "Explantion:This orange roadworks sign warns that the dual carriageway ends ahead. The central reserve or barrier separating the two directions finishes and you will be driving in two-way traffic, so keep left.",
         "category": "Control of Vehicle",
         "next_question": "71",
         "url": "http://theory-tester.com/questions/70"
@@ -5806,23 +5806,8 @@
         "correct_answer": "Proceed straight ahead or turn left.",
         "explanation": "Explantion:As you approach a junction where you want to turn right, you should read the road ahead and take up the correct position for turning in good time.",
         "category": "Managing Risk",
-        "next_question": "395",
-        "url": "http://theory-tester.com/questions/394"
-    },
-    {
-        "id": 395,
-        "question": "What should the driver do when there is a sharp dip in the road ahead?",
-        "options": [
-            "Move to the centre of the road in order to avoid any vehicles that might be parked on the left.",
-            "Increase speed and make progress through the dip.",
-            "Pull in, stop and switch on hazard warning lights.",
-            "Reduce speed, keep to the left and be alert for hazards ahead."
-        ],
-        "correct_answer": "Reduce speed, keep to the left and be alert for hazards ahead.",
-        "explanation": "Explantion:As you approach a sharp dip in the road, you should be aware that there might be hidden dangers ahead. For example, there might be pedestrians, cyclists or other approaching traffic, or the road could be flooded in the dip. You should always read the road ahead and be prepared to react to changing traffic situations – you might need to reduce your speed and drive with extra care.",
-        "category": "Managing Risk",
         "next_question": "396",
-        "url": "http://theory-tester.com/questions/395"
+        "url": "http://theory-tester.com/questions/394"
     },
     {
         "id": 396,

@@ -302,6 +302,8 @@
         }
     }
 </style>
+<meta name="apple-itunes-app" content="app-id=6797528209">
+<meta property="og:image" content="https://www.driveflow.ie/images/driveflow-phones.jpg">
 </head>
 <body>
 <script src="/site-header.js?v=2"></script>
@@ -386,6 +388,17 @@
         }
     }
 
+    // Sign 79 was a duplicate of 75, so it is left out of the quiz
+    const REMOVED_SIGNS = new Set([69, 79]);
+    // 65 means the same as 60 (broken centre line), so never offer them together
+    const SAME_PICTURE = { 65: 60 };
+    // Key used to stop two options with the same name or picture appearing together
+    function signKey(signNumber) {
+        const n = SAME_PICTURE[signNumber] || signNumber;
+        const name = allSignNames[n <= 68 ? n - 1 : n - 2] || String(n);
+        return name.toLowerCase().replace(/\.$/, '').trim();
+    }
+
     // Get image path for a sign number (handles missing sign 69)
     function getSignImagePath(signNumber) {
         const basePath = `All signs test day/${signNumber}`;
@@ -434,7 +447,7 @@
         // So valid signs are 1-68 and 70-141 (141 total signs, but 69 is missing)
         const validSignNumbers = [];
         for (let i = 1; i <= 141; i++) {
-            if (i !== 69) { // Skip sign 69
+            if (!REMOVED_SIGNS.has(i)) { // Skip missing 69 and removed 79
                 validSignNumbers.push(i);
             }
         }
@@ -507,11 +520,14 @@
         const wrongSignNumbers = [];
         const usedNumbers = new Set([currentSignNumber]);
         
+        const usedNames = new Set([signKey(currentSignNumber)]);
         while (wrongSignNumbers.length < 3) {
             const randomNum = validSignNumbers[Math.floor(Math.random() * validSignNumbers.length)];
-            if (!usedNumbers.has(randomNum)) {
+            // Skip signs whose name (or picture) matches an option already shown
+            if (!usedNumbers.has(randomNum) && !usedNames.has(signKey(randomNum))) {
                 wrongSignNumbers.push(randomNum);
                 usedNumbers.add(randomNum);
+                usedNames.add(signKey(randomNum));
             }
         }
         
@@ -715,15 +731,17 @@
             // Generate wrong options (they'll be different but that's okay)
             const validSignNumbers = [];
             for (let i = 1; i <= 141; i++) {
-                if (i !== 69) validSignNumbers.push(i);
+                if (!REMOVED_SIGNS.has(i)) validSignNumbers.push(i);
             }
             const wrongSignNumbers = [];
             const usedNumbers = new Set([currentSignNumber]);
+            const usedNames = new Set([signKey(currentSignNumber)]);
             while (wrongSignNumbers.length < 3) {
                 const randomNum = validSignNumbers[Math.floor(Math.random() * validSignNumbers.length)];
-                if (!usedNumbers.has(randomNum)) {
+                if (!usedNumbers.has(randomNum) && !usedNames.has(signKey(randomNum))) {
                     wrongSignNumbers.push(randomNum);
                     usedNumbers.add(randomNum);
+                    usedNames.add(signKey(randomNum));
                 }
             }
             

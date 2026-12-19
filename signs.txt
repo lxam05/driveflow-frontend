@@ -16,12 +16,12 @@
 16. Max Speed 50km/h
 17. Max Gross Weight 7.5T
 18. Max Vehicle Length (10.5m)
-19. Max Vehicle Width 2.5m
+19. Max Vehicle Width 2.15m
 20. No Overtaking For 3-Axle Vehicles
 21. No Ridden or Accompanied Horses
 22. No Bicycles
 23. Cul-de-sac
-24. Entry To Motorway
+24. Motorway Junction Ahead (Exit In 1km)
 25. 300m To Next Exit
 26. Motorway Ends 500m Ahead
 27. End Of Motorway
@@ -30,17 +30,17 @@
 30. Hospital 100m Ahead
 31. Roadworks Ahead
 32. End Of Roadworks
-33. Two-Way Traffic
+33. Two-Way Traffic (Roadworks)
 34. One-Lane Crossover (Out)
 35. One-Lane Crossover (Back)
-36. Start Of Central Reserve/Obstruction
+36. Pass Either Side Of Obstruction (Roadworks)
 37. Start Of Central Reserve/Obstruction
-38. Road Narrows From Left
-39. Road Narrows From Right
-40. Road Narrows On Both Sides
+38. Road Narrows From Left (Roadworks)
+39. Road Narrows From Right (Roadworks)
+40. Road Narrows On Both Sides (Roadworks)
 41. Uneven Surface
 42. Loose Chippings
-43. Nearside Lane (Of Two) Closed
+43. Offside Lane (Of Two) Closed
 44. Flagman Ahead
 45. Temporary Traffic Signals Ahead
 46. Two Offside Lanes (Of Four) Closed
@@ -62,7 +62,7 @@
 62. No Entry
 63. Traffic must not enter unless they can clear the box junction without stopping, or when turning right.
 64. Continuous white lines ahead.
-65. Obey the line on your side
+65. Broken White Centre Line (Cross Only To Overtake When Safe)
 66. Parking Prohibited
 67. Parking Prohibited At Times Displayed
 68. Zebra Crossing
@@ -88,8 +88,8 @@
 89. Sharp Rise Ahead
 90. Sharp Dip Ahead
 91. Series Of Bumps Or Hollows Ahead
-92. Steep Ascent Ahead
-93. Steep Descent Ahead
+92. Steep Descent Ahead
+93. Steep Ascent Ahead
 94. Danger Of Falling Rocks
 95. Low Flying Aircraft
 96. Slippery Road Ahead

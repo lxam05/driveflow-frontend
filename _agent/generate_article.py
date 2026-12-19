@@ -397,6 +397,13 @@ def replace_tracking_with_consent_banner(html: str) -> str:
     return head + sep + rest
 
 
+def ensure_app_banner(html: str) -> str:
+    """Safari on iPhone offers the DriveFlow app from this tag."""
+    if "apple-itunes-app" in html:
+        return html
+    return html.replace("</head>", '<meta name="apple-itunes-app" content="app-id=6797528209">\n</head>', 1)
+
+
 def ensure_seo_tags(html: str, published_url: str, topic: str) -> str:
     """Ensure guides have the same indexing tags as route pages (deterministic post-process)."""
     canonical = f"{SITE_ORIGIN}{published_url}"
@@ -479,6 +486,7 @@ def ensure_seo_tags(html: str, published_url: str, topic: str) -> str:
             html = _insert_after_head_open(html, block)
 
     html = replace_tracking_with_consent_banner(html)
+    html = ensure_app_banner(html)
 
     json_ld = build_article_json_ld(headline, description, canonical, published_url)
     if '"@type": "Article"' not in html and '"@type":"Article"' not in html:

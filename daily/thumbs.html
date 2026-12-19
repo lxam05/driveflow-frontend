@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Level pictures</title>
+  <style>body { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; background: #222; } img { width: 400px; }</style>
+</head>
+<body>
+  <!-- Draws the picture of every level used by the archive, Practice and the admin Games page.
+       After adding or changing a level, open this page and save each picture as img/<id>.jpg. -->
+  <script type="module">
+    import * as THREE from './vendor/three.module.min.js';
+    import { makeKit } from './js/engine/kit.js';
+    import { Round } from './js/engine/round.js';
+    import { seededRng } from './js/engine/math.js';
+    import { NAMES } from './js/catalogue.js';
+    import { createView } from './js/engine/view.js';
+    import { createSeeThrough } from './js/engine/seethrough.js';
+
+    const W = 640, H = 400;
+    const mount = document.createElement('div');
+    mount.style.cssText = `position:fixed;left:-9999px;top:0;width:${W}px;height:${H}px`;
+    document.body.append(mount);
+
+    // a flat ribbon with an arrowhead along the drive, drawn over everything so it reads at thumbnail size
+    function ribbon(scene, points, width) {
+      const mat = (color) => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, depthTest: false, transparent: true });
+      const strip = (w, color, order, tip) => {
+        const pos = [];
+        for (let i = 1; i < points.length; i++) {
+          const [x0, z0] = points[i - 1], [x1, z1] = points[i];
+          const len = Math.hypot(x1 - x0, z1 - z0) || 1, nx = ((z1 - z0) / len) * w / 2, nz = (-(x1 - x0) / len) * w / 2;
+          pos.push(x0 + nx, 0, z0 + nz, x0 - nx, 0, z0 - nz, x1 + nx, 0, z1 + nz, x1 + nx, 0, z1 + nz, x0 - nx, 0, z0 - nz, x1 - nx, 0, z1 - nz);
+          for (let k = 0; k < 10; k++) { // round joints
+            const a = (k / 10) * Math.PI * 2, b = ((k + 1) / 10) * Math.PI * 2;
+            pos.push(x1, 0, z1, x1 + Math.cos(a) * w / 2, 0, z1 + Math.sin(a) * w / 2, x1 + Math.cos(b) * w / 2, 0, z1 + Math.sin(b) * w / 2);
+          }
+        }
+        const end = points.at(-1), back = points.findLast((p) => Math.hypot(p[0] - end[0], p[1] - end[1]) > 1) ?? points[0];
+        const len = Math.hypot(end[0] - back[0], end[1] - back[1]) || 1, fx = (end[0] - back[0]) / len, fz = (end[1] - back[1]) / len;
+        pos.push(end[0] + fx * tip, 0, end[1] + fz * tip, end[0] + fz * tip * 0.75, 0, end[1] - fx * tip * 0.75, end[0] - fz * tip * 0.75, 0, end[1] + fx * tip * 0.75);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        const mesh = new THREE.Mesh(geo, mat(color));
+        mesh.position.y = 0.2;
+        mesh.renderOrder = order;
+        scene.add(mesh);
+      };
+      strip(width * 1.7, 0xffffff, 10, width * 3.4);
+      strip(width, 0xff4a22, 11, width * 2.6);
+    }
+
+    // at: what the camera looks at, from: how far, pitch: 0 level .. 1.57 straight down, turn: swing round from the game's angle
+    const SHOTS = {
+      airton: { sign: 'lights', back: 30 }, dunlaoghaire: { sign: 'stop' }, wilton: { sign: 'right' }, finglas: { sign: 'left' },
+      naas: { sign: 'roundabout' }, navan: { sign: 'lightsRight' },
+      dundalk: { sign: 'right' }, raheny: { sign: 'yield' }, waterford: { sign: 'roundabout', at: [-9, 8], pitch: 1.0, from: 82 }, mulhuddart: { sign: 'lightsRight' }, mallow: { sign: 'yield' },
+      wexford: { sign: 'stop' }, woodview: { sign: 'roundabout' }, castlemungret: { sign: 'left' }, clybaun: { sign: 'roundabout', at: [-7, 9], pitch: 1.0, from: 86 }, gorey: { sign: 'roundabout' }, hillstart: { sign: 'hill', pitch: 0.24, from: 22, solid: true, back: 0 }, junction: { sign: 'yield' },
+      roundabout: { sign: 'roundabout', at: [0, 2], pitch: 1.05, from: 46, solid: true }, reverse: { sign: 'reverse' }, turnabout: { sign: 'turnabout' },
+    };
+    const only = new URLSearchParams(location.search).get('only');
+    const tweak = JSON.parse(new URLSearchParams(location.search).get('shot') || '{}');
+
+    // the big road sign in the corner: the quickest way to tell one game from another
+    function sign(g, kind) {
+      const S = 124, x = 18, y = 18, cx = x + S / 2, cy = y + S / 2;
+      g.save();
+      g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 16; g.shadowOffsetY = 5;
+      g.lineCap = g.lineJoin = 'round';
+      const poly = (points, fill) => { g.beginPath(); points.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.closePath(); g.fillStyle = fill; g.fill(); };
+      const circle = (a, b, r, fill) => { g.beginPath(); g.arc(a, b, r, 0, 7); g.fillStyle = fill; g.fill(); };
+      const flat = () => { g.shadowColor = 'transparent'; };
+      const path = (points, w = 14, color = '#fff') => { g.beginPath(); points.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.lineWidth = w; g.strokeStyle = color; g.stroke(); };
+      const head = (a, b, angle, color = '#fff') => poly([[a + Math.cos(angle) * 20, b + Math.sin(angle) * 20], [a + Math.cos(angle + 2.3) * 20, b + Math.sin(angle + 2.3) * 20], [a + Math.cos(angle - 2.3) * 20, b + Math.sin(angle - 2.3) * 20]], color);
+      const blue = () => { circle(cx, cy, S / 2, '#fff'); flat(); circle(cx, cy, S / 2 - 6, '#1d5fb4'); };
+      if (kind === 'stop') {
+        const oct = (r) => Array.from({ length: 8 }, (_, i) => [cx + Math.cos((i + 0.5) * Math.PI / 4) * r, cy + Math.sin((i + 0.5) * Math.PI / 4) * r]);
+        poly(oct(66), '#fff'); flat(); poly(oct(58), '#cc2b22');
+        g.fillStyle = '#fff'; g.font = '900 40px -apple-system, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('STOP', cx, cy + 2);
+      } else if (kind === 'yield') {
+        poly([[x, y + 8], [x + S, y + 8], [cx, y + S]], '#cc2b22'); flat(); poly([[x + 24, y + 22], [x + S - 24, y + 22], [cx, y + S - 26]], '#fff');
+      } else if (kind === 'lights' || kind === 'lightsRight') {
+        g.beginPath(); g.roundRect(x + 30, y, 64, S + 26, 18); g.fillStyle = '#15181c'; g.fill(); flat();
+        circle(cx, y + 31, 21, '#ff3b2a'); circle(cx, y + 75, 21, '#ffb020'); circle(cx, y + 119, 21, '#37e87a');
+        if (kind === 'lightsRight') { path([[cx - 12, y + 119], [cx + 8, y + 119]], 6, '#0c3a1c'); head(cx + 4, y + 119, 0, '#0c3a1c'); }
+      } else if (kind === 'hill') {
+        poly([[cx, y], [x + S, cy], [cx, y + S], [x, cy]], '#f4c130'); flat();
+        poly([[x + 24, cy + 24], [x + S - 24, cy + 24], [x + S - 24, cy - 20]], '#15181c');
+      } else {
+        blue();
+        if (kind === 'right') { path([[cx - 22, cy + 36], [cx - 22, cy - 12], [cx + 16, cy - 12]]); head(cx + 20, cy - 12, 0); }
+        if (kind === 'left') { path([[cx + 22, cy + 36], [cx + 22, cy - 12], [cx - 16, cy - 12]]); head(cx - 20, cy - 12, Math.PI); }
+        if (kind === 'roundabout') {
+          for (let i = 0; i < 3; i++) {
+            const a = (i / 3) * Math.PI * 2;
+            g.beginPath(); g.arc(cx, cy, 32, a, a + 1.35); g.lineWidth = 13; g.strokeStyle = '#fff'; g.stroke();
+            head(cx + Math.cos(a) * 32, cy + Math.sin(a) * 32, a - Math.PI / 2);
+          }
+        }
+        if (kind === 'reverse') { g.fillStyle = '#fff'; g.font = '900 70px -apple-system, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('R', cx, cy + 4); }
+        if (kind === 'turnabout') { path([[cx - 24, cy + 34], [cx - 24, cy - 8]]); g.beginPath(); g.arc(cx, cy - 8, 24, Math.PI, 0); g.stroke(); path([[cx + 24, cy - 8], [cx + 24, cy + 12]]); head(cx + 24, cy + 16, Math.PI / 2); }
+      }
+      g.restore();
+    }
+
+    for (const id of Object.keys(NAMES).filter((k) => !only || only.split(',').includes(k))) {
+      const shot = { ...SHOTS[id], ...tweak };
+      const level = (await import(`./js/levels/${id}.js`)).default;
+      const view = createView(THREE, mount); // the game's own renderer and light, so the picture looks like the game
+      const { scene, renderer } = view;
+      scene.fog = null;
+      const kit = makeKit(THREE);
+      const world = new THREE.Group();
+      scene.add(world);
+      const round = new Round(level, { THREE, kit: { ...kit, guide: () => new THREE.Group() }, scene: world, rng: seededRng(shot.seed ?? `thumb:${id}`) });
+      const car = kit.car({ color: 0x2457d6, lPlates: true });
+      scene.add(car);
+      for (let t = 0; t < 2; t += 1 / 60) { round.elapsed += 1 / 60; round.instance.update?.(1 / 60); }
+      kit.syncCar(car, round.car, 0);
+      car.scale.setScalar(1.6);
+
+      let path = typeof round.instance.path === 'function' ? round.instance.path() : round.instance.path;
+      path = path?.length > 1 ? path : [[round.car.x, round.car.z], [round.car.x + Math.sin(round.car.h) * 12, round.car.z + Math.cos(round.car.h) * 12]];
+      const spot = round.car;
+      // look at the sharpest bend, with the blue car a few metres short of it
+      const along = [path[0]];
+      for (const p of path.slice(1)) {
+        const q = along.at(-1), d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+        for (let i = 1; i <= Math.ceil(d / 0.5); i++) along.push([q[0] + ((p[0] - q[0]) * i) / Math.ceil(d / 0.5), q[1] + ((p[1] - q[1]) * i) / Math.ceil(d / 0.5)]);
+      }
+      const headingAt = (a, b) => Math.atan2(along[b][0] - along[a][0], along[b][1] - along[a][1]);
+      let bend = 0, sharpest = 0;
+      for (let i = 8; i < along.length - 8; i++) {
+        const turn = Math.abs(Math.atan2(Math.sin(headingAt(i, i + 8) - headingAt(i - 8, i)), Math.cos(headingAt(i, i + 8) - headingAt(i - 8, i))));
+        if (turn > sharpest) { sharpest = turn; bend = i; }
+      }
+      if (sharpest < 0.3) bend = Math.floor(along.length / 2);
+      const stand = Math.max(0, bend - (shot.back ?? 20));
+      const ahead = Math.min(along.length - 1, stand + 4);
+      const pose = { x: along[stand][0], z: along[stand][1], h: headingAt(stand, ahead), v: 0 };
+      kit.syncCar(car, pose, 0);
+      const at = shot.at ?? (shot.solid ? [pose.x, pose.z - 3] : along[bend]);
+      ribbon(scene, path, shot.width ?? 0.75);
+
+      const yaw = (round.instance.camera?.yaw ?? Math.PI) + (shot.turn ?? 0), pitch = shot.pitch ?? 0.78, dist = shot.from ?? 36;
+      view.setCamera({ mode: 'angled', yaw, pitch, dist, ahead: 0 });
+      view.update(pose, 0.016, { x: at[0], z: at[1] }); // places the sun and its shadows
+      const camera = view.camera;
+      camera.fov = 36;
+      camera.updateProjectionMatrix();
+      camera.position.set(at[0] - Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, at[1] - Math.cos(yaw) * Math.cos(pitch) * dist);
+      camera.lookAt(at[0], 0, at[1]);
+      if (!shot.solid) createSeeThrough(THREE).update(world, camera, [{ x: at[0], z: at[1], h: spot.h }, pose]);
+      renderer.render(scene, camera);
+      // the car is drawn once more on top, so the route ribbon does not paint over it
+      renderer.autoClear = false;
+      renderer.clearDepth();
+      const top = new THREE.Scene();
+      top.add(new THREE.HemisphereLight(0xcfe2f8, 0xa89f86, 1.75), new THREE.DirectionalLight(0xffe2b4, 2.3).translateX(-25).translateY(45).translateZ(-16), car);
+      renderer.render(top, camera);
+      renderer.autoClear = true;
+      const out = document.createElement('canvas');
+      out.width = W; out.height = H;
+      const g = out.getContext('2d');
+      g.drawImage(renderer.domElement, 0, 0, W, H);
+      sign(g, shot.sign);
+      view.dispose();
+      const img = new Image();
+      img.alt = img.title = id;
+      img.dataset.route = JSON.stringify({ car: [spot.x, spot.z, spot.h], path: path.filter((_, i) => i % Math.ceil(path.length / 8) === 0).map((p) => p.map(Math.round)) });
+      img.src = out.toDataURL('image/jpeg', 0.86);
+      // /thumbs.html?save=8765 sends each picture to a small local receiver instead of saving by hand
+      const save = new URLSearchParams(location.search).get('save');
+      if (save) await fetch(`http://127.0.0.1:${Number(save)}/${id}`, { method: 'POST', body: img.src });
+      document.body.append(img);
+    }
+    document.title = 'done';
+  </script>
+</body>
+</html>

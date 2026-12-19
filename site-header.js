@@ -53,7 +53,6 @@
     .who span { font-size: 0.8rem; color: #6b6b68; }
     .menu a { display: flex; align-items: center; height: 2.5rem; padding: 0 0.85rem; border-radius: 999px; font-size: 0.92rem; font-weight: 500; }
     .menu a:hover { background: #f0f0ed; color: #1a1a1a; }
-    .menu .narrow { display: none; }
     @media (prefers-reduced-motion: reduce) { .menu { animation: none; } }
     @media (max-width: 640px) {
       .space { padding: 0.75rem 0.5rem; }
@@ -61,10 +60,15 @@
       .logo { font-size: 1.05rem; }
       nav { gap: 0.75rem; font-size: 0.8rem; }
       .pill { padding: 0 0.9rem; }
-      .signed-in .extra { display: none; } /* moves into the menu */
-      .menu .narrow { display: flex; }
       summary { height: 2rem; padding: 0 0.75rem; font-size: 0.8rem; }
       .name { max-width: 7rem; }
+    }
+    @media (max-width: 420px) {
+      .bar { gap: 0.35rem; }
+      .logo { font-size: 0.98rem; }
+      .logo img { width: 26px; height: 26px; }
+      nav { gap: 0.55rem; font-size: 0.75rem; white-space: nowrap; }
+      .pill { padding: 0 0.7rem; }
     }
     @media print { :host { display: none; } }
   `;
@@ -73,7 +77,7 @@
     <div class="space"><header class="bar">
       <a href="/index.html" class="logo"><img src="/favicon.png" alt="" width="32" height="32">Driveflow</a>
       <nav>
-        <a href="/index.html#help-others" class="extra" data-action="help">Help Others</a>
+        <a href="/daily/">Daily game</a>
         <a href="/login.html" class="pill" id="login">Log in</a>
         <details id="userMenu" hidden>
           <summary aria-label="Account menu"><span class="name" id="userName">Account</span></summary>
@@ -81,7 +85,6 @@
             <div class="who"><strong id="whoName">User</strong><span id="whoEmail"></span></div>
             <a href="/dashboard.html" id="dashboardLink">Dashboard</a>
             <a href="/routes.html">Test routes</a>
-            <a href="/index.html#help-others" class="narrow" data-action="help">Help Others</a>
             <a href="/contact.html" data-action="contact">Contact</a>
             <a href="#" id="logout">Log out</a>
           </div>
@@ -108,7 +111,7 @@
     wireMenu(root) {
       var host = this;
       var menu = root.getElementById('userMenu');
-      // A page can handle "contact" and "help" itself (the home page opens a pop-up) with preventDefault()
+      // A page can handle "contact" itself (the home page opens a pop-up) with preventDefault()
       root.addEventListener('click', function (e) {
         var link = e.target.closest('a');
         if (!link) return;

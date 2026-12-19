@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="robots" content="noindex">
+  <title>Level tester</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <!-- Try one level without it counting (admin "Try it"): dev.html?level=reverse&seed=anything -->
+  <script type="module">
+    import { playRound } from './js/engine/game.js';
+    const q = new URLSearchParams(location.search);
+    const id = (q.get('level') || 'reverse').replace(/[^a-z]/g, '');
+    const level = (await import(`./js/levels/${id}.js`)).default;
+    await playRound({ mount: document.body, level, seed: q.get('seed') || 'dev' });
+    // Done or Back: return to where "Try it" is, the admin Games page
+    location.replace('../admin.html#games');
+  </script>
+</body>
+</html>
