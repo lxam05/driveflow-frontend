@@ -9,6 +9,8 @@ import { seededRng } from './math.js';
 import { createSound } from './sound.js';
 
 const STEP = 1 / 60;
+// Phone layout (upright, or a phone turned sideways). Must match the media query in css/game.css.
+export const PHONE = '(max-width: 600px), (max-height: 520px) and (pointer: coarse)';
 export const formatTime = (ms) => {
   const s = ms / 1000, m = Math.floor(s / 60);
   return m ? `${m}:${(s % 60).toFixed(1).padStart(4, '0')}` : `${s.toFixed(1)}s`;
@@ -33,11 +35,15 @@ export function playRound({ mount, level, seed, number = 1, total = 1, label = '
           <div class="title"><strong>${esc(level.name)}</strong><small>${total > 1 ? `Round ${number} of ${total}` : esc(label)}</small></div>
         </div>
         <div class="hud-right">
+          <button type="button" class="pill more" tabindex="-1" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="menu">
           <button type="button" class="pill sound" tabindex="-1" aria-label="Sound" aria-pressed="true" title="Sound (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
           <button type="button" class="pill cam" tabindex="-1">Camera <kbd>V</kbd></button>
           <button type="button" class="pill restart" tabindex="-1">Restart <kbd>R</kbd></button>
+          <button type="button" class="pill leave" tabindex="-1">Back</button>
+          </div>
         </div>
-        <div class="chips"><div class="chip time"><b class="clock">0.0s</b><small>time</small></div><div class="chip g2"><b class="grade2">0/${GRADE2_FAIL}</b><small>grade 2</small></div><div class="chip g3"><b class="grade3">0</b><small>grade 3</small></div></div>
+        <div class="chips"><div class="chip time"><b class="clock">0.0s</b><small>time</small></div><div class="faults"><div class="chip g2"><b class="grade2">0/${GRADE2_FAIL}</b><small>grade 2</small></div><div class="chip g3"><b class="grade3">0</b><small>grade 3</small></div></div></div>
       </header>
       <div class="instruction" role="status"></div>
       <div class="gauges"></div>
@@ -60,11 +66,13 @@ export function playRound({ mount, level, seed, number = 1, total = 1, label = '
     window.addEventListener('touchstart', onTouch, { passive: true });
     window.addEventListener('keydown', onAnyKey);
 
+    const phone = window.matchMedia(PHONE);
     const gauges = new Map();
     let lastToast = { text: '', at: 0 };
     const hud = {
       instruction(text) { rawInstruction = text; showInstruction(); },
       toast(text, grade) {
+        if (!grade && phone.matches) return; // a small screen only speaks up for a grade 2 or 3
         const now = performance.now();
         if (text === lastToast.text && now - lastToast.at < 4000) { lastToast.at = now; return; } // never spam
         lastToast = { text, at: now };
@@ -184,8 +192,16 @@ export function playRound({ mount, level, seed, number = 1, total = 1, label = '
     };
     window.addEventListener('keydown', onCardKey);
     q('.quit').onclick = () => quit(null);
+    q('.leave').onclick = () => quit(null);
     q('.cam').onclick = () => view.cycle();
-    q('.restart').onclick = () => restart();
+    q('.restart').onclick = () => { showMenu(false); restart(); };
+    // on a phone the buttons live in a drop-down; it closes on a tap anywhere else
+    const showMenu = (open) => {
+      q('.menu').classList.toggle('open', open);
+      q('.more').setAttribute('aria-expanded', String(open));
+    };
+    q('.more').onclick = () => showMenu(!q('.menu').classList.contains('open'));
+    stage.addEventListener('pointerdown', (e) => { if (!e.target.closest('.hud-right')) showMenu(false); });
 
     function showCard(html, buttons) {
       const overlay = q('.overlay');
