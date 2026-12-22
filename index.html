@@ -295,7 +295,7 @@
     }
 
     .hero-image-wrapper {
-      margin-top: 10vh;
+      margin-top: 4rem;
     }
 
     /* Today's game: a small card in the bottom right corner */
@@ -317,18 +317,32 @@
     @media (max-width: 480px) { .daily-card { left: 12px; right: 12px; bottom: 12px; width: auto; } }
     @media (prefers-reduced-motion: reduce) { .daily-card { animation: none; } }
 
-    /* Animated route map (hero-route.html) */
+    /* Autoplaying route map (hero-route.html), shown as a wide video card */
     .hero-frame {
-      max-width: 1100px;
-      margin: 0 auto;
+      --card: min(100vw - 40px, 1600px, max(480px, (100vh - 110px) * 1.85));   /* fits short screens too */
+      width: var(--card);
+      margin-left: calc(50% - var(--card) / 2);
+      aspect-ratio: 1.85;
+      border-radius: 28px;
+      overflow: hidden;
+      transform: translateZ(0);   /* keeps the corners rounded in Safari */
+      background: #e9e9e6;
     }
 
     .hero-frame iframe {
       display: block;
       width: 100%;
-      aspect-ratio: 2000 / 1200;
+      height: 100%;
       border: 0;
-      border-radius: 8px;
+    }
+
+    /* Upright tablets and phones: a taller card. The route stays whole between shapes 1.17 and 2 */
+    @media (orientation: portrait) {
+      .hero-frame { --card: calc(100vw - 40px); aspect-ratio: 1.4; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-frame { --card: calc(100vw - 16px); aspect-ratio: 1.2; border-radius: 16px; }
     }
 
     /* Practice */
@@ -875,7 +889,7 @@
       }
 
       .hero-image-wrapper {
-        margin-top: 12vh;
+        margin-top: 2.5rem;
       }
     }
 
@@ -1216,7 +1230,6 @@
     }
       @media (max-width: 700px) { body { background-image: none; } }
 </style>
-  <link rel="stylesheet" href="hero-grow.css"><!-- hero-grow test -->
 <meta name="apple-itunes-app" content="app-id=6797528209">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "DriveFlow Test Prep", "operatingSystem": "iOS", "applicationCategory": "EducationalApplication", "url": "https://apps.apple.com/app/driveflow-test-prep/id6797528209", "installUrl": "https://apps.apple.com/app/driveflow-test-prep/id6797528209", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Irish driving test routes, theory practice and road signs for learner drivers."}</script>
 <meta property="og:image" content="https://www.driveflow.ie/images/driveflow-phones.jpg">
@@ -1258,7 +1271,7 @@
       </div>
       <div class="hero-image-wrapper">
         <div class="hero-frame">
-          <iframe src="hero-route.html?embed" title="Animated Tallaght driving test route on a map" scrolling="no"></iframe>
+          <iframe src="hero-route.html?embed&v=3" title="Animated Tallaght driving test route on a map" scrolling="no"></iframe>
         </div>
       </div>
     </section>
@@ -1637,7 +1650,6 @@
     </div>
   </div>
 
-  <script src="hero-grow.js"></script><!-- hero-grow test -->
   <script>
     // Play the star animation when the top review is actually visible
     const heroReview = document.querySelector(".hero-review");

@@ -14,16 +14,17 @@
   button { border: 0; border-radius: 999px; background: #1a1a1a; color: #fff; padding: 10px 18px; font-weight: 600; cursor: pointer; }
   input[type="range"] { flex: 1; }
   .stage { position: relative; }
-  #loop { position: absolute; right: 12px; bottom: 12px; width: 28px; height: 28px; padding: 0; display: grid; place-items: center; background: #fff; color: #1a1a1a; box-shadow: 0 3px 10px rgba(0,0,0,0.35); }
-  #loop[hidden] { display: none; }
-  @media (max-width: 500px) { #loop { width: 22px; height: 22px; right: 6px; bottom: 6px; } #loop svg { width: 12px; height: 12px; } }
-  #loop:hover { transform: scale(1.12); }
-  #loop:not([hidden]) { animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
-  @keyframes pop { from { transform: scale(0); } }
+  #toggle { position: absolute; right: 20px; top: 20px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: rgba(232,232,237,0.85); color: #333; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+  #toggle:hover { background: #fff; }
+  #toggle svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: currentColor; }
+  #toggle .play, #toggle.paused .pause { display: none; }
+  #toggle.paused .play { display: block; }
+  @media (max-width: 500px) { #toggle { right: 10px; top: 10px; width: 32px; height: 32px; } #toggle svg { width: 14px; height: 14px; } }
   /* ?embed: just the map, for showing inside another page */
+  .embed, .embed body, .embed main, .embed .stage { height: 100%; }
   .embed body { padding: 0; background: transparent; }
   .embed main { max-width: none; }
-  .embed canvas { border-radius: 0; box-shadow: none; }
+  .embed canvas { height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
   .embed .controls { display: none; }
 </style>
 </head>
@@ -31,8 +32,9 @@
 <main>
   <div class="stage">
   <canvas id="map" width="2000" height="1200" role="img" aria-label="An arrow driving a Tallaght driving test route on a map"></canvas>
-  <button id="loop" type="button" hidden aria-label="Play the route again" title="Play again">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+  <button id="toggle" type="button" class="paused" aria-label="Play the route animation">
+    <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+    <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
   </button>
   </div>
   <div class="controls">
@@ -53,7 +55,7 @@ const SETTINGS = {
   startDelay: 0.3,        // pause before the arrow sets off
   arrowColor: "#4285f4",
   arrowSize: 1.45,
-  loop: false,
+  holdSeconds: 2,         // rest on the finished route before it starts again
   reverse: false,         // drive the route the other way round
 };
 
@@ -94,7 +96,7 @@ const STOPS = [
 const canvas = document.getElementById("map");
 const ctx = canvas.getContext("2d");
 const scrub = document.getElementById("scrub");
-const loopButton = document.getElementById("loop");
+const toggle = document.getElementById("toggle");
 const W = canvas.width, H = canvas.height;
 const VIEW = { x: 408.3, y: 148, scale: 1 / 0.9975 };
 const points = SETTINGS.reverse ? [...ROUTE].reverse() : ROUTE;
@@ -184,7 +186,10 @@ function drawStop({ x, y, side, name }) {
   ctx.fill();
   ctx.stroke();
 
-  ctx.font = "600 25px system-ui, -apple-system, sans-serif";
+  // bigger names when the map is shown small, so they stay readable on phones
+  const shown = Math.max(canvas.clientWidth / W, canvas.clientHeight / H) || 1;
+  const size = Math.min(32, Math.max(25, 8 / shown));
+  ctx.font = `600 ${size}px system-ui, -apple-system, sans-serif`;
   ctx.textAlign = side === "left" ? "right" : "left";
   ctx.textBaseline = "middle";
   ctx.lineWidth = 5;
@@ -193,7 +198,7 @@ function drawStop({ x, y, side, name }) {
   const lines = name.split("\n");
   lines.forEach((text, i) => {
     const tx = x + (side === "left" ? -18 : 18);
-    const ty = y + (i - (lines.length - 1) / 2) * 28;
+    const ty = y + (i - (lines.length - 1) / 2) * (size + 3);
     ctx.strokeText(text, tx, ty);
     ctx.fillText(text, tx, ty);
   });
@@ -222,26 +227,39 @@ function draw(progress, fade = 0) {
   }
   ctx.restore();
   scrub.value = progress * 1000;
-  loopButton.hidden = fade < 1;
 }
 
-function play() {
+// The drive plays on a loop, like a video. `time` is how far into one loop we are.
+const LOOP_SECONDS = SETTINGS.startDelay + SETTINGS.seconds + 0.5 + SETTINGS.holdSeconds;
+let time = 0, playing = false, visible = false;
+
+function render() {
+  const t = time - SETTINGS.startDelay;
+  draw(Math.min(1, Math.max(0, t / SETTINGS.seconds)), Math.min(1, Math.max(0, (t - SETTINGS.seconds) / 0.5)));
+}
+
+// Runs only while playing and on screen
+function run() {
   cancelAnimationFrame(frame);
-  let start;
-  function step(now) {
-    start ??= now;
-    const t = (now - start) / 1000 - SETTINGS.startDelay;
-    const progress = Math.min(1, Math.max(0, t / SETTINGS.seconds));
-    const fade = Math.min(1, Math.max(0, (t - SETTINGS.seconds) / 0.5));
-    draw(progress, fade);
-    if (fade < 1) frame = requestAnimationFrame(step);
-    else if (SETTINGS.loop) setTimeout(play, 2000);
-  }
-  frame = requestAnimationFrame(step);
+  if (!playing || !visible) return;
+  let last;
+  frame = requestAnimationFrame(function step(now) {
+    if (last !== undefined) time = (time + Math.min(0.1, (now - last) / 1000)) % LOOP_SECONDS;
+    last = now;
+    render();
+    frame = requestAnimationFrame(step);
+  });
+}
+
+function setPlaying(on) {
+  playing = on;
+  toggle.classList.toggle("paused", !on);
+  toggle.setAttribute("aria-label", on ? "Pause the route animation" : "Play the route animation");
+  run();
 }
 
 function showTrace() {
-  cancelAnimationFrame(frame);
+  toggle.hidden = true;
   ctx.drawImage(map, 0, 0, W, H);
   ctx.save();
   ctx.translate(VIEW.x * VIEW.scale, VIEW.y * VIEW.scale);
@@ -262,15 +280,22 @@ async function init() {
   map = await loadImage(SETTINGS.mapImage);
   stopTimes = STOPS.map(reachedAt);
   if (new URLSearchParams(location.search).has("trace")) return showTrace();
-  document.getElementById("replay").onclick = play;
-  scrub.oninput = () => { cancelAnimationFrame(frame); draw(scrub.value / 1000); };
-  loopButton.onclick = play;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return draw(1, 1);
-  draw(0);
-  // wait until the map is on screen, so the drive isn't missed further down a page
-  new IntersectionObserver(([entry], watcher) => {
-    if (entry.isIntersecting) { watcher.disconnect(); play(); }
-  }, { threshold: 0.5 }).observe(canvas);
+  document.getElementById("replay").onclick = () => { time = 0; setPlaying(true); };
+  scrub.oninput = () => { setPlaying(false); time = SETTINGS.startDelay + scrub.value / 1000 * SETTINGS.seconds; render(); };
+  toggle.onclick = () => {
+    if (!playing && time >= SETTINGS.startDelay + SETTINGS.seconds) time = 0;
+    setPlaying(!playing);
+  };
+  addEventListener("resize", () => render());   // redraw names at the right size, even when paused
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }, { threshold: 0.3 }).observe(canvas);
+  // no autoplay for people who ask for less motion: show the whole route until they press play
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    time = SETTINGS.startDelay + SETTINGS.seconds + 0.5;
+    render();
+  } else {
+    render();
+    setPlaying(true);
+  }
 }
 init();
 </script>
