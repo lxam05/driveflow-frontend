@@ -12,334 +12,7 @@
 <link rel="apple-touch-icon" href="https://www.driveflow.ie/favicon.png">
 <title>Hand Signals — DriveFlow | Learn Driving Test Hand Signals</title>
 
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
-    :root {
-        --bg-main: #fafafa;
-        --bg-main-pattern: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-        --bg-elevated: #f9f9f9;
-        --bg-card: #f9f9f9;
-        --bg-card-soft: #fafafa;
-        --bg-card-smaller: #f5f5f5;
-        --border-subtle: #eee;
-        --border-strong: #ddd;
-        --primary: #1a1a1a;
-        --primary-soft: rgba(26, 26, 26, 0.08);
-        --accent: #e6b800;
-        --accent-soft: rgba(230, 184, 0, 0.15);
-        --accent-orange: #f97316;
-        --accent-red: #ef4444;
-        --text-main: #1a1a1a;
-        --text-muted: #666;
-        --text-soft: #555;
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
-        --radius-lg: 22px;
-        --radius-xl: 26px;
-        --blur: 18px;
-        --button-bg: #1a1a1a;
-        --primary-blue: #1a1a1a;
-        --primary-blue-dark: #333;
-        --accent-purple: #e6b800;
-        --text-dark: #1a1a1a;
-        --text-light: #666;
-        --bg-glass: rgba(255, 255, 255, 0.95);
-        --shadow-lg: 0 2px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        color: var(--text-main);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-
-    .container {
-        max-width: 1400px;
-        margin: 16px auto 40px;
-        padding: 0 20px 40px;
-    }
-
-    .page-header {
-        position: relative;
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 40px;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .page-header h1 {
-        margin: 0 0 12px;
-        color: var(--text-main);
-        font-size: 32px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-
-    .page-header p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 16px;
-    }
-
-    .signal-card {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 32px;
-        margin-bottom: 32px;
-        transition: all 0.3s ease;
-    }
-
-    .signal-card:hover {
-        border-color: var(--border-strong);
-    }
-
-    .signal-card h2 {
-        margin: 0 0 8px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--text-main);
-        letter-spacing: -0.01em;
-    }
-
-    .signal-card .meaning {
-        margin: 0 0 24px;
-        color: var(--accent);
-        font-size: 18px;
-        font-weight: 600;
-        font-style: italic;
-    }
-
-    .signal-content {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 32px;
-        align-items: center;
-    }
-
-    .signal-image-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-    }
-
-    .signal-image {
-        width: 100%;
-        max-width: 350px;
-        height: auto;
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-card);
-        object-fit: contain;
-        background: var(--bg-card-smaller);
-        padding: 20px;
-    }
-
-    .signal-image-label {
-        color: var(--text-muted);
-        font-size: 14px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    .signal-instructions {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .instruction-item {
-        padding: 16px 20px;
-        background: var(--bg-card-smaller);
-        border-left: 3px solid var(--primary);
-        border-radius: 8px;
-        color: var(--text-main);
-        line-height: 1.7;
-    }
-
-    .instruction-item strong {
-        color: var(--primary);
-        display: block;
-        margin-bottom: 4px;
-    }
-
-    .cyclist-section {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 32px;
-        margin-bottom: 32px;
-    }
-
-    .cyclist-section h2 {
-        margin: 0 0 16px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--text-main);
-        letter-spacing: -0.01em;
-    }
-
-    .cyclist-section p {
-        margin: 0 0 20px;
-        color: var(--text-muted);
-        line-height: 1.7;
-    }
-
-    .cyclist-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .cyclist-list li {
-        padding: 12px 16px;
-        margin-bottom: 8px;
-        background: var(--bg-card-smaller);
-        border-left: 3px solid var(--accent);
-        border-radius: 8px;
-        color: var(--text-main);
-    }
-
-    .cyclist-list li strong {
-        color: var(--accent);
-    }
-
-    .tips-section {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 32px;
-        margin-bottom: 32px;
-    }
-
-    .tips-section h2 {
-        margin: 0 0 24px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--text-main);
-        letter-spacing: -0.01em;
-    }
-
-    .tips-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 20px;
-    }
-
-    .tip-card {
-        padding: 20px;
-        background: rgba(15, 23, 42, 0.4);
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--border-subtle);
-    }
-
-    .tip-card h3 {
-        margin: 0 0 12px;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--accent-orange);
-    }
-
-    .tip-card p {
-        margin: 0;
-        color: var(--text-muted);
-        line-height: 1.6;
-    }
-
-    .quick-tip-box {
-        background: var(--primary-soft);
-        border-left: 4px solid var(--primary);
-        padding: 20px;
-        border-radius: 8px;
-        margin-top: 24px;
-    }
-
-    .quick-tip-box h3 {
-        margin: 0 0 12px;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--primary);
-    }
-
-    .quick-tip-box ul {
-        margin: 0;
-        padding-left: 20px;
-        color: var(--text-main);
-        line-height: 1.8;
-    }
-
-    .quick-tip-box li {
-        margin-bottom: 8px;
-    }
-
-    .quick-tip-box li strong {
-        color: var(--accent);
-    }
-
-    .btn-back {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 10px 18px;
-        border-radius: 999px;
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 13px;
-        transition: all 0.18s ease-out;
-    }
-
-    .btn-back:hover {
-        transform: translateY(-1px);
-        background: #333;
-    }
-
-    @media (max-width: 1024px) {
-        .signal-content {
-            grid-template-columns: 1fr;
-        }
-
-        .signal-image-container {
-            order: -1;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .container {
-            margin-top: 16px;
-            padding: 0 16px 32px;
-        }
-
-        .signal-card,
-        .cyclist-section,
-        .tips-section {
-            padding: 24px;
-        }
-
-        .tips-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
+<link rel="stylesheet" href="theory.css?v=1">
 <meta name="apple-itunes-app" content="app-id=6797528209">
 <meta property="og:image" content="https://www.driveflow.ie/images/driveflow-phones.jpg">
 </head>
@@ -347,14 +20,14 @@
 <script src="/site-header.js?v=2"></script>
 <site-header></site-header>
 
-<div class="container">
-    <div class="page-header">
+<main class="wrap">
+    <div class="head">
         <h1>Hand Signals</h1>
         <p>Master the hand signals required for your driving test</p>
     </div>
 
     <!-- Driver Hand Signals Section -->
-    <div class="cyclist-section" style="margin-top: 40px;">
+    <div class="section-intro">
         <h2>Driver Hand Signals</h2>
         <p>Hand signals used by drivers in vehicles</p>
     </div>
@@ -462,18 +135,21 @@
     </div>
 
     <!-- How the Tester Checks You -->
-    <div class="tips-section">
+    <div class="block">
         <h2>6. How the Tester Checks You</h2>
         <div class="tips-grid">
-            <div class="tip-card">
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>
                 <h3>Describe the Signal</h3>
                 <p>They'll ask you to describe a signal ("Show me how you'd signal slowing down")</p>
             </div>
-            <div class="tip-card">
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V3.8a1.5 1.5 0 0 1 3 0V11M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7c-2.5 0-3.8-1-5-2.8L2.8 15a1.6 1.6 0 0 1 2.6-1.8L8 15"/></svg>
                 <h3>Physically Demonstrate</h3>
                 <p>They'll ask you to physically do them in the seat</p>
             </div>
-            <div class="tip-card">
+            <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
                 <h3>Key Point</h3>
                 <p>Do them confidently. Hesitation kills marks.</p>
             </div>
@@ -481,26 +157,27 @@
     </div>
 
     <!-- Quick Tip to Remember -->
-    <div class="signal-card">
-        <div class="quick-tip-box">
-            <h3>7. Quick Tip to Remember Them</h3>
-            <ul>
+    <div class="block">
+        <div>
+            <h2>7. Quick Tip to Remember Them</h2>
+            <ul class="lines">
                 <li><strong>Straight arm out = moving out or turning right.</strong></li>
                 <li><strong>Arm out, rotated anticlockwise = moving in or turning left.</strong></li>
                 <li><strong>Up-and-down = slowing.</strong></li>
                 <li><strong>Front-facing signals (straight on, left, right) are for a Garda or person directing traffic.</strong></li>
             </ul>
-            <p style="margin-top: 16px; color: var(--text-main); font-weight: 600;">
+            <p class="sorted">
                 If you can picture these four moves, you're sorted.
             </p>
         </div>
     </div>
 
-    <div style="text-align: center;">
-        <a href="drivingtest-theory.html" class="btn-back">← Back to Test Theory</a>
+    <div class="three">
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></svg><h3>Test routes</h3><p class="muted">The roads around your test centre.</p><a href="routes.html">Find your centre →</a></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h14v-4"/></svg><h3>Theory practice</h3><p class="muted">Practice questions and mock tests.</p><a href="theory-test.html">Start practicing →</a></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/></svg><h3>Daily game</h3><p class="muted">Junction of the day.</p><a href="daily/">Play today's →</a></div>
     </div>
-</div>
-
+    <a href="drivingtest-theory.html" class="back">← Back to Test Theory</a>
+</main>
 </body>
 </html>
-

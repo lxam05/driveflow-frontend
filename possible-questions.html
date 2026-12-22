@@ -12,342 +12,7 @@
 <link rel="apple-touch-icon" href="https://www.driveflow.ie/favicon.png">
 <title>Possible Questions — DriveFlow | Theory Test Question Bank</title>
 
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
-    :root {
-        --bg-main: #fafafa;
-        --bg-main-pattern: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-        --bg-elevated: #f9f9f9;
-        --bg-card: #f9f9f9;
-        --bg-card-soft: #fafafa;
-        --bg-card-smaller: #f5f5f5;
-        --border-subtle: #eee;
-        --border-strong: #ddd;
-        --primary: #1a1a1a;
-        --primary-soft: rgba(26, 26, 26, 0.08);
-        --accent: #e6b800;
-        --accent-soft: rgba(230, 184, 0, 0.15);
-        --accent-orange: #f97316;
-        --accent-red: #ef4444;
-        --text-main: #1a1a1a;
-        --text-muted: #666;
-        --text-soft: #555;
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
-        --radius-lg: 22px;
-        --radius-xl: 26px;
-        --blur: 18px;
-        --button-bg: #1a1a1a;
-        --primary-blue: #1a1a1a;
-        --primary-blue-dark: #333;
-        --accent-purple: #e6b800;
-        --text-dark: #1a1a1a;
-        --text-light: #666;
-        --bg-glass: rgba(255, 255, 255, 0.95);
-        --shadow-lg: 0 2px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        color: var(--text-main);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-
-    .container {
-        max-width: 1400px;
-        margin: 16px auto 40px;
-        padding: 0 20px 40px;
-        display: flex;
-        gap: 24px;
-    }
-
-    .page-header {
-        position: absolute;
-        top: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        text-align: center;
-        z-index: 10;
-    }
-
-    .page-header h1 {
-        margin: 0 0 8px;
-        color: var(--text-main);
-        font-size: 28px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-
-    .page-header p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 14px;
-    }
-
-    .sidebar {
-        width: 280px;
-        flex-shrink: 0;
-        position: sticky;
-        top: 120px;
-        height: calc(100vh - 140px);
-        display: flex;
-        flex-direction: column;
-    }
-
-    .sidebar-card {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-    }
-
-    .sidebar-card h2 {
-        margin: 0 0 20px;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--text-main);
-    }
-
-    .question-list {
-        flex: 1;
-        overflow-y: auto;
-        overflow-x: hidden;
-    }
-
-    .question-list-item {
-        padding: 12px 14px;
-        margin-bottom: 8px;
-        background: var(--bg-card-smaller);
-        border-radius: 8px;
-        border: 1px solid var(--border-subtle);
-        cursor: pointer;
-        transition: all 0.2s ease;
-        font-size: 13px;
-        color: var(--text-main);
-        line-height: 1.4;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .question-list-item:hover {
-        background: var(--bg-card);
-        border-color: var(--border-strong);
-    }
-
-    .question-list-item.active {
-        background: var(--primary-soft);
-        border-color: var(--primary);
-        color: var(--text-main);
-    }
-
-    .question-number {
-        font-weight: 700;
-        color: var(--primary);
-        min-width: 24px;
-        font-size: 12px;
-    }
-
-    .question-list-item.active .question-number {
-        color: var(--primary);
-    }
-
-    .main-content {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 600px;
-    }
-
-    .flashcard-container {
-        perspective: 1000px;
-        width: 100%;
-        max-width: 700px;
-        height: 500px;
-    }
-
-    .flashcard {
-        width: 100%;
-        height: 100%;
-        position: relative;
-        transform-style: preserve-3d;
-        transition: transform 0.6s;
-        cursor: pointer;
-    }
-
-    .flashcard.flipped {
-        transform: rotateY(180deg);
-    }
-
-    .flashcard-front,
-    .flashcard-back {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        backface-visibility: hidden;
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 48px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
-
-    .flashcard-back {
-        transform: rotateY(180deg);
-    }
-
-    .flashcard-content {
-        font-size: 20px;
-        line-height: 1.8;
-        color: var(--text-main);
-        font-weight: 500;
-    }
-
-    .flashcard-label {
-        position: absolute;
-        top: 20px;
-        left: 24px;
-        font-size: 12px;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        font-weight: 600;
-    }
-
-    .flashcard-number {
-        position: absolute;
-        top: 20px;
-        right: 24px;
-        font-size: 14px;
-        color: var(--text-muted);
-        font-weight: 600;
-    }
-
-    .flashcard-hint {
-        position: absolute;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 12px;
-        color: var(--text-muted);
-        font-style: italic;
-    }
-
-    .navigation-controls {
-        display: flex;
-        gap: 16px;
-        margin-top: 32px;
-        align-items: center;
-    }
-
-    .nav-btn {
-        padding: 12px 24px;
-        border-radius: 999px;
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        font-weight: 600;
-        font-size: 14px;
-        cursor: pointer;
-        transition: all 0.18s ease-out;
-    }
-
-    .nav-btn:hover:not(:disabled) {
-        transform: translateY(-1px);
-        background: #333;
-    }
-
-    .nav-btn:disabled {
-        opacity: 0.4;
-        cursor: not-allowed;
-    }
-
-    .btn-flip {
-        background: var(--primary-soft);
-        border: 1px solid var(--primary);
-        color: var(--primary);
-    }
-
-    .btn-flip:hover {
-        background: var(--primary-soft);
-        border-color: var(--primary);
-        color: var(--primary);
-    }
-
-    .btn-back {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 10px 18px;
-        border-radius: 999px;
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 13px;
-        transition: all 0.18s ease-out;
-    }
-
-    .btn-back:hover {
-        transform: translateY(-1px);
-        background: #333;
-    }
-
-    @media (max-width: 1024px) {
-        .container {
-            flex-direction: column;
-        }
-        
-        .sidebar {
-            width: 100%;
-            position: relative;
-            top: 0;
-            height: auto;
-            max-height: none;
-            order: 2;
-        }
-
-        .main-content {
-            order: 1;
-            width: 100%;
-        }
-
-        .flashcard-container {
-            height: 360px;
-        }
-
-        .sidebar-card {
-            height: auto;
-            padding: 20px;
-        }
-
-        .question-list {
-            max-height: 360px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="theory.css?v=1">
 <meta name="apple-itunes-app" content="app-id=6797528209">
 <meta property="og:image" content="https://www.driveflow.ie/images/driveflow-phones.jpg">
 </head>
@@ -355,22 +20,13 @@
 <script src="/site-header.js?v=2"></script>
 <site-header></site-header>
 
-<div class="page-header">
-    <h1>Possible Questions</h1>
-    <p>Practice with common theory test questions</p>
-</div>
-
-<div class="container">
-    <!-- Left Sidebar -->
-    <div class="sidebar">
-        <div class="sidebar-card">
-            <h2>Questions</h2>
-            <div class="question-list" id="questionList"></div>
-        </div>
+<main class="wrap">
+    <div class="head">
+        <h1>Possible Questions</h1>
+        <p>Practice with common theory test questions</p>
     </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
+    <div class="deck">
         <div class="flashcard-container">
             <div class="flashcard" id="flashcard">
                 <div class="flashcard-front">
@@ -388,17 +44,24 @@
             </div>
         </div>
 
-        <div class="navigation-controls">
-            <button class="nav-btn" id="prevBtn" onclick="previousCard()">← Previous</button>
-            <button class="nav-btn btn-flip" id="flipBtn" onclick="flipCard()">Flip Card</button>
-            <button class="nav-btn" id="nextBtn" onclick="nextCard()">Next →</button>
+        <div class="actions">
+            <button class="btn ghost" id="prevBtn" onclick="previousCard()">← Previous</button>
+            <button class="btn ghost" id="flipBtn" onclick="flipCard()">Flip Card</button>
+            <button class="btn" id="nextBtn" onclick="nextCard()">Next →</button>
         </div>
     </div>
-</div>
 
-<div style="text-align: center; margin-top: 40px;">
-    <a href="drivingtest-theory.html" class="btn-back">← Back to Test Theory</a>
-</div>
+    <div class="more" id="allQuestions">
+        <h2><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="questions-panel"><span>Questions</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div class="acc-panel" id="questions-panel"><div class="acc-clip"><div class="acc-answer"><div class="question-list" id="questionList"></div></div></div></div>
+    </div>
+    <div class="three">
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></svg><h3>Test routes</h3><p class="muted">The roads around your test centre.</p><a href="routes.html">Find your centre →</a></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h14v-4"/></svg><h3>Theory practice</h3><p class="muted">Practice questions and mock tests.</p><a href="theory-test.html">Start practicing →</a></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/></svg><h3>Daily game</h3><p class="muted">Junction of the day.</p><a href="daily/">Play today's →</a></div>
+    </div>
+    <a href="drivingtest-theory.html" class="back">← Back to Test Theory</a>
+</main>
 
 <script>
     let questions = [];
@@ -438,7 +101,8 @@
         list.innerHTML = '';
         
         questions.forEach((q, index) => {
-            const item = document.createElement('div');
+            const item = document.createElement('button');
+            item.type = 'button';
             item.className = 'question-list-item';
             if (index === currentIndex) {
                 item.classList.add('active');
@@ -471,14 +135,7 @@
         document.getElementById('prevBtn').disabled = currentIndex === 0;
         document.getElementById('nextBtn').disabled = currentIndex === questions.length - 1;
         
-        // Scroll active item into view on larger screens only
-        if (window.innerWidth > 1024) {
-            const activeItem = document.querySelector('.question-list-item.active');
-            if (activeItem) {
-                activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
-        }
-    }
 
     function flipCard() {
         const card = document.getElementById('flashcard');
@@ -510,16 +167,19 @@
     document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') previousCard();
         if (e.key === 'ArrowRight') nextCard();
-        if (e.key === ' ' || e.key === 'Enter') {
+        if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button, a')) {
             e.preventDefault();
             flipCard();
         }
     });
 
+    const drop = document.getElementById('allQuestions');
+    drop.querySelector('.acc-trigger').addEventListener('click', function () {
+        this.setAttribute('aria-expanded', drop.classList.toggle('open'));
+    });
+
     // Load questions on page load
     loadQuestions();
 </script>
-
 </body>
 </html>
-

@@ -70,6 +70,15 @@
       nav { gap: 0.55rem; font-size: 0.75rem; white-space: nowrap; }
       .pill { padding: 0 0.7rem; }
     }
+    @media (max-width: 360px) {
+      nav { gap: 0.45rem; }
+      .name { max-width: 3.5rem; }
+    }
+    @media (max-width: 300px) {
+      .bar { padding-left: 0.6rem; }
+      .logo { gap: 6px; font-size: 0.9rem; }
+      .logo img { width: 22px; height: 22px; }
+    }
     @media print { :host { display: none; } }
   `;
 

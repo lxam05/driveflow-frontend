@@ -12,368 +12,7 @@
 <link rel="apple-touch-icon" href="https://www.driveflow.ie/favicon.png">
 <title>Example Test Questions — DriveFlow | Sample Theory Test Questions</title>
 
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
-    :root {
-        --bg-main: #fafafa;
-        --bg-main-pattern: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-        --bg-elevated: #f9f9f9;
-        --bg-card: #f9f9f9;
-        --bg-card-soft: #fafafa;
-        --bg-card-smaller: #f5f5f5;
-        --border-subtle: #eee;
-        --border-strong: #ddd;
-        --primary: #1a1a1a;
-        --primary-soft: rgba(26, 26, 26, 0.08);
-        --accent: #e6b800;
-        --accent-soft: rgba(230, 184, 0, 0.15);
-        --accent-orange: #f97316;
-        --accent-red: #ef4444;
-        --text-main: #1a1a1a;
-        --text-muted: #666;
-        --text-soft: #555;
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
-        --radius-lg: 22px;
-        --radius-xl: 26px;
-        --blur: 18px;
-        --button-bg: #1a1a1a;
-        --primary-blue: #1a1a1a;
-        --primary-blue-dark: #333;
-        --accent-purple: #e6b800;
-        --text-dark: #1a1a1a;
-        --text-light: #666;
-        --bg-glass: rgba(255, 255, 255, 0.95);
-        --shadow-lg: 0 2px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        color: var(--text-main);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-
-    .container {
-        max-width: 1000px;
-        margin: 16px auto 40px;
-        padding: 0 20px 40px;
-    }
-
-    .page-header {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 40px;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .page-header h1 {
-        margin: 0 0 12px;
-        color: var(--text-main);
-        font-size: 32px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-
-    .page-header p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 16px;
-    }
-
-    .progress-bar {
-        width: 100%;
-        height: 8px;
-        background: var(--border-subtle);
-        border-radius: 4px;
-        margin-bottom: 30px;
-        overflow: hidden;
-        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
-        border: 1px solid var(--border-subtle);
-    }
-
-    .progress-fill {
-        height: 100%;
-        background: var(--button-bg);
-        transition: width 0.4s ease;
-        border-radius: 4px;
-    }
-
-    .question-card {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 32px;
-        margin-bottom: 24px;
-    }
-
-    .question-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 24px;
-        padding-bottom: 16px;
-        border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .question-number {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    .question-type {
-        font-size: 12px;
-        padding: 4px 12px;
-        background: var(--primary-soft);
-        color: var(--primary);
-        border-radius: 12px;
-        font-weight: 600;
-    }
-
-    .question-text {
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--text-main);
-        margin-bottom: 24px;
-        line-height: 1.5;
-    }
-
-    .question-image-container {
-        width: 100%;
-        max-width: 600px;
-        margin: 0 auto;
-    }
-
-    .question-image-container.has-image {
-        margin-bottom: 24px;
-    }
-
-    .question-image-container.no-image {
-        height: 0;
-        overflow: hidden;
-        margin-bottom: 0;
-    }
-
-    .question-image {
-        max-width: 100%;
-        height: auto;
-        border-radius: var(--radius-lg);
-        display: block;
-        margin: 0 auto;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    }
-
-    .option-row {
-        padding: 16px 20px;
-        margin-bottom: 12px;
-        background: var(--bg-card-smaller);
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .option-row:hover:not(.selected):not(.correct):not(.incorrect) {
-        background: var(--bg-card-smaller);
-        border-color: var(--primary);
-    }
-
-    .option-row.selected {
-        background: var(--primary-soft);
-        border-color: var(--primary);
-        box-shadow: 0 0 0 2px var(--primary-soft);
-    }
-
-    .option-row.correct {
-        background: var(--accent-soft);
-        border-color: var(--accent);
-        box-shadow: 0 0 0 2px var(--accent-soft);
-    }
-
-    .option-row.incorrect {
-        background: rgba(239, 68, 68, 0.18);
-        border-color: var(--accent-red);
-        box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18);
-    }
-
-    .option-row:disabled {
-        cursor: not-allowed;
-    }
-
-    .option-text {
-        flex: 1;
-        color: var(--text-main);
-        font-size: 16px;
-        line-height: 1.5;
-    }
-
-    .feedback-section {
-        margin-top: 24px;
-        padding: 20px;
-        border-radius: 12px;
-        display: none;
-    }
-
-    .feedback-section.show {
-        display: block;
-    }
-
-    .feedback-section.correct {
-        background: var(--accent-soft);
-        border: 1px solid var(--accent);
-    }
-
-    .feedback-section.incorrect {
-        background: rgba(239, 68, 68, 0.18);
-        border: 1px solid var(--accent-red);
-    }
-
-    .feedback-title {
-        font-size: 18px;
-        font-weight: 700;
-        margin-bottom: 12px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .feedback-section.correct .feedback-title {
-        color: var(--accent);
-    }
-
-    .feedback-section.incorrect .feedback-title {
-        color: var(--accent-red);
-    }
-
-    .action-button {
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        padding: 14px 28px;
-        font-size: 15px;
-        font-weight: 700;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .action-button:hover:not(:disabled) {
-        background: #333;
-        transform: translateY(-1px);
-    }
-
-    .action-button:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-
-    .previous-button {
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        padding: 14px 28px;
-        font-size: 15px;
-        font-weight: 700;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .previous-button:hover:not(:disabled) {
-        background: #333;
-        transform: translateY(-1px);
-    }
-
-    .previous-button:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-    }
-
-    .button-container {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-top: 20px;
-    }
-
-    .btn-back {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 10px 18px;
-        border-radius: 999px;
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 13px;
-        transition: all 0.18s ease-out;
-    }
-
-    .btn-back:hover {
-        transform: translateY(-1px);
-        background: #333;
-    }
-
-    .completion-message {
-        text-align: center;
-        padding: 40px;
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-    }
-
-    .completion-message h2 {
-        margin: 0 0 16px;
-        color: var(--accent);
-        font-size: 28px;
-    }
-
-    .completion-message p {
-        color: var(--text-muted);
-        font-size: 16px;
-        margin-bottom: 24px;
-    }
-
-    .btn-next {
-        padding: 12px 24px;
-        border: none;
-        border-radius: 999px;
-        background: #1a1a1a;
-        color: #fff;
-        font-size: 15px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    .btn-next:hover {
-        background: #333;
-        transform: translateY(-1px);
-    }
-</style>
+<link rel="stylesheet" href="theory.css?v=1">
 <meta name="apple-itunes-app" content="app-id=6797528209">
 <meta property="og:image" content="https://www.driveflow.ie/images/driveflow-phones.jpg">
 </head>
@@ -381,33 +20,32 @@
 <script src="/site-header.js?v=2"></script>
 <site-header></site-header>
 
-<div class="container">
-    <div class="page-header">
-        <h1>Example Test Questions</h1>
-        <p>Practice with a mix of theory, road signs, hand signals, and bonnet checks</p>
+<main class="wrap">
+    <div class="head scored">
+        <div>
+            <h1>Example Test Questions</h1>
+            <p>Practice with a mix of theory, road signs, hand signals, and bonnet checks</p>
+        </div>
+        <div class="score"><b id="score">0/0</b><span class="muted" id="count"></span></div>
     </div>
-
-    <div class="progress-bar">
-        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-    </div>
-
+    <div class="dots" id="dots"></div>
     <div id="questions-container">
         <!-- Questions will be inserted here -->
     </div>
-
-    <div style="text-align: center;">
-        <a href="drivingtest-theory.html" class="btn-back">← Back to Test Theory</a>
+    <div class="three">
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></svg><h3>Test routes</h3><p class="muted">The roads around your test centre.</p><a href="routes.html">Find your centre →</a></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h14v-4"/></svg><h3>Theory practice</h3><p class="muted">Practice questions and mock tests.</p><a href="theory-test.html">Start practicing →</a></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/></svg><h3>Daily game</h3><p class="muted">Junction of the day.</p><a href="daily/">Play today's →</a></div>
     </div>
-</div>
+    <a href="drivingtest-theory.html" class="back">← Back to Test Theory</a>
+</main>
 
 <script>
     let allQuestions = [];
     let currentQuestionIndex = 0;
     let userAnswers = {};
-    let selectedAnswers = {};
-    
-    // Image existence cache to prevent flicker
-    const imageExistsCache = new Map();
+    const PAUSE = 1100; // how long a right answer is shown before moving on
+    let timer;
 
     // All signs now use .png extension
     // Get the correct image path for a sign number
@@ -421,25 +59,25 @@
             type: 'hand-signal',
             question: 'How do you signal that you are turning left?',
             options: [
-                'Put your left arm straight out horizontally through the window',
-                'Raise your left arm up with elbow bent',
+                'Put your right arm out and move it in an anticlockwise circle',
+                'Put your left arm straight out through the window',
                 'Put your right arm out and move it up and down',
-                'Extend your right arm out with a forward sweeping motion'
+                'Raise your left arm up with elbow bent'
             ],
             correctAnswer: 0,
-            explanation: 'For turning left, put your left arm straight out horizontally through the window. Hand flat, palm facing forward.'
+            explanation: 'For moving in or turning left, put your right arm out of the driver window and move it in an anticlockwise circle.'
         },
         {
             type: 'hand-signal',
             question: 'How do you signal that you are turning right in a right-hand drive car?',
             options: [
                 'Put your left arm straight out horizontally',
-                'Raise your left arm up, elbow bent, palm facing forward',
+                'Put your right arm straight out through the window, palm down',
                 'Put your right arm out and move it up and down',
-                'Extend your right arm straight out'
+                'Put your right arm out and move it in an anticlockwise circle'
             ],
             correctAnswer: 1,
-            explanation: 'In Irish RHD cars, if you can\'t use the right arm out the window, raise your left arm up, elbow bent, palm facing forward.'
+            explanation: 'For moving out or turning right, put your right arm straight out through the driver window, palm down.'
         },
         {
             type: 'hand-signal',
@@ -448,7 +86,7 @@
                 'Put your left arm straight out horizontally',
                 'Raise your left arm up with elbow bent',
                 'Put your right arm out and move it up and down like patting a big dog',
-                'Extend your right arm out with a forward sweeping motion'
+                'Put your right arm out and move it in an anticlockwise circle'
             ],
             correctAnswer: 2,
             explanation: 'Put your right arm out and move it up and down like you\'re patting a big dog. Steady, clear movement — not frantic.'
@@ -458,12 +96,12 @@
             question: 'How do you signal that you are overtaking?',
             options: [
                 'Put your left arm straight out horizontally',
-                'Raise your left arm up with elbow bent',
                 'Put your right arm out and move it up and down',
-                'Extend your right arm out, make a forward sweeping motion'
+                'Put your right arm out and move it in an anticlockwise circle',
+                'Put your right arm straight out through the window, palm down'
             ],
             correctAnswer: 3,
-            explanation: 'Extend your right arm out, make a forward sweeping motion. You won\'t use this often, but you must know it.'
+            explanation: 'Overtaking means moving out, so put your right arm straight out through the driver window, palm down.'
         }
     ];
 
@@ -587,22 +225,12 @@
 
             currentQuestionIndex = 0;
             userAnswers = {};
-            selectedAnswers = {};
             
-            // Pre-check images for all road sign questions
-            const imageCheckPromises = allQuestions
-                .filter(q => q.type === 'road-sign')
-                .map(q => checkImageExists(getSignImagePath(q.signNumber)));
-            
-            // Wait for all image checks, then render
-            Promise.all(imageCheckPromises).then(() => {
-                updateProgress();
-                renderCurrentQuestion();
-            });
+            render();
         } catch (error) {
             console.error('Error loading questions:', error);
             document.getElementById('questions-container').innerHTML = 
-                '<div class="question-card"><p>Error loading questions. Please ensure all required files exist.</p></div>';
+                '<div class="quiz"><p class="q">Error loading questions. Please ensure all required files exist.</p></div>';
         }
     }
 
@@ -613,201 +241,104 @@
         }
     }
 
-    // Check if image exists (with caching)
-    function checkImageExists(src) {
-        if (imageExistsCache.has(src)) {
-            return Promise.resolve(imageExistsCache.get(src));
-        }
-        
-        return new Promise((resolve) => {
-            const img = new Image();
-            img.onload = () => {
-                imageExistsCache.set(src, true);
-                resolve(true);
-            };
-            img.onerror = () => {
-                imageExistsCache.set(src, false);
-                resolve(false);
-            };
-            img.src = src;
-        });
-    }
+    const byId = id => document.getElementById(id);
+    const typeLabels = { 'road-sign': 'Road Sign', 'hand-signal': 'Hand Signal', 'bonnet-check': 'Bonnet Check' };
+    const isRight = i => userAnswers[i] === allQuestions[i].correctAnswer;
 
-    // Create image HTML only if image exists
-    function createImageHtml(q) {
-        if (q.type !== 'road-sign') {
-            return '';
-        }
-        
-        const imagePath = getSignImagePath(q.signNumber);
-        const exists = imageExistsCache.get(imagePath);
-        
-        if (exists === true) {
-            const signName = q.signName || `Sign ${q.signNumber}`;
-            return `
-                <div class="question-image-container has-image">
-                    <img src="${imagePath}" alt="Irish road sign: ${signName}" class="question-image">
-                </div>
-            `;
-        } else if (exists === false) {
-            return `<div class="question-image-container no-image"></div>`;
-        } else {
-            // Not checked yet - check now (async, but render without image first)
-            checkImageExists(imagePath).then(() => {
-                // Re-render if we're still on this question
-                if (currentQuestionIndex < allQuestions.length && 
-                    allQuestions[currentQuestionIndex].type === 'road-sign' && 
-                    allQuestions[currentQuestionIndex].signNumber === q.signNumber) {
-                    renderCurrentQuestion();
-                }
-            });
-            return `<div class="question-image-container no-image"></div>`;
-        }
-    }
-
-    function updateProgress() {
-        const progress = ((currentQuestionIndex) / allQuestions.length) * 100;
-        document.getElementById('progressFill').style.width = progress + '%';
-    }
-
-    function renderCurrentQuestion() {
-        if (currentQuestionIndex >= allQuestions.length) {
-            showCompletion();
-            return;
-        }
-
-        const q = allQuestions[currentQuestionIndex];
-        const container = document.getElementById('questions-container');
-        const hasSubmitted = userAnswers[currentQuestionIndex] !== undefined;
-        const selectedAnswer = selectedAnswers[currentQuestionIndex];
-        const isCorrect = hasSubmitted && userAnswers[currentQuestionIndex] === q.correctAnswer;
-
-        // Image container - only create img tag if image exists (prevents flicker)
-        const imageHtml = createImageHtml(q);
-
-        const optionsHtml = q.options.map((opt, optIndex) => {
-            let classes = 'option-row';
-            if (hasSubmitted) {
-                if (optIndex === q.correctAnswer) {
-                    classes += ' correct';
-                } else if (optIndex === userAnswers[currentQuestionIndex] && optIndex !== q.correctAnswer) {
-                    classes += ' incorrect';
-                }
-            } else if (optIndex === selectedAnswer) {
-                classes += ' selected';
-            }
-
-            return `
-                <div class="${classes}" 
-                     ${!hasSubmitted ? `onclick="selectAnswer(${optIndex})"` : ''}
-                     ${hasSubmitted ? 'style="cursor: default;"' : ''}>
-                    <div class="option-text">${opt}</div>
-                </div>
-            `;
+    function progress(finished) {
+        const answered = Object.keys(userAnswers);
+        byId('score').textContent = `${answered.filter(isRight).length}/${answered.length}`;
+        byId('count').textContent = finished ? 'Test Complete!' : `Question ${currentQuestionIndex + 1} of ${allQuestions.length}`;
+        byId('dots').innerHTML = allQuestions.map((q, i) => {
+            const done = userAnswers[i] !== undefined;
+            return `<i class="${done ? (isRight(i) ? 'y' : 'n') : (!finished && i === currentQuestionIndex ? 'now' : '')}"></i>`;
         }).join('');
+    }
 
-        let feedbackHtml = '';
-        if (hasSubmitted) {
-            const feedbackClass = isCorrect ? 'correct' : 'incorrect';
-            const feedbackIcon = isCorrect ? '✓' : '✗';
-            const feedbackText = isCorrect ? 'Correct!' : 'Incorrect';
-            
-            feedbackHtml = `
-                <div class="feedback-section ${feedbackClass} show">
-                    <div class="feedback-title">
-                        <span>${feedbackIcon}</span>
-                        <span>${feedbackText}</span>
-                    </div>
-                    ${q.explanation ? `<p style="margin: 0; color: var(--text-main); line-height: 1.6;">${q.explanation}</p>` : ''}
-                </div>
-            `;
+    // fresh: the answer was just tapped, so animate it
+    function render(fresh) {
+        clearTimeout(timer);
+        const i = currentQuestionIndex;
+        const q = allQuestions[i];
+        const done = userAnswers[i] !== undefined;
+        const moving = fresh && isRight(i);
+        progress(false);
+        if (fresh) {
+            byId('dots').children[i].classList.add('grow');
+            byId('score').classList.remove('bump');
+            void byId('score').offsetWidth;
+            if (moving) byId('score').classList.add('bump');
         }
 
-        const typeLabels = {
-            'road-sign': 'Road Sign',
-            'hand-signal': 'Hand Signal',
-            'bonnet-check': 'Bonnet Check'
-        };
+        const options = q.options.map((opt, n) => {
+            let cls = '', mark = 'ABCD'[n];
+            if (done && n === q.correctAnswer) { cls = 'ok'; mark = '✓'; }
+            else if (done && n === userAnswers[i]) { cls = 'no'; mark = '✗'; }
+            return `<button type="button" class="opt ${cls}" data-answer="${n}" ${done ? 'disabled' : ''}><span class="key">${mark}</span><span>${opt}</span></button>`;
+        }).join('');
+        const image = q.type === 'road-sign'
+            ? `<img class="sign" src="${getSignImagePath(q.signNumber)}" alt="${done ? `Irish road sign: ${q.signName}` : 'Irish road sign for quiz question'}" onerror="this.hidden=true">`
+            : '';
+        const said = !done ? '' : isRight(i) ? '✓ Correct!' : '✗ Incorrect';
+        const last = i === allQuestions.length - 1;
 
-        container.innerHTML = `
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-number">Question ${currentQuestionIndex + 1} of ${allQuestions.length}</div>
-                    <div class="question-type">${typeLabels[q.type]}</div>
+        byId('questions-container').innerHTML = `
+            <div class="quiz${fresh ? ' fresh' : ''}">
+                <p class="kind">${typeLabels[q.type]}</p>
+                ${image}
+                <p class="q">${q.question}</p>
+                <div class="grid">${options}</div>
+                <p class="said" aria-live="polite">${said}</p>
+                ${done && q.explanation ? `<p class="explain">${q.explanation}</p>` : ''}
+                <div class="actions">
+                    <button type="button" class="btn ghost" data-go="previous" ${i ? '' : 'disabled'}>Previous</button>
+                    <button type="button" class="btn" data-go="next" ${!done || moving ? 'style="visibility:hidden"' : ''}>${last ? 'View Results' : 'Next'}</button>
                 </div>
-                ${imageHtml}
-                <div class="question-text">${q.question}</div>
-                <div class="options-container">
-                    ${optionsHtml}
-                </div>
-                ${feedbackHtml}
-                <div class="button-container">
-                    <button class="previous-button" onclick="previousQuestion()" ${currentQuestionIndex === 0 ? 'disabled' : ''}>
-                        Previous
-                    </button>
-                    <button class="action-button" onclick="handleActionButton()" ${!hasSubmitted && selectedAnswer === undefined ? 'disabled' : ''}>
-                        ${!hasSubmitted ? 'Submit' : (currentQuestionIndex < allQuestions.length - 1 ? 'Next' : 'View Results')}
-                    </button>
-                </div>
-            </div>
-        `;
-    }
-
-    function selectAnswer(index) {
-        if (userAnswers[currentQuestionIndex] !== undefined) return;
-        selectedAnswers[currentQuestionIndex] = index;
-        renderCurrentQuestion();
-    }
-
-    function handleActionButton() {
-        if (userAnswers[currentQuestionIndex] !== undefined) {
-            nextQuestion();
-        } else {
-            submitAnswer();
-        }
-    }
-
-    function submitAnswer() {
-        if (selectedAnswers[currentQuestionIndex] === undefined) return;
-        userAnswers[currentQuestionIndex] = selectedAnswers[currentQuestionIndex];
-        renderCurrentQuestion();
+            </div>`;
+        if (moving) timer = setTimeout(nextQuestion, PAUSE);
     }
 
     function nextQuestion() {
-        currentQuestionIndex++;
-        updateProgress();
-        renderCurrentQuestion();
-    }
-
-    function previousQuestion() {
-        if (currentQuestionIndex > 0) {
-            currentQuestionIndex--;
-            updateProgress();
-            renderCurrentQuestion();
+        if (currentQuestionIndex < allQuestions.length - 1) {
+            currentQuestionIndex++;
+            render();
+        } else {
+            showCompletion();
         }
     }
 
     function showCompletion() {
-        const correct = Object.keys(userAnswers).filter(i => 
-            userAnswers[i] === allQuestions[i].correctAnswer
-        ).length;
+        clearTimeout(timer);
+        const correct = Object.keys(userAnswers).filter(isRight).length;
         const total = allQuestions.length;
         const percentage = Math.round((correct / total) * 100);
-
-        document.getElementById('questions-container').innerHTML = `
-            <div class="completion-message">
+        progress(true);
+        byId('questions-container').innerHTML = `
+            <div class="results">
+                <p class="big">${correct}<span>/${total}</span></p>
                 <h2>Test Complete!</h2>
                 <p>You got ${correct} out of ${total} questions correct (${percentage}%)</p>
-                <button class="btn-next" onclick="location.reload()">Take Another Test</button>
-            </div>
-        `;
-        document.getElementById('progressFill').style.width = '100%';
+                <button type="button" class="btn" onclick="location.reload()">Take Another Test</button>
+            </div>`;
+        scrollTo(0, 0);
     }
+
+    byId('questions-container').addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.answer !== undefined) {
+            userAnswers[currentQuestionIndex] = Number(b.dataset.answer);
+            render(true);
+        } else if (b.dataset.go === 'previous') {
+            currentQuestionIndex--;
+            render();
+        } else if (b.dataset.go === 'next') {
+            nextQuestion();
+        }
+    });
 
     // Load questions on page load
     loadQuestions();
 </script>
-
 </body>
 </html>
-

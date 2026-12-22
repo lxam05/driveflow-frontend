@@ -126,10 +126,12 @@ function gtag_report_conversion(url, transactionId) {
         left: 100%;
         width: 50%;
         height: 100vh;
-        background: var(--bg-card);
-        border-left: 1px solid var(--border-subtle);
-        box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3);
-        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: var(--bg-main) var(--bg-main-pattern);
+        background-size: 20px 20px;
+        border-left: 1px solid var(--border-strong);
+        box-shadow: -12px 0 40px rgba(0, 0, 0, 0.08);
+        visibility: hidden;
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.4s;
         z-index: 1000;
         overflow-y: auto;
         padding: 40px;
@@ -137,6 +139,8 @@ function gtag_report_conversion(url, transactionId) {
 
     .payment-form-panel.show {
         left: 50%;
+        visibility: visible;
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .payment-backdrop {
@@ -145,7 +149,7 @@ function gtag_report_conversion(url, transactionId) {
         left: 0;
         right: 0;
         bottom: 0;
-        background: rgba(0, 0, 0, 0.5);
+        background: rgba(0, 0, 0, 0.25);
         z-index: 999;
         opacity: 0;
         pointer-events: none;
@@ -168,6 +172,10 @@ function gtag_report_conversion(url, transactionId) {
         
         .payment-form-panel.show {
             left: 0;
+        }
+
+        .payment-form-panel {
+            padding: 24px 16px 32px;
         }
     }
 
@@ -244,6 +252,20 @@ function gtag_report_conversion(url, transactionId) {
         color: var(--accent);
     }
 
+    .btn-apply-discount { position: relative; flex: none; box-sizing: border-box; width: 80px; height: 44px; transition: width 0.3s ease, border-radius 0.3s ease, background-color 0.2s ease, border-color 0.2s ease; }
+    .btn-apply-discount .apply-label { transition: opacity 0.15s ease; }
+    .btn-apply-discount svg { position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; fill: none; stroke: #2b8a3e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
+    .btn-apply-discount svg path { stroke-dasharray: 100; stroke-dashoffset: 101; }
+    .btn-apply-discount.applied, .btn-apply-discount.applied:hover { width: 44px; padding: 0; border-color: transparent; background: transparent; cursor: default; }
+    .btn-apply-discount.applied .apply-label { opacity: 0; }
+    .btn-apply-discount.applied svg { opacity: 1; }
+    .btn-apply-discount.applied svg path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.35s ease 0.2s; }
+    @media (prefers-reduced-motion: reduce) {
+        .btn-apply-discount, .btn-apply-discount .apply-label, .btn-apply-discount.applied svg path { transition: none; }
+    }
+    /* Read out by screen readers; the tick says it on screen */
+    .discount-code-message.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
     .discount-code-message {
         margin-top: 10px;
         font-size: 13px;
@@ -269,6 +291,10 @@ function gtag_report_conversion(url, transactionId) {
         .btn-apply-discount {
             width: 100%;
         }
+
+        .btn-apply-discount.applied {
+            align-self: center;
+        }
     }
 
     .form-group {
@@ -283,67 +309,37 @@ function gtag_report_conversion(url, transactionId) {
         color: var(--text-main);
     }
 
-    /* Payment Form Screen - now in sliding panel */
-    .payment-form-screen {
-        display: block;
-    }
+    /* Payment panel: one narrow column, no boxes, hairlines between parts */
+    .payment-form-screen { max-width: 480px; margin: 0 auto; }
+    .payment-form-screen h2 { margin: 24px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 
-    .payment-form-screen h2 {
-        margin: 0 0 8px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--text-main);
-    }
+    .pay-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-muted); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .pay-back:hover { color: var(--text-main); }
+    .pay-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pay-back:focus-visible, .btn-submit:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
-    .payment-form-screen .subtitle {
-        margin: 0 0 32px;
-        color: var(--text-muted);
-        font-size: 16px;
-    }
+    .order-summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 20px 0 24px; padding: 16px 0; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); }
+    .order-summary strong { display: block; font-size: 16px; }
+    .order-summary div span { display: block; margin-top: 4px; font-size: 14px; color: var(--text-muted); }
+    .order-summary .order-price { flex-shrink: 0; line-height: 1.3; margin: 0; text-align: right; font-size: 20px; font-weight: 800; color: var(--text-main); }
+    .order-summary s { display: block; font-size: 14px; font-weight: 500; color: var(--text-muted); }
 
-    #payment-element {
-        padding: 24px;
-        background: rgba(15, 23, 42, 0.6);
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
-        margin-bottom: 20px;
-        min-height: 400px;
-    }
+    .order-summary[hidden], .order-summary s[hidden] { display: none; }
 
-    #payment-errors {
-        padding: 12px;
-        background: rgba(239, 68, 68, 0.1);
-        border: 1px solid rgba(239, 68, 68, 0.3);
-        border-radius: 8px;
-        margin-bottom: 16px;
-        color: #ef4444;
-        font-size: 14px;
-        display: none;
-    }
+    #payment-element { margin-bottom: 20px; }
 
-    .btn-submit {
-        width: 100%;
-        padding: 16px 32px;
-        border-radius: 999px;
-        border: none;
-        background: linear-gradient(120deg, rgba(37, 99, 235, 0.95), rgba(124, 58, 237, 0.95));
-        color: white;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        margin-top: 20px;
-        box-shadow: 0 8px 24px rgba(30, 64, 175, 0.4);
-    }
+    #payment-errors { display: none; margin-bottom: 16px; padding: 12px 14px; border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px; background: #fef2f2; color: #b91c1c; font-size: 14px; }
 
-    .btn-submit:hover:not(:disabled) {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(30, 64, 175, 0.6);
-    }
+    .btn-submit { width: 100%; padding: 18px 32px; border: 0; border-radius: 999px; background: var(--primary); color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: background-color 0.2s ease; }
+    .btn-submit:hover:not(:disabled) { background: var(--primary-blue-dark); }
 
     .btn-submit:disabled {
         opacity: 0.6;
         cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .payment-form-panel, .payment-form-panel.show, .payment-backdrop, .main-content { transition: none; }
     }
 
     .btn-back {
@@ -568,7 +564,6 @@ function gtag_report_conversion(url, transactionId) {
     .stripe-badge { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 14px 0 0; font-size: 14px; }
     .stripe-badge svg { width: 19px; height: 19px; flex-shrink: 0; }
     .stripe-badge strong { color: #635bff; font-size: 21px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-    .payment-form-screen .stripe-badge { justify-content: flex-start; margin: -16px 0 20px; }
     .assurance { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--text-muted); }
     .includes-list { list-style: none; margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid var(--border-strong); }
     .includes-list li { display: flex; gap: 10px; padding: 6px 0; font-size: 14px; }
@@ -637,13 +632,12 @@ function gtag_report_conversion(url, transactionId) {
 
                         <div id="priceInfo">
                             <div class="discount-note" id="discountMessage" style="display: none;">🎉 50% Off - Returning Customer Discount!</div>
-                            <div class="discount-note" id="codeDiscountMessage" style="display: none;"></div>
                         </div>
 
                         <div id="discountCodeGroup">
                             <div class="discount-code-row">
                                 <input type="text" id="discountCodeInput" class="discount-code-input" placeholder="Discount code" autocomplete="off" aria-label="Discount code">
-                                <button type="button" class="btn-apply-discount" id="applyDiscountBtn" onclick="applyDiscountCode()">Apply</button>
+                                <button type="button" class="btn-apply-discount" id="applyDiscountBtn" onclick="applyDiscountCode()"><span class="apply-label">Apply</span><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
                             </div>
                             <div id="discountCodeMessage" class="discount-code-message"></div>
                         </div>
@@ -725,12 +719,17 @@ function gtag_report_conversion(url, transactionId) {
         <!-- Sliding Payment Form Panel -->
         <div class="payment-form-panel" id="paymentFormPanel">
             <div class="payment-form-screen">
-                <h2>Complete Your Purchase</h2>
-                <p class="subtitle">Enter your payment details below</p>
-                <p class="stripe-badge">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Secure payment powered by <strong>stripe</strong>
-                </p>
+                <button type="button" class="pay-back" onclick="hidePaymentForm()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+                <h2>Complete your purchase</h2>
+
+                <div id="orderSummary" class="order-summary" hidden>
+                    <div>
+                        <strong id="orderPlan"></strong>
+                        <span id="orderCentres"></span>
+                        <span>3 months’ access · one-off payment</span>
+                    </div>
+                    <p class="order-price"><s id="orderWas" hidden></s><span id="orderTotal"></span></p>
+                </div>
 
                 <div id="loadingState" class="loading-state" style="display: none;">
                     <div class="spinner"></div>
@@ -746,7 +745,10 @@ function gtag_report_conversion(url, transactionId) {
                     </button>
                 </div>
 
-                <button class="btn-back" onclick="hidePaymentForm()" style="background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 10px 20px; border-radius: 999px; cursor: pointer; width: 100%; margin-top: 20px;">← Back</button>
+                <p class="stripe-badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Secure payment powered by <strong>stripe</strong>
+                </p>
             </div>
         </div>
     </div>
@@ -800,7 +802,7 @@ function gtag_report_conversion(url, transactionId) {
         // Hide discount messages when switching packages
         showCardPrice(0, false);
         document.getElementById('discountMessage').style.display = 'none';
-        document.getElementById('codeDiscountMessage').style.display = 'none';
+        setCodeApplied(false);
         document.getElementById('discountCodeMessage').style.display = 'none';
 
         if (appliedDiscountCode) {
@@ -969,6 +971,8 @@ function gtag_report_conversion(url, transactionId) {
         // Add event listener to check discount when centre is selected (single only)
         const discountInput = document.getElementById('discountCodeInput');
         if (discountInput) {
+            // Typing a different code brings the Apply button back
+            discountInput.addEventListener('input', () => setCodeApplied(false));
             discountInput.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter') {
                     event.preventDefault();
@@ -1039,7 +1043,7 @@ function gtag_report_conversion(url, transactionId) {
     function setDiscountCodeMessage(type, text) {
         const message = document.getElementById('discountCodeMessage');
         if (!message) return;
-        message.classList.remove('success', 'error');
+        message.classList.remove('success', 'error', 'sr-only');
         if (!text) {
             message.style.display = 'none';
             message.textContent = '';
@@ -1048,6 +1052,13 @@ function gtag_report_conversion(url, transactionId) {
         message.classList.add(type);
         message.textContent = text;
         message.style.display = 'block';
+    }
+
+    function setCodeApplied(applied) {
+        const button = document.getElementById('applyDiscountBtn');
+        button.classList.toggle('applied', applied);
+        if (applied) button.setAttribute('aria-label', 'Discount code applied');
+        else button.removeAttribute('aria-label');
     }
 
     async function validateDiscountCode(code, silent = false) {
@@ -1087,6 +1098,7 @@ function gtag_report_conversion(url, transactionId) {
                 appliedDiscountCode = null;
                 appliedDiscountSource = null;
                 appliedDiscountPercent = 0;
+                setCodeApplied(false);
                 updatePriceDisplay(currentPackage === 'bundle' ? 1899 : 1199, false);
                 if (!silent) {
                     setDiscountCodeMessage('error', 'Invalid or expired discount code.');
@@ -1098,11 +1110,16 @@ function gtag_report_conversion(url, transactionId) {
             appliedDiscountSource = data.discountSource || null;
             appliedDiscountPercent = data.discountPercent || 0;
             updatePriceDisplay(data.discountedPrice, data.discountApplied, data.originalPrice, data.discountSource);
+            // No tick when the returning-customer discount beat the code
+            const codeUsed = data.discountSource === 'code';
+            setCodeApplied(codeUsed);
             if (!silent) {
-                const appliedText = data.discountSource === 'returning'
-                    ? 'Returning customer discount applied (better than code).'
-                    : `${data.discountPercent}% off applied with code ${data.code}.`;
-                setDiscountCodeMessage('success', appliedText);
+                if (codeUsed) {
+                    setDiscountCodeMessage('success', `${data.discountPercent}% off applied with code ${data.code}.`);
+                    document.getElementById('discountCodeMessage').classList.add('sr-only');
+                } else {
+                    setDiscountCodeMessage('success', 'Returning customer discount applied (better than code).');
+                }
             }
         } catch (err) {
             console.error('Error validating discount code:', err);
@@ -1133,6 +1150,7 @@ function gtag_report_conversion(url, transactionId) {
             appliedDiscountCode = null;
             appliedDiscountSource = null;
             appliedDiscountPercent = 0;
+            setCodeApplied(false);
             setDiscountCodeMessage('', '');
             if (currentPackage === 'bundle') {
                 updatePriceDisplay(1899, false);
@@ -1169,9 +1187,6 @@ function gtag_report_conversion(url, transactionId) {
 
         const returning = !bundle && hasDiscount && discountSource === 'returning';
         document.getElementById('discountMessage').style.display = returning ? 'block' : 'none';
-        const codeMessage = document.getElementById('codeDiscountMessage');
-        codeMessage.textContent = `💸 ${appliedDiscountPercent}% Off - Code Applied`;
-        codeMessage.style.display = (bundle || hasDiscount) && discountSource === 'code' ? 'block' : 'none';
     }
 
     function hidePaymentForm() {
@@ -1222,6 +1237,52 @@ function gtag_report_conversion(url, transactionId) {
         }
     }
 
+    // Stripe's fields, styled like the site: white, hairline borders, near-black focus
+    const STRIPE_APPEARANCE = {
+        theme: 'stripe',
+        variables: {
+            colorPrimary: '#1a1a1a',
+            colorBackground: '#ffffff',
+            colorText: '#1a1a1a',
+            colorTextSecondary: '#666666',
+            colorTextPlaceholder: '#8a8a8a',
+            colorDanger: '#dc2626',
+            fontFamily: 'Inter, system-ui, sans-serif',
+            fontSizeBase: '16px',
+            borderRadius: '12px',
+            spacingUnit: '4px'
+        },
+        rules: {
+            '.Input': { border: '1px solid #dddddd', boxShadow: 'none', padding: '14px' },
+            '.Input:focus': { border: '1px solid #1a1a1a', boxShadow: '0 0 0 3px rgba(26, 26, 26, 0.1)' },
+            '.Label': { fontSize: '14px', fontWeight: '600' },
+            '.Tab': { border: '2px solid #dddddd', boxShadow: 'none' },
+            '.Tab--selected, .Tab--selected:hover': { border: '2px solid #1a1a1a', boxShadow: 'none' },
+            '.Tab--selected:focus': { boxShadow: '0 0 0 3px rgba(26, 26, 26, 0.15)' },
+            '.Block': { border: '1px solid #dddddd', boxShadow: 'none' }
+        }
+    };
+
+    // What is being bought and for how much, above the card fields
+    function showOrderSummary(data) {
+        const bundle = data.packageType === 'bundle';
+        const euro = (cents) => `€${(cents / 100).toFixed(2)}`;
+        const total = data.finalPrice || (bundle ? 1899 : 1199);
+        const was = document.getElementById('orderWas');
+        document.getElementById('orderPlan').textContent = bundle ? 'Bundle Deal' : 'Single Centre';
+        document.getElementById('orderCentres').textContent = bundle ? selectedCentres.join(', ') : selectedCentre;
+        document.getElementById('orderTotal').textContent = euro(total);
+        was.hidden = !(data.originalPrice > total);
+        was.textContent = was.hidden ? '' : euro(data.originalPrice);
+        document.getElementById('orderSummary').hidden = false;
+        document.getElementById('submitPaymentText').textContent = `Pay ${euro(total)}`;
+        sessionStorage.setItem('driveflow_purchase', JSON.stringify({
+            intent: data.paymentIntentId,
+            centres: bundle ? selectedCentres : [selectedCentre],
+            total
+        }));
+    }
+
     // Initialize payment
     async function initializePayment() {
         const token = localStorage.getItem('auth_token');
@@ -1244,6 +1305,7 @@ function gtag_report_conversion(url, transactionId) {
         currentPaymentIntentId = null;
         paymentInitialized = false;
         document.getElementById('payment-errors').style.display = 'none';
+        document.getElementById('orderSummary').hidden = true;
 
         document.getElementById('loadingState').innerHTML = '<div class="spinner"></div><p>Loading payment form...</p>';
         document.getElementById('loadingState').style.display = 'block';
@@ -1302,10 +1364,13 @@ function gtag_report_conversion(url, transactionId) {
                 updatePriceDisplay(data.finalPrice, true, data.originalPrice, data.discountSource);
             }
 
+            showOrderSummary(data);
+
             // Create payment element
             elements = stripe.elements({
                 clientSecret: data.clientSecret,
-                appearance: { theme: 'night' }
+                fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap' }],
+                appearance: STRIPE_APPEARANCE
             });
 
             paymentElement = elements.create('payment');
@@ -1355,7 +1420,7 @@ function gtag_report_conversion(url, transactionId) {
             const { error } = await stripe.confirmPayment({
                 elements,
                 confirmParams: {
-                    return_url: `https://www.driveflow.ie/routes.html?payment=success`
+                    return_url: `${window.location.origin}/unlocked.html`
                 },
                 redirect: 'if_required'
             });
@@ -1368,34 +1433,8 @@ function gtag_report_conversion(url, transactionId) {
                 document.getElementById('submitPaymentText').style.display = 'inline';
                 document.getElementById('submitPaymentSpinner').style.display = 'none';
             } else {
-                // Payment succeeded - confirm with backend
-                const token = localStorage.getItem('auth_token');
-                const confirmResponse = await fetch(`${API_URL}/routes/confirm-payment`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
-                    },
-                    body: JSON.stringify({
-                        paymentIntentId: currentPaymentIntentId
-                    })
-                });
-
-                if (confirmResponse.ok) {
-                    const data = await confirmResponse.json().catch(() => ({}));
-                    const status = data.status || '';
-                    if (status === 'succeeded' || status === 'processing') {
-                        const redirectUrl = `${window.location.origin}/routes.html?payment=success&payment_intent=${encodeURIComponent(currentPaymentIntentId || '')}`;
-                        if (typeof gtag_report_conversion === 'function') {
-                            gtag_report_conversion(redirectUrl, currentPaymentIntentId || '');
-                        }
-                        window.location.href = redirectUrl;
-                        return;
-                    }
-                    throw new Error(data.message || 'Payment not completed');
-                }
-                const error = await confirmResponse.json().catch(() => ({}));
-                throw new Error(error.error || 'Failed to confirm payment');
+                // Paid: the unlocked page confirms with the backend and shows the routes
+                window.location.href = `/unlocked.html?payment_intent=${encodeURIComponent(currentPaymentIntentId)}`;
             }
         } catch (err) {
             console.error('Payment error:', err);
@@ -1407,6 +1446,12 @@ function gtag_report_conversion(url, transactionId) {
             document.getElementById('submitPaymentSpinner').style.display = 'none';
         }
     }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && document.getElementById('paymentFormPanel').classList.contains('show')) {
+            hidePaymentForm();
+        }
+    });
 
     // Submit button handler
     document.getElementById('submitPaymentBtn').addEventListener('click', handlePaymentSubmit);

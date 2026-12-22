@@ -12,275 +12,7 @@
 <link rel="apple-touch-icon" href="https://www.driveflow.ie/favicon.png">
 <title>Bonnet Check — DriveFlow | How to Check Your Car Engine</title>
 
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
-    :root {
-        --bg-main: #fafafa;
-        --bg-main-pattern: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-        --bg-elevated: #f9f9f9;
-        --bg-card: #f9f9f9;
-        --bg-card-soft: #fafafa;
-        --bg-card-smaller: #f5f5f5;
-        --border-subtle: #eee;
-        --border-strong: #ddd;
-        --primary: #1a1a1a;
-        --primary-soft: rgba(26, 26, 26, 0.08);
-        --accent: #e6b800;
-        --accent-soft: rgba(230, 184, 0, 0.15);
-        --accent-orange: #f97316;
-        --accent-red: #ef4444;
-        --text-main: #1a1a1a;
-        --text-muted: #666;
-        --text-soft: #555;
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
-        --radius-lg: 22px;
-        --radius-xl: 26px;
-        --blur: 18px;
-        --button-bg: #1a1a1a;
-        --primary-blue: #1a1a1a;
-        --primary-blue-dark: #333;
-        --accent-purple: #e6b800;
-        --text-dark: #1a1a1a;
-        --text-light: #666;
-        --bg-glass: rgba(255, 255, 255, 0.95);
-        --shadow-lg: 0 2px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        color: var(--text-main);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-
-    .container {
-        max-width: 1400px;
-        margin: 16px auto 40px;
-        padding: 0 20px 40px;
-    }
-
-    .page-header {
-        position: relative;
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 40px;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .page-header h1 {
-        margin: 0 0 12px;
-        color: var(--text-main);
-        font-size: 32px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-
-    .page-header p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 16px;
-    }
-
-    .content-wrapper {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 32px;
-        margin-bottom: 40px;
-    }
-
-    .image-section {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .image-section h2 {
-        margin: 0 0 24px;
-        font-size: 24px;
-        font-weight: 700;
-        color: var(--text-main);
-        text-align: center;
-    }
-
-    .engine-image {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        border-radius: var(--radius-lg);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        object-fit: contain;
-    }
-
-    .info-section {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 32px;
-    }
-
-    .info-section h2 {
-        margin: 0 0 8px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--text-main);
-        letter-spacing: -0.01em;
-    }
-
-    .info-section .intro {
-        margin: 0 0 32px;
-        color: var(--text-muted);
-        font-size: 16px;
-        line-height: 1.6;
-        padding: 16px;
-        background: var(--primary-soft);
-        border-left: 4px solid var(--primary);
-        border-radius: 8px;
-    }
-
-    .component-item {
-        margin-bottom: 24px;
-        padding: 20px;
-        background: rgba(15, 23, 42, 0.4);
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--border-subtle);
-        transition: all 0.2s ease;
-    }
-
-    .component-item:hover {
-        background: rgba(15, 23, 42, 0.6);
-        border-color: var(--primary);
-    }
-
-    .component-item h3 {
-        margin: 0 0 12px;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--accent);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .component-item .location {
-        margin: 0 0 8px;
-        color: var(--text-muted);
-        font-size: 14px;
-        font-weight: 600;
-    }
-
-    .component-item .check {
-        margin: 0 0 8px;
-        color: var(--text-main);
-        font-size: 15px;
-        line-height: 1.6;
-    }
-
-    .component-item .why {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 14px;
-        font-style: italic;
-    }
-
-    .tips-section {
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 32px;
-        margin-bottom: 40px;
-    }
-
-    .tips-section h2 {
-        margin: 0 0 24px;
-        font-size: 24px;
-        font-weight: 800;
-        color: var(--text-main);
-        letter-spacing: -0.01em;
-    }
-
-    .tips-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .tips-list li {
-        padding: 16px;
-        margin-bottom: 12px;
-        background: rgba(15, 23, 42, 0.4);
-        border-left: 3px solid var(--accent-orange);
-        border-radius: 8px;
-        color: var(--text-main);
-        line-height: 1.6;
-    }
-
-    .tips-list li strong {
-        color: var(--accent-orange);
-    }
-
-    .btn-back {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 10px 18px;
-        border-radius: 999px;
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 13px;
-        transition: all 0.18s ease-out;
-    }
-
-    .btn-back:hover {
-        transform: translateY(-1px);
-        background: #333;
-    }
-
-    @media (max-width: 1024px) {
-        .content-wrapper {
-            grid-template-columns: 1fr;
-        }
-
-        .image-section {
-            order: -1;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .container {
-            margin-top: 16px;
-            padding: 0 16px 32px;
-        }
-
-        .image-section,
-        .info-section,
-        .tips-section {
-            padding: 24px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="theory.css?v=1">
 <meta name="apple-itunes-app" content="app-id=6797528209">
 <meta property="og:image" content="https://www.driveflow.ie/images/driveflow-phones.jpg">
 </head>
@@ -288,15 +20,15 @@
 <script src="/site-header.js?v=2"></script>
 <site-header></site-header>
 
-<div class="container">
-    <div class="page-header">
-        <h1>🔧 Bonnet Check</h1>
+<main class="wrap">
+    <div class="head">
+        <h1>Bonnet Check</h1>
         <p>What you MUST know for your driving test</p>
     </div>
 
-    <div class="content-wrapper">
+    <div>
         <!-- Image Section - Main Focus -->
-        <div class="image-section">
+        <div class="overview">
             <h2>Engine Bay Overview</h2>
             <img src="betterCheck.jpg" alt="Car engine bay showing labeled components including oil dipstick, coolant reservoir, brake fluid, and other essential engine parts for driving test inspection" class="engine-image">
         </div>
@@ -310,45 +42,45 @@
 
             <div class="component-item">
                 <h3>1. Engine Oil</h3>
-                <div class="location">📍 Location: Dipstick (usually yellow/orange)</div>
-                <div class="check">✅ Check: Pull out, wipe, dip again, level is between MIN and MAX. Ensure engine is cold and car is not on a hill.</div>
-                <div class="why">💡 Why: Lubricates engine</div>
+                <div class="location"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Location: Dipstick (usually yellow/orange)</span></div>
+                <div class="check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Check: Pull out, wipe, dip again, level is between MIN and MAX. Ensure engine is cold and car is not on a hill.</span></div>
+                <div class="why"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Why: Lubricates engine</span></div>
             </div>
 
             <div class="component-item">
                 <h3>2. Coolant</h3>
-                <div class="location">📍 Location: Translucent tank with coloured liquid</div>
-                <div class="check">✅ Check: Level between MIN and MAX when engine is cold</div>
-                <div class="why">💡 Why: Stops engine overheating</div>
+                <div class="location"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Location: Translucent tank with coloured liquid</span></div>
+                <div class="check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Check: Level between MIN and MAX when engine is cold</span></div>
+                <div class="why"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Why: Stops engine overheating</span></div>
             </div>
 
             <div class="component-item">
                 <h3>3. Brake Fluid</h3>
-                <div class="location">📍 Location: Small reservoir near the back of engine bay. (Usually close to brake pedal)</div>
-                <div class="check">✅ Check: Level between MIN and MAX</div>
-                <div class="why">💡 Why: Lets brakes work properly</div>
+                <div class="location"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Location: Small reservoir near the back of engine bay. (Usually close to brake pedal)</span></div>
+                <div class="check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Check: Level between MIN and MAX</span></div>
+                <div class="why"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Why: Lets brakes work properly</span></div>
             </div>
 
             <div class="component-item">
                 <h3>4. Windshield Washer Fluid</h3>
-                <div class="location">📍 Location: Blue cap usually</div>
-                <div class="check">✅ Check: Visual check / top up as required</div>
-                <div class="why">💡 Why: Clear visibility</div>
+                <div class="location"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Location: Blue cap usually</span></div>
+                <div class="check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Check: Visual check / top up as required</span></div>
+                <div class="why"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Why: Clear visibility</span></div>
             </div>
 
             <div class="component-item">
                 <h3>5. Engine Coolant Fan / Belts</h3>
-                <div class="location">📍 (if asked)</div>
-                <div class="check">✅ Check: Belts shouldn't be torn or loose</div>
-                <div class="why">💡 Trick: They rarely ask this</div>
+                <div class="location"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>(if asked)</span></div>
+                <div class="check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Check: Belts shouldn't be torn or loose</span></div>
+                <div class="why"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Trick: They rarely ask this</span></div>
             </div>
         </div>
     </div>
 
     <!-- Tips Section -->
-    <div class="tips-section">
-        <h2>🔥 Tips & Tricks (What Testers Actually Like)</h2>
-        <ul class="tips-list">
+    <div class="tips-block">
+        <h2>Tips & Tricks (What Testers Actually Like)</h2>
+        <ul class="lines">
             <li><strong>Say what you see.</strong> If you forget, just point and describe its job.</li>
             <li><strong>Confidence > perfection.</strong> They don't need exact colour or part names.</li>
             <li><strong>Memorise the "Big 3":</strong> Oil, Coolant, Brake Fluid — these matter most.</li>
@@ -357,11 +89,12 @@
         </ul>
     </div>
 
-    <div style="text-align: center;">
-        <a href="drivingtest-theory.html" class="btn-back">← Back to Test Theory</a>
+    <div class="three">
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></svg><h3>Test routes</h3><p class="muted">The roads around your test centre.</p><a href="routes.html">Find your centre →</a></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h14v-4"/></svg><h3>Theory practice</h3><p class="muted">Practice questions and mock tests.</p><a href="theory-test.html">Start practicing →</a></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/></svg><h3>Daily game</h3><p class="muted">Junction of the day.</p><a href="daily/">Play today's →</a></div>
     </div>
-</div>
-
+    <a href="drivingtest-theory.html" class="back">← Back to Test Theory</a>
+</main>
 </body>
 </html>
-

@@ -96,6 +96,14 @@
     .track { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #ececea; overflow: hidden; }
     .track i { display: block; height: 100%; border-radius: 4px; background: var(--ink); }
 
+    /* Every unlocked centre, ruled rows in as many columns as fit */
+    .mine { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); column-gap: 2rem; border-top: 1px solid var(--line); }
+    .mine a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+    .mine strong { display: block; }
+    .mine span { display: block; font-size: 0.85rem; color: var(--muted); }
+    .mine svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .mine a:hover strong { text-decoration: underline; }
+
     .message { padding: 4rem 0; text-align: center; color: var(--muted); }
     .message .button { margin-top: 1rem; }
 
@@ -133,6 +141,17 @@
         <a class="button" id="routesButton" href="routes.html">View routes</a>
       </div>
     </div>
+
+    <!-- Only for people with more than one centre; the heading above covers a single one -->
+    <section id="mine" hidden aria-labelledby="mineTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="mineTitle">Your routes</h2>
+          <p class="muted small" id="mineSub"></p>
+        </div>
+      </div>
+      <ul class="mine" id="mineList"></ul>
+    </section>
 
     <dl class="stats" id="centreStats"></dl>
 
@@ -263,6 +282,7 @@ async function load() {
       ? (owned.some(o => o.slug === saved) ? saved : owned[0].slug)
       : (now.centres[saved] ? saved : null);
     buildPicker();
+    renderMine();
     $("message").hidden = true;
     $("dashboard").hidden = false;
     render();
@@ -280,6 +300,20 @@ function buildPicker() {
     (mine.length ? `<optgroup label="Your centres">${mine.map(option).join("")}</optgroup><optgroup label="All centres">` : "") +
     data.centres.filter(c => !mine.includes(c)).map(option).join("") + (mine.length ? "</optgroup>" : "");
   $("centrePicker").onchange = e => choose(e.target.value);
+}
+
+// The list stays the same whichever centre the dropdown is showing
+function renderMine() {
+  const all = data.licence.isPermanent;
+  const list = all
+    ? data.centres.map(c => ({ centre: c }))
+    : data.owned.map(o => ({ centre: data.now.centres[o.slug], until: o.until }));
+  $("mine").hidden = list.length < 2;
+  if (list.length < 2) return;
+  $("mineSub").textContent = all ? `All ${list.length} centres are unlocked on your account.` : `${list.length} centres unlocked.`;
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  $("mineList").innerHTML = list.map(({ centre, until }) =>
+    `<li><a href="${centre.url}#routes"><span><strong>${esc(centre.displayName)}</strong>${until && until.getFullYear() < 2090 ? `<span>Until ${day(until)}</span>` : ""}</span>${arrow}</a></li>`).join("");
 }
 
 function choose(slug) {

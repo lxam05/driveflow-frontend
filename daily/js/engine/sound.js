@@ -1,15 +1,25 @@
-// Every sound in a round, made on the spot with Web Audio: no files to download. Kept quiet on purpose.
+// Every sound in a round: short recordings from ../../sounds, played through Web Audio. Kept quiet on purpose.
 // It works out what to play by watching the round each frame, so most levels need nothing of their own.
 // The few things it cannot see, a level puts on the round: `revs` (0..1, clutch and gas), `stalled`, `crossing`.
 import { isPass } from './round.js';
 const KEY = 'df_daily_sound';
 const TOOT = /in front of|priority|give way|without giving/i;
+const FILES = new URL('../../sounds/', import.meta.url);
+
+// how loud each one-off is. The files are all levelled the same, so these numbers are the whole mix.
+const VOLUME = {
+  button: 0.16, start: 0.28, tick: 0.14, tock: 0.12, stalk: 0.14, handbrakeOn: 0.18, handbrakeOff: 0.16,
+  gear: 0.2, brakes: 0.08, settle: 0.12, check: 0.12, kerb: 0.3, thud: 0.34, bell: 0.16, horn: 0.16,
+  fault: 0.2, good: 0.18, pass: 0.26, fail: 0.24, stall: 0.3, beep: 0.07, bird1: 0.07, bird2: 0.07, bird3: 0.08,
+};
+const LOOPS = ['engine', 'road', 'traffic', 'air', 'reverse'];
 
 export function createSound() {
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   let muted = false;
   try { muted = localStorage.getItem(KEY) === 'off'; } catch { /* blocked */ }
-  let ctx = null, master = null, noise = null, engine = null, road = null, traffic = null, whine = null, air = null;
+  let ctx = null, master = null, loops = null;
+  const clips = {};
 
   // browsers only let sound start from a tap or key press, so this is called from those
   function wake() {
@@ -22,34 +32,49 @@ export function createSound() {
     ctx = new AudioContext();
     master = gainNode(0.8, ctx.createDynamicsCompressor());
     master.next.connect(ctx.destination);
-    noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const data = noise.getChannelData(0);
-    for (let i = 0, last = 0; i < data.length; i++) data[i] = last = last * 0.6 + (Math.random() * 2 - 1) * 0.4;
 
-    // engine: two low voices a fifth-ish apart through a soft filter
-    const body = ctx.createBiquadFilter();
-    body.type = 'lowpass';
-    body.frequency.value = 220;
-    engine = gainNode(0, body);
-    body.connect(master);
-    engine.voices = [['sawtooth', 1], ['triangle', 0.5]].map(([type, ratio]) => {
-      const o = ctx.createOscillator();
-      o.type = type;
-      o.frequency.value = 36 * ratio;
-      o.connect(engine);
-      o.start();
-      return { o, ratio };
-    });
-    engine.filter = body;
-    road = hiss('lowpass', 500);
-    traffic = hiss('bandpass', 340);
-    air = hiss('lowpass', 260);
-    // the faint whine of reverse gear
-    whine = gainNode(0, master);
-    whine.osc = ctx.createOscillator();
-    whine.osc.type = 'triangle';
-    whine.osc.connect(whine);
-    whine.osc.start();
+    // the running sounds start silent; update() brings them up and down
+    const engineTone = ctx.createBiquadFilter();
+    engineTone.type = 'lowpass';
+    engineTone.frequency.value = 600;
+    engineTone.connect(master);
+    loops = Object.fromEntries(LOOPS.map((name) => [name, { gain: gainNode(0, name === 'engine' ? engineTone : master), source: null }]));
+    loops.engine.tone = engineTone;
+
+    // a sound that fails to load is simply left out
+    const own = ctx;
+    for (const name of [...Object.keys(VOLUME), ...LOOPS]) {
+      fetch(new URL(`${name}.mp3`, FILES))
+        .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(res.status)))
+        .then((data) => new Promise((done, failed) => own.decodeAudioData(data, done, failed)))
+        .then((buffer) => {
+          if (ctx !== own) return;
+          if (!LOOPS.includes(name)) { clips[name] = buffer; return; }
+          const source = ctx.createBufferSource();
+          source.buffer = seamless(buffer);
+          source.loop = true;
+          source.connect(loops[name].gain);
+          source.start();
+          loops[name].source = source;
+        })
+        .catch(() => { /* offline or blocked */ });
+    }
+  }
+
+  // an MP3 has a sliver of silence at each end, so trim it and fold the tail into the start to loop without a gap
+  function seamless(buffer) {
+    const rate = buffer.sampleRate, edge = Math.round(rate * 0.06), blend = Math.round(rate * 0.3);
+    const length = buffer.length - edge * 2 - blend;
+    const out = ctx.createBuffer(buffer.numberOfChannels, length, rate);
+    for (let c = 0; c < buffer.numberOfChannels; c++) {
+      const from = buffer.getChannelData(c).subarray(edge, buffer.length - edge), to = out.getChannelData(c);
+      to.set(from.subarray(0, length));
+      for (let i = 0; i < blend; i++) {
+        const a = (i / blend) * Math.PI / 2;
+        to[i] = from[i] * Math.sin(a) + from[length + i] * Math.cos(a);
+      }
+    }
+    return out;
   }
 
   function gainNode(value, to) {
@@ -59,74 +84,24 @@ export function createSound() {
     g.next = to;
     return g;
   }
-  function hiss(type, frequency) {
-    const source = ctx.createBufferSource(), filter = ctx.createBiquadFilter();
-    source.buffer = noise;
-    source.loop = true;
-    filter.type = type;
-    filter.frequency.value = frequency;
-    source.connect(filter);
-    const g = gainNode(0, master);
-    filter.connect(g);
-    source.start();
-    return g;
-  }
   const ease = (param, value, time = 0.08) => param.setTargetAtTime(value, ctx.currentTime, time);
 
-  // one short note or puff of noise that fades away by itself
-  function tone(frequency, length, volume, { type = 'sine', at = 0, to = null } = {}) {
-    const t = ctx.currentTime + at, o = ctx.createOscillator(), g = gainNode(0, master);
-    o.type = type;
-    o.frequency.setValueAtTime(frequency, t);
-    if (to) o.frequency.exponentialRampToValueAtTime(to, t + length);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(volume, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + length);
-    o.connect(g);
-    o.start(t);
-    o.stop(t + length + 0.02);
-  }
-  function puff(frequency, length, volume, { type = 'bandpass', at = 0, q = 1, to = null } = {}) {
-    const t = ctx.currentTime + at, source = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), g = gainNode(0, master);
-    source.buffer = noise;
-    filter.type = type;
-    filter.Q.value = q;
-    filter.frequency.setValueAtTime(frequency, t);
-    if (to) filter.frequency.exponentialRampToValueAtTime(to, t + length);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(volume, t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + length);
-    source.connect(filter);
-    filter.connect(g);
-    source.start(t, Math.random());
-    source.stop(t + length + 0.02);
+  // one recording, played once; `vary` nudges the pitch so repeats do not sound stamped out
+  function clip(name, { at = 0, vary = 0 } = {}) {
+    if (!clips[name]) return;
+    const source = ctx.createBufferSource();
+    source.buffer = clips[name];
+    source.playbackRate.value = 1 + (Math.random() * 2 - 1) * vary;
+    source.connect(gainNode(VOLUME[name], master));
+    source.start(ctx.currentTime + at);
   }
 
-  const SOUNDS = {
-    button: () => tone(620, 0.05, 0.05, { type: 'triangle' }),
-    start: () => { for (let i = 0; i < 4; i++) puff(180, 0.07, 0.16, { at: i * 0.09 }); tone(42, 0.6, 0.09, { type: 'sawtooth', at: 0.36, to: 70 }); },
-    tick: () => puff(2600, 0.025, 0.13, { q: 6 }),
-    tock: () => puff(1700, 0.025, 0.1, { q: 6 }),
-    stalk: () => puff(900, 0.04, 0.11, { q: 3 }),
-    handbrakeOn: () => { for (let i = 0; i < 5; i++) puff(1500 + i * 90, 0.02, 0.1, { at: i * 0.045, q: 5 }); },
-    handbrakeOff: () => { puff(1100, 0.05, 0.1, { q: 4 }); puff(350, 0.12, 0.08, { at: 0.04 }); },
-    gear: () => { puff(420, 0.06, 0.16, { q: 2 }); puff(1300, 0.03, 0.07, { at: 0.05, q: 4 }); },
-    brakes: () => { tone(2100, 0.18, 0.008, { to: 1800 }); puff(3000, 0.16, 0.025, { q: 8 }); },
-    settle: () => puff(160, 0.14, 0.09),
-    check: () => { puff(500, 0.32, 0.07, { to: 1800, q: 1.5 }); tone(880, 0.09, 0.025, { at: 0.02 }); },
-    kerb: () => { tone(90, 0.16, 0.2, { to: 50 }); puff(300, 0.1, 0.14); tone(75, 0.12, 0.12, { at: 0.11, to: 45 }); },
-    thud: () => { tone(110, 0.24, 0.25, { to: 40 }); puff(700, 0.14, 0.18, { type: 'lowpass' }); puff(2400, 0.08, 0.04, { at: 0.02 }); },
-    bell: () => { for (const at of [0, 0.16]) { tone(2350, 0.35, 0.04, { at }); tone(3520, 0.25, 0.018, { at }); } },
-    horn: () => { for (const [at, length] of [[0.15, 0.16], [0.4, 0.3]]) for (const f of [405, 510]) tone(f, length, 0.045, { type: 'square', at }); },
-    fault: () => { tone(330, 0.14, 0.06, { type: 'triangle' }); tone(247, 0.24, 0.06, { type: 'triangle', at: 0.12 }); },
-    good: () => { tone(784, 0.16, 0.04); tone(1047, 0.24, 0.035, { at: 0.09 }); },
-    pass: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.45, 0.06, { at: i * 0.11 })),
-    fail: () => [392, 330, 262].forEach((f, i) => tone(f, 0.4, 0.06, { type: 'triangle', at: i * 0.16 })),
-    stall: () => { tone(60, 0.5, 0.16, { type: 'sawtooth', to: 22 }); for (let i = 0; i < 3; i++) puff(200, 0.09, 0.14, { at: 0.12 + i * 0.13 }); },
-    beep: () => tone(1000, 0.035, 0.022, { type: 'square' }),
-    bird: () => { const f = 2600 + Math.random() * 1400; for (let i = 0; i < 2 + Math.random() * 3; i++) tone(f, 0.07, 0.012, { at: i * 0.11, to: f * (1.15 + Math.random() * 0.2) }); },
+  const SPECIAL = {
+    button: () => clip('button', { vary: 0.03 }),
+    horn: () => clip('horn', { at: 0.15 }),
+    bird: () => clip(`bird${1 + Math.floor(Math.random() * 3)}`, { vary: 0.08 }),
   };
-  const play = (name) => { if (ctx && !muted && ctx.state === 'running') SOUNDS[name]?.(); };
+  const play = (name) => { if (ctx && !muted && ctx.state === 'running') (SPECIAL[name] ?? (() => clip(name)))(); };
 
   // ---- watching a round ----
   let seen = null;
@@ -160,19 +135,20 @@ export function createSound() {
     const car = round.car, running = !paused && !round.done, speed = Math.abs(car.v);
     const idle = running && !round.stalled ? 1 : 0;
     const revs = round.revs ?? (round.input.drive ? 0.25 : 0);
-    const pitch = 34 + speed * 13 + revs * 30;
-    for (const v of engine.voices) ease(v.o.frequency, pitch * v.ratio, 0.12);
-    ease(engine.filter.frequency, 170 + speed * 80 + revs * 260);
-    ease(engine.gain, idle * (0.028 + revs * 0.022 + Math.min(speed, 4) * 0.005), 0.15);
-    ease(road.gain, idle * Math.min(speed, 4) * 0.028);
-    ease(whine.gain, idle && car.v < -0.05 ? 0.012 : 0);
-    ease(whine.osc.frequency, 420 + speed * 260);
-    ease(air.gain, paused ? 0 : 0.035, 0.6);
-    ease(traffic.gain, paused ? 0 : passing(round, dt) * 0.22, 0.15);
+    const { engine, road, traffic, air, reverse } = loops;
+    // the engine recording is played faster as the car works harder
+    if (engine.source) ease(engine.source.playbackRate, 0.9 + Math.min(speed, 6) * 0.07 + revs * 0.3, 0.12);
+    ease(engine.tone.frequency, 600 + speed * 150 + revs * 700);
+    ease(engine.gain.gain, idle * (0.07 + revs * 0.06 + Math.min(speed, 4) * 0.012), 0.15);
+    ease(road.gain.gain, idle * Math.min(speed, 4) * 0.025);
+    ease(reverse.gain.gain, idle && car.v < -0.05 ? 0.04 : 0);
+    if (reverse.source) ease(reverse.source.playbackRate, 0.9 + Math.min(speed, 4) * 0.08);
+    ease(air.gain.gain, paused ? 0 : 0.08, 0.6);
+    ease(traffic.gain.gain, paused ? 0 : passing(round, dt) * 0.3, 0.15);
     if (paused) return;
 
     seen.time += dt;
-    if (seen.time > seen.birdAt) { play('bird'); seen.birdAt = seen.time + 5 + Math.random() * 9; }
+    if (seen.time > seen.birdAt) { play('bird'); seen.birdAt = seen.time + 6 + Math.random() * 10; }
     if (round.started && !seen.started) play('start');
     seen.started = round.started;
 
@@ -223,9 +199,10 @@ export function createSound() {
       if (muted) ctx?.suspend(); else wake();
       return muted;
     },
-    // for tests: how loud it is right now
+    // for tests: how loud it is right now, and which recordings have loaded
     get context() { return ctx; },
     get output() { return master; },
+    get loaded() { return [...Object.keys(clips), ...LOOPS.filter((name) => loops?.[name].source)]; },
     dispose() {
       document.removeEventListener('visibilitychange', onHidden);
       ctx?.close();

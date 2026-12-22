@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/cookie-consent.js"></script>
+<!-- Event snippet for Purchase conversion -->
+<script>
+function gtag_report_conversion(url, transactionId) {
+  var callback = function () {
+    if (typeof(url) != 'undefined' && url) {
+      window.location = url;
+    }
+  };
+  var consented = window.DriveflowCookieConsent && window.DriveflowCookieConsent.hasAccepted();
+  if (!consented || typeof gtag !== 'function') {
+    callback();
+    return false;
+  }
+  var payload = {
+    'send_to': 'AW-17936809057/aNt1CK3VrvobEOH49-hC',
+    'value': 1.0,
+    'currency': 'EUR',
+    'event_callback': callback
+  };
+  if (typeof transactionId === 'string' && transactionId) {
+    payload.transaction_id = transactionId;
+  }
+  gtag('event', 'conversion', payload);
+  return false;
+}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Your routes are unlocked | DriveFlow</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root { --ink: #1a1a1a; --muted: #666; --line: #ddd; --green: #2b8a3e; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: #fafafa radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+        background-size: 20px 20px;
+        -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 560px; margin: 0 auto; padding: 48px 20px 80px; text-align: center; }
+    h1 { margin: 12px 0 10px; font-size: clamp(30px, 8vw, 42px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; }
+    h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    .lead { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+    .btn { display: block; width: 100%; margin-top: 28px; padding: 18px 32px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 700 17px 'Inter', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: #333; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* One small line icon: a spinner while waiting, then the padlock opens */
+    .badge { position: relative; width: 40px; height: 40px; margin: 0 auto; }
+    .badge svg { width: 30px; height: 30px; margin: 5px; stroke-width: 1.8; }
+    .shackle { stroke-dasharray: 100; transition: stroke-dasharray 0.35s ease; }
+    /* Open = the right leg draws back; nothing moves, so nothing can be clipped */
+    .badge.open .shackle { stroke-dasharray: 79 100; }
+    .badge.waiting svg { visibility: hidden; }
+    .badge.waiting::after { content: ''; position: absolute; inset: 8px; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .reveal { animation: rise 0.5s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+    .centre { margin-top: 44px; text-align: left; }
+    .centre-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .centre-head span { color: var(--muted); font-size: 14px; }
+    .routes { margin: 0; padding: 0; list-style: none; }
+    .routes li { display: flex; align-items: center; gap: 14px; min-height: 68px; border-bottom: 1px solid var(--line); animation: rise 0.4s ease both; }
+    .route-icon { width: 22px; height: 22px; flex-shrink: 0; color: var(--green); }
+    .route-name { flex: 1; font-weight: 600; font-size: 16px; white-space: nowrap; }
+    .routes a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .routes a.open { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .note { margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .note a, .foot a { color: var(--ink); font-weight: 600; }
+
+    .app { display: flex; align-items: center; gap: 14px; margin-top: 32px; text-align: left; }
+    .app svg { width: 26px; height: 26px; flex-shrink: 0; stroke-width: 1.8; }
+    .app p { flex: 1; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .app strong { display: block; color: var(--ink); font-size: 15px; }
+    .app a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+    .tips { margin: 48px 0 0; padding: 0; list-style: none; text-align: left; }
+    .tips li { display: flex; gap: 14px; padding: 12px 0; font-size: 15px; line-height: 1.55; }
+    .tips svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+    .tips-title { margin-top: 48px; text-align: left; }
+    .tips-title + .tips { margin-top: 8px; }
+    .foot { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    @media (max-width: 420px) {
+        .routes li { flex-wrap: wrap; gap: 10px; padding: 12px 0; }
+        .routes a { padding: 0 14px; }
+        .app { flex-wrap: wrap; }
+        .app a { width: 100%; justify-content: center; }
+    }
+    @media (max-width: 360px) {
+        .routes li { gap: 8px; }
+        .routes a { padding: 0 11px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+</style>
+</head>
+<body>
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
+
+<main>
+    <div class="badge waiting" id="badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path class="shackle" pathLength="100" d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/></svg>
+    </div>
+
+    <div aria-live="polite">
+        <h1 id="title">Unlocking your routes</h1>
+        <p class="lead" id="lead">Confirming your payment. This takes a few seconds.</p>
+    </div>
+    <a class="btn" id="action" hidden></a>
+
+    <div id="centres"></div>
+
+    <div id="after" hidden>
+        <div class="app">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            <p><strong>Get the DriveFlow app for iPhone</strong>Log in with the same email and password.</p>
+            <a href="https://apps.apple.com/app/driveflow-test-prep/id6797528209">Get the app</a>
+        </div>
+
+        <h2 class="tips-title">Before you head out</h2>
+        <ul class="tips">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3.5 3.5 0 0 1 0 6.6M18 14.5c1.9.8 3 2.9 3 5.5"/></svg><span>On a learner permit, have your fully licensed driver beside you.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span>Put your phone in a holder and open the route before you move off.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></svg><span>Drive each route more than once, until the junctions feel familiar.</span></li>
+        </ul>
+        <p class="foot"><span id="receipt"></span>Find your routes again any time from your <a href="/dashboard.html">dashboard</a>.</p>
+    </div>
+</main>
+
+<script>
+(async function () {
+    const API = ["localhost", "127.0.0.1"].includes(location.hostname)
+        ? "http://localhost:8080"
+        : "https://driving-test-backend-production.up.railway.app";
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const intent = params.get('payment_intent');
+    const token = localStorage.getItem('auth_token');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = (ms) => new Promise((done) => setTimeout(done, calm ? 0 : ms));
+    const slugify = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+    // The client secret has no business staying in the address bar
+    if (intent) history.replaceState({}, '', `${location.pathname}?payment_intent=${encodeURIComponent(intent)}`);
+
+    let purchase = null;
+    try {
+        const saved = JSON.parse(sessionStorage.getItem('driveflow_purchase'));
+        if (saved && saved.intent === intent) purchase = saved;
+    } catch (_) {}
+
+    async function api(path, options = {}) {
+        const response = await fetch(API + path, {
+            ...options,
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+        return data;
+    }
+
+    // Anything that isn't success: say what happened and give one way forward
+    function stop(title, text, label, href) {
+        $('badge').className = 'badge';
+        $('title').textContent = title;
+        $('lead').textContent = text;
+        const action = $('action');
+        action.textContent = label;
+        action.href = href;
+        action.hidden = false;
+    }
+
+    if (!intent) return stop('Nothing to unlock here', 'Choose a test centre to get its routes.', 'Choose a centre', '/payment.html');
+    if (!token) return stop('Log in to see your routes', 'Log in with the account you paid with.', 'Log in', '/login.html');
+
+    let owned;
+    try {
+        const confirm = () => api('/routes/confirm-payment', { method: 'POST', body: JSON.stringify({ paymentIntentId: intent }) });
+        let result = await confirm();
+        for (let i = 0; i < 10 && result.status === 'processing'; i++) {
+            $('lead').textContent = 'Your bank is still processing the payment.';
+            await new Promise((done) => setTimeout(done, 3000));
+            result = await confirm();
+        }
+        if (result.status === 'processing') {
+            return stop('Payment still processing', 'Your routes unlock as soon as it clears. There is no need to pay again.', 'Check again', location.href);
+        }
+        if (result.status !== 'succeeded') {
+            return stop('Payment not completed', 'You have not been charged. Your choice is waiting at the checkout.', 'Back to checkout', '/payment.html');
+        }
+
+        const has = (list) => !purchase || purchase.centres.every((name) => list.some((c) => c.name === name));
+        owned = (await api('/routes/my-centres')).centres || [];
+        if (!has(owned)) {
+            await api('/routes/reconcile-my-payments', { method: 'POST' });
+            owned = (await api('/routes/my-centres')).centres || [];
+            if (!has(owned)) throw new Error('Access not ready');
+        }
+    } catch (err) {
+        console.error('Unlock failed:', err);
+        return stop('Still unlocking', 'We could not confirm your access yet. If you were charged, do not pay again. Try once more, or email liam@driveflow.ie.', 'Try again', location.href);
+    }
+
+    const names = purchase ? purchase.centres : owned.slice(0, 3).map((c) => c.name);
+    const config = await fetch('/routes-config.json').then((r) => r.json()).catch(() => ({}));
+    const centres = await Promise.all(names.map(async (name) => {
+        const slug = slugify(name);
+        const apiSlug = (config[slug] && config[slug].apiSlug) || slug;
+        const centre = { name, page: `/${slug}-routes.html`, apiSlug, routes: [] };
+        try {
+            const access = await api(`/routes/generate-${apiSlug}-token`, { method: 'POST' });
+            centre.token = access.accessToken;
+            centre.routes = (await api(`/routes/${apiSlug}-data/${centre.token}`)).routes || [];
+        } catch (err) {
+            console.error(`Routes for ${name}:`, err);
+        }
+        return centre;
+    }));
+
+    const el = (tag, props = {}, ...children) => {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...children);
+        return node;
+    };
+    // First visit only: a refresh shouldn't replay the party or count a second sale
+    const seenKey = `driveflow_unlocked_${intent}`;
+    const firstTime = !sessionStorage.getItem(seenKey);
+    sessionStorage.setItem(seenKey, '1');
+    if (firstTime) gtag_report_conversion(undefined, intent);
+
+    const badge = $('badge');
+    badge.className = 'badge';
+    await wait(200);
+    badge.classList.add('open');
+    if (firstTime) celebrate();
+
+    const title = names.length === 1 ? `${names[0]} is unlocked` : `${names.length} centres unlocked`;
+    const expiry = owned.find((c) => c.name === names[0]);
+    const until = expiry && new Date(expiry.expiresAt).getFullYear() < 2090
+        ? ` Yours until ${new Date(expiry.expiresAt).toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' })}.`
+        : '';
+    $('title').textContent = title;
+    $('title').className = 'reveal';
+    $('lead').textContent = `Your routes are ready to drive right now.${until}`;
+    $('lead').className = 'lead reveal';
+    document.title = `${title} | DriveFlow`;
+
+    const icon = () => {
+        const holder = el('span');
+        holder.innerHTML = '<svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>';
+        return holder.firstChild;
+    };
+
+    let order = 0;
+    for (const centre of centres) {
+        const section = el('section', { className: 'centre reveal' });
+        section.append(el('div', { className: 'centre-head' },
+            el('h2', { textContent: centre.name }),
+            el('span', { textContent: centre.routes.length ? `${centre.routes.length} route${centre.routes.length === 1 ? '' : 's'}` : '' })));
+
+        if (!centre.routes.length) {
+            const note = el('p', { className: 'note', textContent: 'Your access is active. ' });
+            note.append(el('a', { href: centre.page, textContent: `Open the ${centre.name} routes` }));
+            section.append(note);
+        } else {
+            const list = el('ul', { className: 'routes' });
+            centre.routes.forEach((route, i) => {
+                const url = (kind) => `${API}/routes/${centre.apiSlug}-${kind}/${centre.token}/${route.id}`;
+                const row = el('li', {}, icon(), el('span', { className: 'route-name', textContent: `Route ${i + 1}` }));
+                row.style.animationDelay = `${0.15 + order++ * 0.08}s`;
+                if (route.manoeuvre) row.append(el('a', { href: url('manoeuvre'), textContent: 'Manoeuvres' }));
+                const open = el('a', { href: url('route'), className: 'open', textContent: 'Drive' });
+                open.setAttribute('aria-label', `Drive ${centre.name} route ${i + 1}`);
+                row.append(open);
+                list.append(row);
+            });
+            section.append(list);
+        }
+        $('centres').append(section);
+    }
+
+    const action = $('action');
+    action.textContent = 'Go to routes';
+    action.href = centres.length === 1 ? `${centres[0].page}#routes` : '/dashboard.html';
+    action.className = 'btn reveal';
+    action.hidden = false;
+
+    if (purchase) $('receipt').textContent = `You paid €${(purchase.total / 100).toFixed(2)}. `;
+    $('after').hidden = false;
+
+    // A light burst from both sides of the screen; never blocks clicks
+    function celebrate() {
+        if (calm) return;
+        const canvas = el('canvas');
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        ctx.scale(ratio, ratio);
+
+        const colours = ['#f2c94c', '#2b8a3e', '#3b82f6', '#f472b6', '#fb923c'];
+        const count = width < 600 ? 40 : 70; // per side
+        const reach = Math.min(width, 1200) / 1200;
+        const pieces = [];
+        for (const side of [-1, 1]) {
+            for (let i = 0; i < count; i++) {
+                pieces.push({
+                    x: side < 0 ? -10 : width + 10,
+                    y: height * (0.45 + Math.random() * 0.3),
+                    vx: -side * (4 + Math.random() * 11) * (0.45 + reach * 0.55),
+                    vy: -(4 + Math.random() * 10),
+                    size: 6 + Math.random() * 5,
+                    angle: Math.random() * Math.PI,
+                    spin: (Math.random() - 0.5) * 0.3,
+                    colour: colours[i % colours.length]
+                });
+            }
+        }
+
+        const duration = 3200;
+        const start = performance.now();
+        let last = start;
+        requestAnimationFrame(function frame(now) {
+            const elapsed = now - start;
+            const step = Math.min((now - last) / 16.7, 3);
+            last = now;
+            ctx.clearRect(0, 0, width, height);
+            if (elapsed >= duration) return canvas.remove();
+            ctx.globalAlpha = 0.85 * Math.min(1, (duration - elapsed) / 900);
+            for (const p of pieces) {
+                p.vx *= Math.pow(0.975, step);
+                p.vy = Math.min(p.vy + 0.25 * step, 3.2);
+                p.x += p.vx * step;
+                p.y += p.vy * step;
+                p.angle += p.spin * step;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.fillStyle = p.colour;
+                ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                ctx.restore();
+            }
+            requestAnimationFrame(frame);
+        });
+    }
+})();
+</script>
+</body>
+</html>
