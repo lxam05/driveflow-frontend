@@ -13,174 +13,7 @@
 <link rel="apple-touch-icon" href="https://www.driveflow.ie/favicon.png">
 <title>Theory Test — DriveFlow | Practice Irish Theory Test Questions 2025</title>
 
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
-    :root {
-        --bg-main: #fafafa;
-        --bg-main-pattern: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-        --bg-elevated: #f9f9f9;
-        --bg-card: #f9f9f9;
-        --bg-card-soft: #fafafa;
-        --bg-card-smaller: #f5f5f5;
-        --border-subtle: #eee;
-        --border-strong: #ddd;
-        --primary: #1a1a1a;
-        --primary-soft: rgba(26, 26, 26, 0.08);
-        --accent: #e6b800;
-        --accent-soft: rgba(230, 184, 0, 0.15);
-        --accent-orange: #f97316;
-        --accent-red: #ef4444;
-        --text-main: #1a1a1a;
-        --text-muted: #666;
-        --text-soft: #555;
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
-        --radius-lg: 22px;
-        --radius-xl: 26px;
-        --blur: 18px;
-        --primary-blue: #1a1a1a;
-        --primary-blue-dark: #333;
-        --accent-purple: #e6b800;
-        --text-dark: #1a1a1a;
-        --text-light: #666;
-        --button-bg: #1a1a1a;
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: var(--bg-main);
-        background-image: var(--bg-main-pattern);
-        background-size: 20px 20px;
-        color: var(--text-main);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-
-    .container {
-        max-width: 1200px;
-        margin: 16px auto 40px;
-        padding: 0 20px 40px;
-    }
-
-    .page-header {
-        position: relative;
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 40px;
-        margin-bottom: 40px;
-        text-align: center;
-        transition: border-color 0.18s ease-out, background 0.18s ease-out;
-    }
-    
-    .page-header:hover {
-        border-color: var(--border-strong);
-    }
-
-    .page-header h1 {
-        margin: 0 0 12px;
-        color: var(--text-main);
-        font-size: 32px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-
-    .page-header p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 16px;
-    }
-
-    .resources-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 18px;
-        margin-bottom: 40px;
-    }
-
-    .resource-card {
-        position: relative;
-        border-radius: var(--radius-xl);
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-card);
-        padding: 28px;
-        transition: transform 0.18s ease-out, box-shadow 0.18s ease-out,
-                    border-color 0.18s ease-out;
-        text-decoration: none;
-        color: var(--text-main);
-        display: block;
-    }
-
-    .resource-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
-        border-color: var(--border-strong);
-    }
-
-    .resource-card h3 {
-        margin: 0 0 12px;
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--text-main);
-        letter-spacing: -0.01em;
-    }
-
-    .resource-card p {
-        margin: 0 0 20px;
-        color: var(--text-muted);
-        line-height: 1.6;
-        font-size: 14px;
-    }
-
-    .resource-link {
-        color: var(--accent);
-        font-weight: 600;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.18s ease-out;
-        font-size: 13px;
-    }
-
-    .resource-link:hover {
-        color: var(--button-bg);
-        gap: 12px;
-    }
-
-    .resource-link::after {
-        content: '→';
-        font-size: 16px;
-    }
-
-    .btn-back {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 10px 18px;
-        border-radius: 999px;
-        border: none;
-        background: #1a1a1a;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 13px;
-        transition: all 0.18s ease-out;
-    }
-
-    .btn-back:hover {
-        transform: translateY(-1px);
-        background: #333;
-    }
-</style>
+<link rel="stylesheet" href="theory.css?v=3">
 <meta name="apple-itunes-app" content="app-id=6797528209">
 <meta property="og:image" content="https://www.driveflow.ie/images/driveflow-phones.jpg">
 </head>
@@ -188,36 +21,44 @@
 <script src="/site-header.js?v=2"></script>
 <site-header></site-header>
 
-<div class="container">
-    <div class="page-header">
+<main class="wrap">
+    <div class="head">
         <h1>Theory Test Resources</h1>
         <p>Everything you need to pass your Irish theory test</p>
     </div>
 
-    <div class="resources-grid">
-        <a href="mock-test.html" class="resource-card">
-            <h3>Mock Test</h3>
+    <section class="lead">
+        <div>
+            <h2>Mock Test</h2>
             <p>Take a full 40-question mock exam with a 45-minute timer. Practice under real test conditions.</p>
-            <span class="resource-link">Start Mock Test</span>
-        </a>
+            <a href="mock-test.html" class="btn">Start Mock Test</a>
+        </div>
+        <div class="standing" id="standing">
+            <b>35<span>/40</span></b>
+            <p class="muted">to pass</p>
+        </div>
+    </section>
 
-        <a href="practice-theory-questions.html" class="resource-card">
-            <h3>Practice Questions</h3>
-            <p>Practice by topic with unlimited questions. Get instant feedback and explanations.</p>
-            <span class="resource-link">View Topics</span>
-        </a>
+    <section class="part">
+        <h2>Practice Questions</h2>
+        <p>Practice by topic with unlimited questions. Get instant feedback and explanations.</p>
+        <a href="practice-theory-questions.html" class="more-link">View Topics →</a>
+        <div class="topics"><a href="topics.html?topic=controlofthevehicle" class="topic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M2.8 10.5 9.6 11.5M21.2 10.5l-6.8 1M12 14.5v7"/></svg><div><h3>Control of the Vehicle</h3><p>Master vehicle controls, handling, and technical aspects of driving safely.</p><span class="muted">236 questions</span></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="topics.html?topic=legalmattersrulesoftheroad" class="topic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M4 7h16M4 7l-2.5 6a3 3 0 0 0 5 0zM20 7l-2.5 6a3 3 0 0 0 5 0z"/></svg><div><h3>Legal Matters/Rules of the Road</h3><p>Learn the legal requirements, rules, and regulations for driving in Ireland.</p><span class="muted">99 questions</span></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="topics.html?topic=managingrisk" class="topic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 22 20H2zM12 10v4M12 17h.01"/></svg><div><h3>Managing Risk</h3><p>Understand risk assessment, hazard recognition, and defensive driving techniques.</p><span class="muted">418 questions</span></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="topics.html?topic=safeandresponsibledriving" class="topic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 6v5.5c0 5-3.4 8.3-8 9.7-4.6-1.4-8-4.7-8-9.7V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><h3>Safe and Responsible Driving</h3><p>Practice safe driving behaviors, responsibility, and awareness on the road.</p><span class="muted">28 questions</span></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="topics.html?topic=questions-to-work-on" class="topic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 3.5v5h5"/></svg><div><h3>Questions to Work on</h3><p>Review questions you've answered incorrectly to improve your understanding.</p><span class="muted" data-mine="wrong"></span></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="topics.html?topic=starred" class="topic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg><div><h3>Starred</h3><p>Access your starred questions for quick review and practice.</p><span class="muted" data-mine="starred"></span></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </section>
 
-        <a href="checklist.html" class="resource-card">
-            <h3>Test Day Checklist</h3>
-            <p>Everything you need to know and bring on test day.</p>
-            <span class="resource-link">View Checklist</span>
-        </a>
-    </div>
+    <section class="part">
+        <h2>Before your test</h2>
+        <div class="topics">
+            <a href="checklist.html" class="topic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 13l2.5 2.5 4.5-5"/></svg><div><h3>Test Day Checklist</h3><p>Everything you need to know and bring on test day.</p><span class="muted">View Checklist</span></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="how-to-book-theory-test.html" class="topic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg><div><h3>How to Book Your Theory Test</h3><p>Not booked yet? The steps, in order.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+    </section>
 
-    <div style="text-align: center;">
-        <a href="index.html" class="btn-back" id="backToHome">← Back to Home</a>
-    </div>
+    <div class="three"><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M12 8v5M12 16h.01"/></svg><h3>Road signs quiz</h3><p class="muted">Ten signs, takes two minutes.</p><a href="road-signs.html">Try the quiz →</a></div><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></svg><h3>Test routes</h3><p class="muted">The roads around your test centre.</p><a href="routes.html">Find your centre →</a></div><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 14h.01"/></svg><h3>Daily game</h3><p class="muted">Junction of the day.</p><a href="daily/">Play today's →</a></div></div>
+    <a href="index.html" class="back" id="backToHome">← Back to Home</a>
+</main>
 
+<script src="theory-quiz.js?v=1"></script>
 <script>
     // Store the current section when navigating to theory-test.html
     // Check if we came from index.html and store the section
@@ -245,8 +86,5 @@
         }
     });
 </script>
-</div>
-
 </body>
 </html>
-

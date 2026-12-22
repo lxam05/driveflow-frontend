@@ -167,3 +167,66 @@ h3{font-size:16px;font-weight:600;line-height:1.35}
  .signal-image{max-width:300px}
  .component-item{display:block}.component-item h3{margin-bottom:12px}
 }
+
+/* Theory test hub and the pages under it */
+.narrow{max-width:760px}
+.lead{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:40px 0 44px;border-top:1px solid var(--line)}
+.lead p{color:var(--soft);max-width:30rem;margin:8px 0 22px}
+a.btn{display:inline-block;text-decoration:none}
+.standing{text-align:right;flex:none}.standing b{display:block;font-size:72px;line-height:1;letter-spacing:-.05em;font-weight:800}.standing b span{color:#b5b5b0}
+.standing p{margin:6px 0 0}.standing .dots{width:200px;margin:14px 0 0 auto}
+.part{border-top:1px solid var(--line);padding:40px 0}
+.part>p{color:var(--soft);margin-top:8px}
+.part .topics{margin:22px 0 0;border-bottom:0}.part .topic:last-child{border-bottom:0;padding-bottom:0}
+.part>.btn{margin-top:22px}
+.more-link{display:inline-block;margin-top:10px;font-weight:600;font-size:14px;text-underline-offset:4px}
+.topic h3{font-size:18px}.topic:hover h3{text-decoration:underline;text-underline-offset:5px}
+.topic .muted:empty{display:none}
+.two{columns:2;column-gap:48px}.two li{break-inside:avoid}
+.foot{text-align:center;border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px}.foot a{margin:0 10px}
+
+/* Checklist and booking guide */
+.item{padding:16px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0;padding-bottom:0}.item p{color:var(--soft);margin-top:4px}
+.part h2+.item{margin-top:8px}
+.part a{text-underline-offset:4px}
+.step ul{margin:10px 0 0 20px}.step li{padding:4px 0}.step>p{margin-top:10px}
+.highlight-box{margin-top:18px;padding-left:18px;border-left:3px solid var(--accent)}.highlight-box ul{margin:6px 0 0 20px}
+
+/* Practice and mock test */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tools{display:flex;align-items:center;gap:20px;padding-bottom:14px;font-size:14px}
+.tools label{flex:1;min-width:0}
+.tools select,.tools button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer}
+.tools select{width:100%;max-width:22rem;border-bottom:1px solid #d4d4d0;padding:6px 0;border-radius:0}
+.tools button{font-weight:600;white-space:nowrap;padding:6px 0}
+.tools button[aria-pressed=true] #starIcon{color:var(--accent)}
+.bar{height:4px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s var(--ease)}
+.score b#timer{font-variant-numeric:tabular-nums}.score b.low{color:var(--bad)}
+.quiz .q{text-align:left;margin:8px 0 20px}.quiz .kind{text-align:left;margin:0}
+.grid.list{grid-template-columns:1fr}
+.list .opt{min-height:66px;border:0;border-bottom:1px solid var(--line);padding:14px 12px}.list .opt:last-child{border-bottom:0}
+.quiz .said,.quiz .explain{text-align:left;margin-left:0}
+.quiz .actions{margin-top:20px}
+.empty{padding:36px 0;text-align:center;border-top:1px solid var(--line);margin-top:20px}.empty .btn{margin-top:18px}
+.history{list-style:none;margin-top:14px}
+.history li{display:grid;grid-template-columns:92px 1fr 52px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.history .track{position:relative;height:8px;border-radius:9px;background:var(--line)}
+.history .track i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--ink)}.history li.pass .track i{background:var(--accent)}
+.history .track::after{content:"";position:absolute;left:87.5%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.history b{text-align:right}
+.results .part{text-align:left;margin-top:36px;padding-bottom:0}
+.results .actions{justify-content:center;flex-wrap:wrap;margin-top:24px}
+.missed .row{display:block}.missed .row p{color:var(--soft);margin-top:4px;font-size:15px}
+.missed{text-align:left}
+
+@media (max-width:760px){
+ .lead{display:block;padding:28px 0 32px}
+ .standing{text-align:left;margin-top:24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+ .standing b{font-size:40px}.standing .dots{width:100%;margin:10px 0 0}
+ .part{padding:30px 0}.two{columns:1}
+ .tools{flex-wrap:wrap;gap:8px 20px}.tools label{flex-basis:100%}
+ .list .opt{min-height:56px;padding:10px 4px}.list .opt.ok,.list .opt.no{padding-left:12px}
+ .quiz .actions{position:sticky;bottom:0;background:#fafafa;padding:10px 0}
+}
+.standing .dots{grid-auto-columns:22px;justify-content:end}
+@media (max-width:760px){.standing .dots{justify-content:start}}
