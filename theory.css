@@ -2,7 +2,7 @@
    no boxes, sections split by thin lines, line icons, one clear heading per page. */
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-:root{--ink:#151515;--soft:#3d3d3a;--mute:#6b6b68;--line:#e6e6e3;--accent:#e6b800;--bad:#d9534f;--ease:cubic-bezier(.215,.61,.355,1)}
+:root{--ink:#151515;--soft:#3d3d3a;--mute:#6b6b68;--line:#e6e6e3;--rule:#d2d2cd;--accent:#e6b800;--bad:#d9534f;--ease:cubic-bezier(.215,.61,.355,1)}
 html,body{overflow-x:clip}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
  background-color:#fafafa;background-image:linear-gradient(90deg,rgba(250,250,250,0) 0,#fafafa calc(50% - 34rem),#fafafa calc(50% + 34rem),rgba(250,250,250,0) 100%),radial-gradient(circle,rgba(0,0,0,.16) 1px,transparent 1px);
@@ -32,9 +32,11 @@ h3{font-size:16px;font-weight:600;line-height:1.35}
 .back{display:block;text-align:center;padding:8px 0 48px;font-size:14px;text-underline-offset:4px;color:var(--soft)}
 
 /* Test Theory: the list of topics */
-.topics{border-top:1px solid var(--line);margin-bottom:24px}
-.topic{display:grid;grid-template-columns:28px 1fr 20px;gap:24px;align-items:center;padding:26px 4px;border-bottom:1px solid var(--line);text-decoration:none}
-.topic h2{font-size:22px}.topic p{color:var(--soft);margin-top:4px}
+.topics{border-top:1px solid var(--rule);margin-bottom:24px}
+.topic{display:grid;grid-template-columns:28px 1fr 20px;gap:24px;align-items:center;padding:36px 12px;border-bottom:1px solid var(--rule);text-decoration:none}
+.topic h2{font-size:22px}.topic p{color:var(--soft);margin-top:6px}
+.topic .muted{display:block;margin-top:8px}
+@media (hover:hover){.topic:hover{background:#f0f0ed}}
 .topic .go{width:20px;height:20px;transition:transform .2s var(--ease)}
 .topic:hover h2{text-decoration:underline;text-underline-offset:5px}
 .topic:hover .go{transform:translateX(4px)}
@@ -159,7 +161,7 @@ h3{font-size:16px;font-weight:600;line-height:1.35}
  .big{font-size:80px}
  .signs{grid-template-columns:repeat(3,1fr);gap:20px 14px}
  .three,.tips-grid{grid-template-columns:1fr;gap:28px}
- .topic{gap:16px;padding:20px 0}.topic h2{font-size:19px}.topic p{font-size:14px}
+ .topic{gap:16px;padding:28px 4px}.topic h2{font-size:19px}.topic p{font-size:14px}
  .question-list{columns:1}
  .flashcard{min-height:300px}.deck .btn{padding:12px 16px;font-size:14px}
  .signal-card{display:block;padding:32px 0}
@@ -176,8 +178,10 @@ a.btn{display:inline-block;text-decoration:none}
 .standing{text-align:right;flex:none}.standing b{display:block;font-size:72px;line-height:1;letter-spacing:-.05em;font-weight:800}.standing b span{color:#b5b5b0}
 .standing p{margin:6px 0 0}.standing .dots{width:200px;margin:14px 0 0 auto}
 .part{border-top:1px solid var(--line);padding:40px 0}
+.lead~.part{border-top:2px solid var(--rule);padding:60px 0}
 .part>p{color:var(--soft);margin-top:8px}
-.part .topics{margin:22px 0 0;border-bottom:0}.part .topic:last-child{border-bottom:0;padding-bottom:0}
+.part .topics{margin:22px 0 0;border-bottom:0}.part .topic:last-child{border-bottom:0}
+.part:has(>.topics:last-child){padding-bottom:24px!important}
 .part>.btn{margin-top:22px}
 .more-link{display:inline-block;margin-top:10px;font-weight:600;font-size:14px;text-underline-offset:4px}
 .topic h3{font-size:18px}.topic:hover h3{text-decoration:underline;text-underline-offset:5px}
@@ -223,7 +227,7 @@ a.btn{display:inline-block;text-decoration:none}
  .lead{display:block;padding:28px 0 32px}
  .standing{text-align:left;margin-top:24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
  .standing b{font-size:40px}.standing .dots{width:100%;margin:10px 0 0}
- .part{padding:30px 0}.two{columns:1}
+ .part{padding:30px 0}.lead~.part{padding:44px 0}.two{columns:1}
  .tools{flex-wrap:wrap;gap:8px 20px}.tools label{flex-basis:100%}
  .list .opt{min-height:56px;padding:10px 4px}.list .opt.ok,.list .opt.no{padding-left:12px}
  .quiz .actions{position:sticky;bottom:0;background:#fafafa;padding:10px 0}
