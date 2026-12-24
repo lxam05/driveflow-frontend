@@ -33,7 +33,7 @@ body{margin:0;padding:0;min-height:100vh;font-family:'Inter',sans-serif;backgrou
 <script src="/site-header.js?v=2"></script>
 <site-header></site-header>
 <div class="container">
-<div class="page-header"><h1>Privacy Policy</h1><p class="updated">Last updated: 14 December 2026</p></div>
+<div class="page-header"><h1>Privacy Policy</h1><p class="updated">Last updated: 23 December 2026</p></div>
 
 <div class="content-section">
 <p>DriveFlow ("we", "our", "us") respects your privacy. This Privacy Policy explains how we collect, use, share, retain, and delete personal information when you use <strong>www.driveflow.ie</strong> and the <strong>DriveFlow mobile app</strong> (together, the "Services").</p>
@@ -52,6 +52,7 @@ body{margin:0;padding:0;min-height:100vh;font-family:'Inter',sans-serif;backgrou
 <li><strong>Contact and support messages</strong> — information you submit through contact forms or by email.</li>
 <li><strong>Authentication tokens</strong> — on the website, a session/auth token may be stored in your browser (for example in localStorage). In the mobile app, authentication tokens are stored using SecureStore on your device.</li>
 <li><strong>Technical and usage data</strong> — such as IP address, device/browser type, pages viewed, and similar diagnostic data needed for security, rate limiting, and (with consent on the website) analytics.</li>
+<li><strong>Location (mobile app only)</strong> — if you allow it, the app uses your precise or approximate location while you are navigating a route, to show where you are and give spoken directions. To guide you to the start of a route, your location is sent to <strong>Mapbox</strong>, our map provider, which may also collect anonymised map usage data (you can turn this off in the app's Settings). DriveFlow does not store your location on its servers. You can refuse or withdraw location access in your phone settings; turn-by-turn navigation will then not work.</li>
 <li><strong>Visit counts</strong> — we count page views ourselves without cookies. We keep the page viewed, the website you came from, whether you used a phone or computer, and a one-way code that changes every day so a visitor is counted once. We do not store your IP address for this.</li>
 </ul>
 </div>
@@ -86,7 +87,7 @@ body{margin:0;padding:0;min-height:100vh;font-family:'Inter',sans-serif;backgrou
 <h2>4. Payments and Purchases</h2>
 <ul>
 <li><strong>Website purchases</strong> are processed by Stripe. DriveFlow does not store your full card details.</li>
-<li><strong>App purchases</strong> (including test-centre access) are processed through the Apple App Store and managed with RevenueCat. Apple and RevenueCat process payment information according to their own policies. DriveFlow receives purchase/entitlement information needed to unlock content.</li>
+<li><strong>App purchases</strong> (including test-centre access) are processed through the Apple App Store or Google Play and managed with RevenueCat. Apple, Google and RevenueCat process payment information according to their own policies. DriveFlow receives purchase/entitlement information needed to unlock content.</li>
 </ul>
 </div>
 
@@ -116,7 +117,8 @@ body{margin:0;padding:0;min-height:100vh;font-family:'Inter',sans-serif;backgrou
 <p>We share personal data with the processors and platforms needed to run the Services, including:</p>
 <ul>
 <li>Apple (Sign in with Apple; App Store purchases)</li>
-<li>Google (Sign-In where used; Analytics/Ads on the website with consent)</li>
+<li>Google (Sign-In where used; Google Play purchases; Analytics/Ads on the website with consent)</li>
+<li>Mapbox (maps and navigation in the mobile app, including location as described above)</li>
 <li>RevenueCat (app purchase entitlements)</li>
 <li>Stripe (website payments)</li>
 <li>MailerSend (transactional email)</li>
@@ -129,7 +131,7 @@ body{margin:0;padding:0;min-height:100vh;font-family:'Inter',sans-serif;backgrou
 
 <div class="content-section">
 <h2>9. International Data Transfers</h2>
-<p>Some providers (including Apple, Google, RevenueCat, Stripe, MailerSend, Railway, Cloudflare, and OpenAI) may process data in countries outside Ireland/the EEA, including the United States. Where required, we rely on appropriate safeguards such as the providers' standard contractual clauses or other lawful transfer mechanisms.</p>
+<p>Some providers (including Apple, Google, Mapbox, RevenueCat, Stripe, MailerSend, Railway, Cloudflare, and OpenAI) may process data in countries outside Ireland/the EEA, including the United States. Where required, we rely on appropriate safeguards such as the providers' standard contractual clauses or other lawful transfer mechanisms.</p>
 </div>
 
 <div class="content-section">
@@ -146,7 +148,7 @@ body{margin:0;padding:0;min-height:100vh;font-family:'Inter',sans-serif;backgrou
 </div>
 
 <div class="content-section">
-<h2>11. Account Deletion</h2>
+<h2 id="delete-account">11. Account Deletion</h2>
 <p>If you have a DriveFlow account in the mobile app, you can delete it in-app:</p>
 <ul>
 <li>Open the app and go to <strong>Account</strong></li>
