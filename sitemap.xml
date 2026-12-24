@@ -99,7 +99,7 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/hand-signals.html</loc>
-    <lastmod>2026-07-15</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -994,7 +994,7 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/guides/driving-test-waiting-times-by-centre.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1205,6 +1205,12 @@
   <url>
     <loc>https://www.driveflow.ie/guides/roads-to-practise-before-driving-test.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.driveflow.ie/guides/driving-test-days-and-times.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
