@@ -586,8 +586,14 @@ function gtag_report_conversion(url, transactionId) {
 </head>
 <body>
 <script src="/site-header.js?v=2"></script>
+    <script src="/test-date.js"></script>
 <site-header></site-header>
 
+<style>
+    .back-to-drive { display: inline-block; margin-bottom: 14px; color: inherit; font-weight: 600; text-decoration: none; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(28px); } }
+    @media (prefers-reduced-motion: no-preference) { .from-plan .payment-container { animation: arrive .5s ease; } }
+</style>
 <div class="payment-container">
     <div class="payment-layout">
         <!-- Main Content -->
@@ -597,6 +603,13 @@ function gtag_report_conversion(url, transactionId) {
                     <!-- Pre-checkout Screen -->
                     <div class="pre-checkout-screen" id="preCheckoutScreen">
                         <h1>Pass the Driving Test With Confidence</h1>
+                        <script>
+                            // Arrived from the home page's plan: ease in, and offer the way back to the map
+                            if (new URLSearchParams(location.search).get('from') === 'plan') {
+                                document.documentElement.classList.add('from-plan');
+                                document.currentScript.previousElementSibling.insertAdjacentHTML('beforebegin', '<a class="back-to-drive" href="index.html">← Back to the drive</a>');
+                            }
+                        </script>
 
                         <h2 class="step-title">Choose your package</h2>
                         <div class="packages">

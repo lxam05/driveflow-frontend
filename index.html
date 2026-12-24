@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="https://www.driveflow.ie/favicon.png">
   <title>Practice Real Irish Driving Test Routes Before Test Day | DriveFlow</title>
   <style>
+
     * {
       margin: 0;
       padding: 0;
@@ -37,267 +38,6 @@
       line-height: 1.5;
     }
 
-    /* Hero */
-    .hero {
-      padding: 3rem 3rem 4rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .hero-top {
-      display: flex;
-      gap: 3rem;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-
-    .hero-content {
-      flex: 1;
-      max-width: 100%;
-    }
-
-    .hero-cta-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .app-now-card {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin: 0;
-      padding: 0.5rem 0.9rem;
-      border: 2px solid #1a1a1a;
-      border-radius: 8px;
-      background: transparent;
-      color: #1a1a1a;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-
-    .app-now-card:hover {
-      background: #1a1a1a;
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .app-now-card svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    .app-now-card span {
-      color: inherit;
-    }
-
-    .hero-review {
-      flex: 0 0 360px;
-      margin-top: -3.5rem;
-      background: #f9f9f9;
-      border: 1px solid #eee;
-      border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    .hero-review .stars {
-      display: flex;
-      gap: 0.2rem;
-      color: #e6b800;
-      font-size: 1.6rem;
-      line-height: 1;
-      margin-bottom: 0.75rem;
-    }
-
-    /* Stars start grey and light up one by one once the card is on screen (.play) */
-    .hero-review.animate .stars span {
-      color: #ddd;
-    }
-
-    .hero-review.animate.play .stars span {
-      animation: starFill 0.2s ease-out forwards;
-      animation-delay: calc(var(--i) * 0.1s);
-    }
-
-    @keyframes starFill {
-      to { color: #e6b800; }
-    }
-
-    .hero-review .reviewer {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #1a1a1a;
-      margin-bottom: 0.25rem;
-    }
-
-    .hero-review .review-location {
-      font-size: 0.85rem;
-      color: #666;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-review .review-quote {
-      font-size: 0.95rem;
-      color: #444;
-      line-height: 1.6;
-      margin: 0;
-      font-style: italic;
-    }
-
-    .hero-title-wrap {
-      position: relative;
-      display: inline-block;
-      margin-top: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(3.5rem, 8vw, 5rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin: 0;
-      line-height: 1.15;
-      /* the tight letter-spacing lets the last "s" poke past the box, where the reveal would slice it off */
-      padding-right: 0.08em;
-      clip-path: inset(0 100% 0 0);
-      animation: heroTextReveal 1.8s ease-out forwards;
-    }
-
-    .hero-title-car {
-      position: absolute;
-      left: -80px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 1.35em;
-      height: 2.1em;
-      font-size: clamp(3.5rem, 8vw, 5rem);
-      background-image: url("car.png");
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      animation: heroCarDrive 1.8s ease-out forwards;
-      pointer-events: none;
-    }
-
-    @keyframes heroTextReveal {
-      from { clip-path: inset(0 100% 0 0); }
-      to { clip-path: inset(0 0 0 0); }
-    }
-
-    @keyframes heroCarDrive {
-      from { left: -80px; transform: translateY(-50%); }
-      to { left: 100%; transform: translateY(-50%); }
-    }
-
-    .hero .hero-tagline {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #444;
-      margin: 0 0 1rem 0;
-      letter-spacing: -0.02em;
-    }
-
-    .hero .subtext {
-      font-size: 1.1rem;
-      color: #555;
-      max-width: 560px;
-      margin-bottom: 2rem;
-    }
-
-    .hero .subtext a,
-    .hero .subtext a:link,
-    .hero .subtext a:visited {
-      color: #555;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .hero .subtext a:hover {
-      color: #333;
-    }
-
-    .hero-cta {
-      display: inline-block;
-      padding: 0.875rem 1.75rem;
-      background: #1a1a1a;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 8px;
-      transition: background 0.2s ease, transform 0.2s ease;
-      margin-bottom: 2rem;
-    }
-
-    .hero-cta:hover {
-      background: #333;
-      transform: translateY(-1px);
-    }
-
-    .hero-bottom-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 2rem;
-      width: 100%;
-      max-width: 100%;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .hero-cta-group .hero-cta {
-      margin-bottom: 0;
-    }
-
-    .hero-cta-secondary {
-      background: transparent;
-      color: #1a1a1a;
-      border: 2px solid #1a1a1a;
-    }
-
-    .hero-cta-secondary:hover {
-      background: #1a1a1a;
-      color: #fff;
-    }
-
-    .hero-bottom-row .hero-cta {
-      margin-bottom: 0;
-    }
-
-    /* "Get the Routes" and the app button: side by side, same size */
-    .hero-cta-group .hero-cta,
-    .hero-cta-group .app-now-card {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
-      width: 14rem;
-      height: 3.25rem;
-      margin: 0;
-      padding: 0 1rem;
-      font-size: 1rem;
-      white-space: nowrap;
-    }
-
-    .hero-cta-group .app-now-card svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    .hero-image-wrapper {
-      margin-top: 4rem;
-    }
-
     /* Today's game: a small card in the bottom right corner */
     .daily-card { position: fixed; right: 24px; bottom: 24px; width: 372px; z-index: 900; background: #fff; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,.16), 0 0 0 1px rgba(0,0,0,.05); overflow: hidden; text-align: left; line-height: 1.3; animation: dailyCardIn .45s ease-out 1.2s backwards; }
     .daily-card[hidden] { display: none; }
@@ -316,77 +56,6 @@
     @keyframes dailyCardIn { from { opacity: 0; transform: translateY(16px); } }
     @media (max-width: 480px) { .daily-card { left: 12px; right: 12px; bottom: 12px; width: auto; } }
     @media (prefers-reduced-motion: reduce) { .daily-card { animation: none; } }
-
-    /* Autoplaying route map (hero-route.html), shown as a wide video card */
-    .hero-frame {
-      --card: min(100vw - 40px, 1600px, max(480px, (100vh - 110px) * 1.85));   /* fits short screens too */
-      width: var(--card);
-      margin-left: calc(50% - var(--card) / 2);
-      aspect-ratio: 1.85;
-      border-radius: 28px;
-      overflow: hidden;
-      transform: translateZ(0);   /* keeps the corners rounded in Safari */
-      background: #e9e9e6;
-    }
-
-    .hero-frame iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Upright tablets and phones: a taller card. The route stays whole between shapes 1.17 and 2 */
-    @media (orientation: portrait) {
-      .hero-frame { --card: calc(100vw - 40px); aspect-ratio: 1.4; }
-    }
-
-    @media (max-width: 600px) {
-      .hero-frame { --card: calc(100vw - 16px); aspect-ratio: 1.2; border-radius: 16px; }
-    }
-
-    /* Practice */
-
-
-
-
-
-
-
-
-
-
-    /* How we work */
-    .how-we-work {
-      padding: 4rem 3rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .how-we-work .content h2 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.02em;
-    }
-
-    .how-we-work .content p {
-      color: #555;
-      font-size: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .how-we-work .image {
-      width: 100%;
-      border-radius: 8px;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      display: block;
-    }
 
     /* Reviews */
     .reviews {
@@ -459,203 +128,6 @@
       font-size: 0.9rem;
       color: #1a1a1a;
     }
-
-    /* Guides teaser (below reviews) */
-    .guides-teaser {
-      padding: 0 3rem 4rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .guides-teaser-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      padding: 1.25rem 1.5rem;
-      background: #f9f9f9;
-      border: 1px solid #eee;
-      border-radius: 8px;
-      border-left: 4px solid #e6b800;
-    }
-
-    .guides-teaser-text {
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .guides-teaser-text h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-      color: #1a1a1a;
-    }
-
-    .guides-teaser-text p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: #555;
-      line-height: 1.5;
-    }
-
-    .guides-teaser-link {
-      display: inline-block;
-      padding: 0.65rem 1.25rem;
-      background: #1a1a1a;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border-radius: 8px;
-      white-space: nowrap;
-      transition: background 0.2s ease;
-    }
-
-    .guides-teaser-link:hover {
-      background: #333;
-    }
-
-    /* App Store CTA */
-    .app-cta {
-      padding: 0 3rem 4rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .app-cta-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
-      gap: 1.5rem 2rem;
-      align-items: center;
-      padding: 1.75rem 1.5rem;
-      background: #f9f9f9;
-      border: 1px solid #eee;
-      border-radius: 8px;
-      border-left: 4px solid #e6b800;
-      overflow: hidden;
-    }
-
-    .app-cta-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .app-cta-brand img {
-      width: 2rem;
-      height: 2rem;
-      border-radius: 6px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .app-cta-brand-name {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #1a1a1a;
-      letter-spacing: -0.02em;
-    }
-
-    .app-cta-title {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.5rem, 3vw, 1.85rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      color: #1a1a1a;
-    }
-
-    .app-cta-title span {
-      color: #1a1a1a;
-    }
-
-    .app-cta-lede {
-      margin: 0 0 1rem;
-      max-width: 28rem;
-      color: #555;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    .app-cta-features {
-      margin: 0 0 1.35rem;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    .app-cta-features li {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: #1a1a1a;
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    .app-cta-features li::before {
-      content: '';
-      width: 1.1rem;
-      height: 1.1rem;
-      flex-shrink: 0;
-      border-radius: 999px;
-      background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 4.6-4.6L12.2 5.5z'/%3E%3C/svg%3E")
-        center / 0.75rem no-repeat,
-        #1a1a1a;
-    }
-
-    .app-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      background: #1a1a1a;
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .app-cta-btn:hover {
-      background: #333;
-      transform: translateY(-1px);
-    }
-
-    .app-cta-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      display: block;
-      overflow: visible;
-    }
-
-    .app-cta-visual {
-      display: grid;
-      place-items: center;
-      min-height: 14rem;
-    }
-
-    .app-cta-visual img {
-      display: block;
-      width: 100%;
-      max-width: 32rem;
-      height: auto;
-    }
-
-    /* More about us */
-
-
-
-
-
-
-
 
     /* FAQ: same look and movement as the Animate UI / shadcn accordion */
     .faq {
@@ -775,122 +247,6 @@
 
     .faq-answer li:last-child {
       margin-bottom: 0;
-    }
-
-    @media (max-width: 900px) {
-      .how-we-work {
-        grid-template-columns: 1fr;
-      }
-      .how-we-work .image {
-        order: -1;
-      }
-      .review-card {
-        width: calc((100vw - 6rem - 2rem) / 3);
-        min-width: 280px;
-      }
-      .guides-teaser {
-        padding: 0 1rem 3rem;
-      }
-      .guides-teaser-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .app-cta {
-        padding: 0 1rem 3rem;
-      }
-      .app-cta-inner {
-        grid-template-columns: 1fr;
-        padding: 1.35rem 1.15rem 1.15rem;
-      }
-      .app-cta-visual img {
-        max-width: 24rem;
-      }
-      .faq {
-        padding: 3rem 1rem;
-      }
-    }
-
-    /* Mobile (iPhone / small screens) */
-    @media (max-width: 640px) {
-      .hero {
-        padding: 1.5rem 1rem 2rem;
-        overflow-x: hidden;
-      }
-
-      .hero-bottom-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
-      }
-
-      .hero-cta-col {
-        order: 1;
-      }
-
-      .hero-cta-group {
-        flex-wrap: nowrap;
-        gap: 0.5rem;
-      }
-
-      .hero-cta-group .hero-cta,
-      .hero-cta-group .app-now-card {
-        flex: 1 1 0;
-        width: auto;
-        min-width: 0;
-        height: 2.75rem;
-        padding: 0 0.25rem;
-        gap: 0.3rem;
-        font-size: 0.78rem;
-      }
-
-      .hero-cta-col,
-      .hero-cta-group {
-        align-self: stretch;
-        align-items: stretch;
-        width: 100%;
-      }
-
-      .hero-review {
-        margin-top: 0;
-        order: 2;
-        flex: none;
-        width: 100%;
-      }
-
-      .hero-bottom-row .hero-cta {
-        order: unset;
-      }
-
-      .hero-title-wrap {
-        padding-right: 1.6em;
-      }
-
-      .hero h1 {
-        font-size: clamp(1.9rem, 5.8vw, 2.85rem);
-      }
-
-      .hero-title-car {
-        font-size: clamp(1.9rem, 5.8vw, 2.85rem);
-        left: 0.15em;
-        max-width: 100%;
-      }
-
-      @keyframes heroCarDrive {
-        from { left: 0.15em; transform: translateY(-50%); }
-        to { left: calc(100% - 0.5em); transform: translateY(-50%); }
-      }
-
-      .hero .hero-tagline {
-        font-size: 1.2rem;
-      }
-
-      .hero .subtext {
-        font-size: 0.95rem;
-      }
-
-      .hero-image-wrapper {
-        margin-top: 2.5rem;
-      }
     }
 
     /* Footer */
@@ -1154,129 +510,253 @@
       color: #991b1b;
       display: block;
     }
-    .hero { max-width: 1120px; padding-left: 4rem; padding-right: 4rem; }
-    @media (max-width: 700px) { .hero { padding-left: 1.1rem; padding-right: 1.1rem; } }
 
-    /* Below the hero: same look as the routes page. No cards, lines between sections,
-       dots at the sides only, routes first. */
-    .below-hero { max-width: 1120px; margin: 0 auto; padding: 0 4rem; }
-    .below-hero > section { max-width: none; margin: 0; padding: 4.5rem 0; }
-    .below-hero > section + section { border-top: 1px solid #e6e6e3; }
-    .below-hero h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
-    .hero { padding-bottom: 1rem; }
+        /* ---- Home page ---- */
+    body { background: #fff; color: #14122b; }
+    main, footer { font-family: Sora, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .ob { font-family: Sora, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    main h1, main h2, main h3, main .display { letter-spacing: -0.03em; line-height: 1.12; }
+    main h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; }
+    .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .two p, .pay p, .start p { color: #5c5a70; margin: 14px 0 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 12px; background: #4b27e6; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .btn:hover { filter: brightness(1.1); }
 
-    .below-hero > .routes-cta { text-align: center; padding-top: 3.5rem; }
-    .below-hero .routes-cta h2 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.035em; font-weight: 800; }
-    .routes-cta p { max-width: 36rem; margin: 1rem auto 0; color: #3d3d3a; font-size: 1.1rem; line-height: 1.6; }
-    .big-btn { display: inline-block; margin-top: 1.75rem; padding: 1.1rem 2.75rem; border-radius: 999px; background: #151515; color: #fff; font-size: 1.1rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); }
-    .big-btn:hover { background: #333; }
-    .routes-cta .price-line { font-size: 0.9rem; margin-top: 0.9rem; }
-    .routes-cta .price-line strong { color: #151515; }
-    .quick-centres { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; list-style: none; margin-top: 2rem; }
-    .quick-centres a { display: block; padding: 0.5rem 1rem; border: 1px solid #d4d4d0; border-radius: 999px; background: #fff; color: #151515; font-size: 0.9rem; text-decoration: none; }
-    .quick-centres a:hover { border-color: #151515; }
-    .quick-centres li:last-child a { border-color: transparent; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+    /* Hero: the map fills the first screen, behind the floating header */
+    .hero { position: relative; display: flex; align-items: center; min-height: max(640px, 100svh); margin-top: -82px; padding: 110px 0 56px; background: #17152c; color: #fff; overflow: hidden; }
+    .hero-map, .hero-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-map .casing, .hero-map .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-map .casing { stroke: #fff; stroke-opacity: .75; stroke-width: 22; }
+    .hero-map .line { stroke: #4b27e6; stroke-width: 13; }
+    .hero-map .car { display: none; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,12,32,.95), rgba(14,12,32,.84) 42%, transparent 70%); pointer-events: none; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-copy > * { max-width: 540px; }
+    .hero h1 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; color: #cfc8ff; margin-bottom: 14px; }
+    .hero .display { font-size: clamp(2.5rem, 5.4vw, 4.2rem); font-weight: 800; margin-bottom: 20px; }
+    .hero-tagline { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+    .subtext { color: #e4e2f5; margin-bottom: 28px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .btn.light { background: #fff; color: #14122b; }
+    .btn.outline { background: transparent; box-shadow: inset 0 0 0 1.5px #fff; }
+    .app-now-card { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; }
+    .app-now-card svg { width: 16px; height: 16px; }
 
-    .practice h2 { margin-bottom: 2rem; }
-    .practice a:not(.big-btn) { color: inherit; text-decoration: none; }
-    .practice img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; }
-    .practice-main { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
-    .practice-main h3 { font-size: 1.9rem; letter-spacing: -0.025em; margin-bottom: 0.5rem; }
-    .practice-main p { color: #555; font-size: 1.05rem; }
-    .practice-main .big-btn { margin-top: 1.5rem; padding: 0.9rem 1.9rem; font-size: 1rem; box-shadow: none; }
-    .practice-more { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e6e6e3; }
-    .practice-more a { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.25rem; align-items: center; }
-    .practice-more h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .practice-more h3::after { content: ' →'; }
-    .practice-more p { color: #666; font-size: 0.9rem; }
-    .practice-more a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+    site-header { transition: opacity .25s, transform .25s, visibility .25s; }
+    site-header.away { opacity: 0; visibility: hidden; transform: translateY(-100%); }
+    .hero-nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding-top: 18px; }
+    .hero-nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .hero-nav .hero-logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; }
+    .hero-logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .hero-nav nav { display: flex; align-items: center; gap: 24px; }
+    .hero-nav .hero-login { background: #fff; color: #14122b; border-radius: 10px; padding: 9px 18px; }
 
-    .below-hero .how-we-work .content p:first-of-type { color: #151515; font-size: 1.25rem; font-weight: 600; line-height: 1.45; }
+    /* Practice: spaced rows */
+    .practice { padding: 84px 0; }
+    .section-sub { color: #5c5a70; font-size: 1.1rem; margin: 8px 0 34px; }
+    .rows { list-style: none; display: grid; gap: 18px; }
+    .rows a { display: grid; grid-template-columns: 72px 1fr 52px; gap: 26px; align-items: center; padding: 28px 0 14px; border-top: 2px solid #14122b; color: inherit; text-decoration: none; }
+    .rows h3 { font-size: 1.45rem; margin-bottom: 4px; }
+    .rows p { color: #5c5a70; }
+    .ico, .go { fill: none; stroke: #4b27e6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .rows .ico { width: 72px; height: 72px; padding: 19px; border-radius: 50%; background: #eeebfd; }
+    .rows .go { width: 52px; height: 52px; padding: 14px; border-radius: 50%; border: 2px solid #e6e5ee; stroke: currentColor; stroke-width: 2; }
+    .rows a:hover .go { background: #4b27e6; border-color: #4b27e6; color: #fff; }
+    .daily-junction, .routes-cta, .how-we-work, .pay, .start, .more-about, .reviews { border-top: 1px solid #e6e5ee; }
+    .daily-junction, .pay { padding: 84px 0; }
+    .daily-junction img { width: 100%; height: auto; border-radius: 18px; }
 
-    .reviews-container { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .below-hero .reviews h2 { padding: 0; }
-    .review-card { width: 22rem; background: none; border: 0; border-left: 3px solid #e6b800; border-radius: 0; padding: 0.25rem 1.25rem; }
+    /* Know the roads */
+    .routes-cta { padding: 84px 20px; text-align: center; }
+    .routes-cta > p { color: #5c5a70; margin: 14px 0 24px; }
+    .big-btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 12px; background: #4b27e6; color: #fff; font-weight: 700; text-decoration: none; }
+    .routes-cta .price-line { margin: 20px 0; }
+    .quick-centres { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .quick-centres a { display: block; padding: 10px 18px; border: 1.5px solid #e6e5ee; border-radius: 99px; color: inherit; text-decoration: none; }
+    .quick-centres a:hover { border-color: #4b27e6; }
 
-    .guides-teaser-inner { padding: 0; background: none; border: 0; border-radius: 0; }
-    .guides-teaser-link { border-radius: 999px; }
-    .app-cta-inner { padding: 0; background: none; border: 0; border-radius: 0; }
-    .app-cta-btn { border-radius: 999px; }
-    .app-cta-visual img { mix-blend-mode: multiply; } /* the photo has a white backdrop */
+    .how-we-work { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; width: min(1120px, 100% - 40px); margin: 0 auto; padding: 84px 0; }
+    .how-we-work h2 { margin-bottom: 20px; }
+    .how-we-work .content p { color: #5c5a70; margin-bottom: 14px; }
+    .how-we-work .image { width: 100%; height: auto; border-radius: 18px; }
 
-    .featured-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.75rem; }
-    .featured-head a { color: #151515; font-weight: 600; font-size: 0.95rem; text-underline-offset: 4px; }
-    .featured { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
-    .featured img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; }
-    .featured h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; letter-spacing: -0.03em; font-weight: 800; }
-    .featured p { margin-top: 0.9rem; color: #555; font-size: 1.05rem; line-height: 1.65; }
-    .featured .big-btn { margin-top: 1.5rem; padding: 0.9rem 1.9rem; font-size: 1rem; box-shadow: none; }
-    .about-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.25rem; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e6e6e3; color: inherit; text-decoration: none; }
-    .about-row img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; }
-    .about-row h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .about-row h3::after { content: ' →'; }
-    .about-row p { color: #666; font-size: 0.9rem; }
-    .about-row:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+    /* iPhone app: the loudest section after the map */
+    .app-cta { background: #eef0fd; padding: 84px 20px; }
+    .app-cta-inner { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; max-width: 1120px; margin: 0 auto; }
+    .app-cta-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 18px; }
+    .app-cta-brand img { width: 34px; height: 34px; border-radius: 8px; }
+    main .app-cta-title { font-size: clamp(2rem, 4.2vw, 3.2rem); margin-bottom: 16px; }
+    .app-cta-lede { color: #5c5a70; margin-bottom: 18px; }
+    .app-cta-features { list-style: none; display: grid; gap: 10px; margin-bottom: 28px; font-weight: 600; }
+    .app-cta-features li { display: flex; align-items: center; gap: 12px; }
+    .app-cta-features li::before { content: ""; width: 8px; height: 14px; border: solid #4b27e6; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); margin: 0 4px 4px; flex: none; }
+    .app-cta-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 12px; background: #14122b; color: #fff; font-weight: 700; text-decoration: none; }
+    .app-cta-btn svg { width: 18px; height: 18px; }
+    .app-cta-visual img { width: 100%; height: auto; mix-blend-mode: multiply; }
+
+    /* Reviews */
+    main .reviews { padding: 84px 0; max-width: none; background: none; }
+    main .reviews h2 { text-align: center; margin-bottom: 36px; }
+    main .hero-review { max-width: 760px; margin: 0 auto 44px; padding: 0 20px; text-align: center; }
+    .hero-review .stars { color: #e6a700; letter-spacing: 3px; font-size: 1.2rem; }
+    .hero-review .reviewer { font-weight: 700; margin-top: 6px; }
+    .hero-review .review-location { color: #5c5a70; font-size: .9rem; }
+    .hero-review .review-quote { font-size: clamp(1.25rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.4; margin-top: 16px; }
+    main .review-card { background: none; box-shadow: none; border: 0; border-left: 2px solid #e6e5ee; border-radius: 0; }
+
+    .pay .price { font-size: clamp(4rem, 10vw, 7rem); font-weight: 800; letter-spacing: -0.04em; color: #4b27e6; margin: 0; line-height: 1; text-align: center; }
+    .start { padding: 84px 0; text-align: center; }
+
+    /* Featured guide and About us, side by side */
+    .more-about { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "head ." "guide about"; column-gap: 56px; align-items: start; width: min(1120px, 100% - 40px); margin: 0 auto; padding: 84px 0; }
+    .featured-head { grid-area: head; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 26px; }
+    .featured-head a { color: #4b27e6; font-weight: 600; text-decoration: none; }
+    .featured { grid-area: guide; display: block; }
+    .about-row { grid-area: about; display: block; color: inherit; text-decoration: none; }
+    .featured img, .about-row img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; margin-bottom: 20px; }
+    .featured h3, .about-row h3 { font-size: 1.45rem; margin-bottom: 10px; }
+    .featured p, .about-row p { color: #5c5a70; margin-bottom: 20px; }
+
+    main .faq { border-top: 1px solid #e6e5ee; max-width: 808px; }
+
+    /* "Find your test centre": the whole screen, one question at a time */
+    .ob { border: 0; padding: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; background: #14122b; color: #fff; overflow: auto; }
+    .ob[open] { animation: ob-rise .35s ease; }
+    @keyframes ob-rise { from { opacity: 0; transform: translateY(24px); } }
+    .ob-top { display: grid; grid-template-columns: 60px 1fr 44px; gap: 18px; align-items: center; width: min(640px, 100% - 32px); margin: 0 auto; padding-top: 18px; }
+    .ob-top button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; text-align: left; }
+    .ob-top .ob-x { font-size: 1.8rem; text-align: right; }
+    .ob-bar { height: 6px; border-radius: 6px; background: #35325a; overflow: hidden; }
+    .ob-bar i { display: block; height: 100%; background: #7a5cff; transition: width .35s; }
+    .ob-body { width: min(520px, 100% - 32px); margin: 0 auto; padding: min(9vh, 48px) 0 32px; text-align: center; }
+    .ob-body h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; outline: 0; }
+    .ob-body > p { color: #c4c2dc; margin: 12px 0 28px; }
+    .ob-pick { position: relative; text-align: left; }
+    .ob input[type=search] { width: 100%; height: 62px; padding: 0 20px; border: 0; border-radius: 12px; background: #fff; color: #14122b; font: inherit; font-size: 1.05rem; }
+    .ob-pick ul { position: absolute; z-index: 2; left: 0; right: 0; top: 68px; max-height: 300px; overflow: auto; list-style: none; background: #fff; color: #14122b; border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    .ob-pick li button { width: 100%; padding: 12px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .ob-pick li button:hover, .ob-pick li.on button { background: #eeebfd; }
+    .ob-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    .ob-quick button { border: 1.5px solid #35325a; background: none; color: inherit; font: inherit; border-radius: 99px; padding: 10px 16px; cursor: pointer; }
+    .ob-quick button:hover { border-color: #7a5cff; }
+    .cal { background: #fff; color: #14122b; border-radius: 18px; padding: 14px; }
+    .cal button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .cal-months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid #e6e5ee; }
+    .cal .cal-months button { min-height: 48px; border-radius: 10px; background: #f4f3fa; font-weight: 700; line-height: 1.2; }
+    .cal-months small { display: block; font-size: .68rem; font-weight: 400; color: #5c5a70; }
+    .cal .cal-months button[aria-pressed=true] { background: #14122b; color: #fff; }
+    .cal-months [aria-pressed=true] small { color: #c4c2dc; }
+    .cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+    .cal-week { font-size: .75rem; color: #5c5a70; padding-bottom: 4px; }
+    .cal-days { grid-auto-rows: 44px; min-height: 274px; align-content: start; }
+    .cal .cal-days button { border-radius: 10px; font-weight: 600; }
+    .cal .cal-days button:hover:enabled:not([aria-pressed=true]) { background: #eeebfd; }
+    .cal .cal-days button[aria-current=date] { box-shadow: inset 0 0 0 1.5px #4b27e6; }
+    .cal .cal-days button[aria-pressed=true] { background: #4b27e6; color: #fff; }
+    .cal .cal-days button:disabled { color: #c5c3d0; cursor: default; }
+    .ob .ob-next:disabled { background: #35325a; color: #c4c2dc; cursor: default; filter: none; }
+    .ob .ob-next { width: 100%; margin-top: 14px; min-height: 56px; background: #fff; color: #14122b; }
+    .ob-skip { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; margin-top: 18px; cursor: pointer; }
+    .ob-n { font-size: clamp(5rem, 20vw, 8rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+    .ob-road { list-style: none; text-align: left; margin: 30px 0 14px; position: relative; }
+    .ob-road::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 4px; border-radius: 4px; background: #7a5cff; }
+    .ob-road li { position: relative; padding: 12px 0 18px 46px; }
+    .ob-road li::before { content: ""; position: absolute; left: 3px; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #7a5cff; }
+    .ob-road time, .ob-road span { display: block; color: #c4c2dc; font-size: .9rem; }
+    .ob-road b { display: block; margin: 2px 0; }
+    .ob-also { font-size: .9rem; color: #c4c2dc; margin-top: 18px; }
+    .ob-also a { color: #fff; }
+    .ob { transition: background-color .4s ease; }
+    .ob.leaving { background: #fafafa; }
+    .ob.leaving > * { opacity: 0; transform: translateY(-28px); transition: opacity .3s ease, transform .4s ease; }
+    @media (prefers-reduced-motion: reduce) { .ob[open] { animation: none; } .ob-bar i { transition: none; } }
 
     @media (max-width: 800px) {
-      .featured { grid-template-columns: 1fr; gap: 1.5rem; }
-      .about-row { grid-template-columns: 6rem 1fr; gap: 1rem; }
-      .practice-main, .practice-more { grid-template-columns: 1fr; gap: 1.5rem; }
+      .more-about { grid-template-areas: "head" "guide" "about"; }
+      .about-row { margin-top: 40px; }
+      .hero-nav a { white-space: nowrap; font-size: .85rem; }
+      .hero-nav .hero-logo { font-size: 1.1rem; gap: 8px; }
+      .hero-nav nav { gap: 14px; }
+      .hero-nav .hero-login { padding: 8px 13px; }
+      .two, .how-we-work, .app-cta-inner, .more-about { grid-template-columns: 1fr; gap: 28px; }
+      .practice, .daily-junction, .pay, .start, .more-about { padding-top: 56px; padding-bottom: 56px; }
+      .routes-cta, .app-cta { padding-top: 56px; padding-bottom: 56px; }
+      main .how-we-work, main .reviews { padding-top: 56px; padding-bottom: 56px; }
+      .rows a { grid-template-columns: 52px 1fr; gap: 16px; }
+      .rows .ico { width: 52px; height: 52px; padding: 13px; }
+      .rows .go { display: none; }
+      .hero { align-items: flex-end; margin-top: -76px; padding-bottom: 36px; }
+      .hero-map { bottom: 40%; height: 60%; }
+      .hero::after { background: linear-gradient(0deg, #17152c 48%, rgba(23,21,44,.82) 62%, transparent 80%); }
+      .hero .display { font-size: 2.35rem; }
     }
-    @media (max-width: 700px) {
-      .below-hero { padding: 0 1.1rem; }
-      .below-hero > section { padding: 3rem 0; }
-      .practice-more a { grid-template-columns: 6rem 1fr; gap: 1rem; }
-      .guides-teaser-inner { align-items: flex-start; }
-    }
-      @media (max-width: 700px) { body { background-image: none; } }
-</style>
+  </style>
 <meta name="apple-itunes-app" content="app-id=6797528209">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "DriveFlow Test Prep", "operatingSystem": "iOS", "applicationCategory": "EducationalApplication", "url": "https://apps.apple.com/app/driveflow-test-prep/id6797528209", "installUrl": "https://apps.apple.com/app/driveflow-test-prep/id6797528209", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Irish driving test routes, theory practice and road signs for learner drivers."}</script>
 <meta property="og:image" content="https://www.driveflow.ie/images/driveflow-phones.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+  <link rel="preload" as="image" href="images/home/hero-map-wide.webp?v=6">
 </head>
 <body>
   <script src="/site-header.js?v=2"></script>
-  <site-header></site-header>
+  <site-header class="away"></site-header>
 
   <main>
+
     <section class="hero">
-      <div class="hero-top">
-        <div class="hero-content">
-          <div class="hero-title-wrap">
-            <h1>Irish Driving Test Routes</h1>
-            <div class="hero-title-car" aria-hidden="true"></div>
-          </div>
-          <p class="hero-tagline">Train where you'll be Tested</p>
-          <p class="subtext">Practice real Irish driving test routes for your test centre and go into your test confident because you already know the tricky spots examiners use.</p>
-          <div class="hero-bottom-row">
-            <div class="hero-cta-col">
-              <div class="hero-cta-group">
-                <a href="routes.html" class="hero-cta">Get the Routes</a>
-              <a class="app-now-card" href="https://apps.apple.com/app/driveflow-test-prep/id6797528209" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                </svg>
-                We have an app now <span aria-hidden="true">→</span>
-              </a>
-              </div>
-            </div>
-            <div class="hero-review">
-          <div class="stars" role="img" aria-label="5 out of 5 stars"><span style="--i:0">★</span><span style="--i:1">★</span><span style="--i:2">★</span><span style="--i:3">★</span><span style="--i:4">★</span></div>
-          <div class="reviewer">Abhishek</div>
-          <div class="review-location">Dun Laoghaire Test Centre</div>
-          <p class="review-quote">"Passed first time in Dun Laoghaire. DriveFlow was incredibly helpful for both theory questions and real test routes. I've already recommended it to friends — best resource in one place."</p>
-            </div>
-          </div>
-        </div>
+      <div class="hero-map">
+        <svg viewBox="0 0 2000 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated Tallaght driving test route on a map">
+          <image href="images/home/hero-map-wide.webp?v=6" width="2000" height="1200"/>
+          <path class="casing" d="M1457.9 351.5L1427.8 353.5L1419.8 363.5L1432.9 426.7L1443.9 483.8L1350.6 499.9L1256.4 515.9L1245.4 448.8L1234.4 378.6L1218.3 308.4L1204.3 265.3L1183.2 235.2L1146.1 258.3L1091.0 203.1L1058.9 173.1L1042.9 180.1L1048.9 199.1L965.7 228.2L942.6 238.2L935.6 215.2L896.5 230.2L912.6 273.3L931.6 315.4L895.5 317.4L850.4 334.5L805.3 362.5L801.3 347.5L742.1 314.4L727.1 346.5L732.1 373.6L726.1 399.6L633.9 442.7L540.6 484.8L557.7 515.9L590.8 494.9L638.9 490.9L659.9 499.9L671.0 512.9L702.0 546.0L749.1 564.0L738.1 619.2L744.1 654.3L732.1 737.5L717.1 754.5L666.9 789.6L627.8 826.7L557.7 878.8L608.8 934.0L654.9 983.1L709.0 1043.2L727.1 1050.2L748.1 1043.2L774.2 1018.2L800.3 997.1L810.3 1016.2L820.3 1007.1L802.3 982.1L837.4 956.0L874.5 941.0L914.6 929.9L955.7 920.9L956.7 902.9L974.7 893.9L934.6 835.7L911.6 848.7L868.4 775.6L864.4 709.4L870.5 649.2L880.5 635.2L915.6 603.1L954.7 654.3L995.8 711.4L1073.0 697.4L1122.1 679.3L1195.3 640.2L1215.3 647.2L1235.4 695.4L1244.4 716.4L1288.5 699.4L1284.5 673.3L1282.5 627.2L1271.5 617.2L1264.4 569.0L1256.4 515.9L1350.6 499.9L1443.9 483.8L1432.9 426.7L1419.8 363.5L1427.8 353.5L1457.9 351.5"/>
+          <path class="line" d="M1457.9 351.5L1427.8 353.5L1419.8 363.5L1432.9 426.7L1443.9 483.8L1350.6 499.9L1256.4 515.9L1245.4 448.8L1234.4 378.6L1218.3 308.4L1204.3 265.3L1183.2 235.2L1146.1 258.3L1091.0 203.1L1058.9 173.1L1042.9 180.1L1048.9 199.1L965.7 228.2L942.6 238.2L935.6 215.2L896.5 230.2L912.6 273.3L931.6 315.4L895.5 317.4L850.4 334.5L805.3 362.5L801.3 347.5L742.1 314.4L727.1 346.5L732.1 373.6L726.1 399.6L633.9 442.7L540.6 484.8L557.7 515.9L590.8 494.9L638.9 490.9L659.9 499.9L671.0 512.9L702.0 546.0L749.1 564.0L738.1 619.2L744.1 654.3L732.1 737.5L717.1 754.5L666.9 789.6L627.8 826.7L557.7 878.8L608.8 934.0L654.9 983.1L709.0 1043.2L727.1 1050.2L748.1 1043.2L774.2 1018.2L800.3 997.1L810.3 1016.2L820.3 1007.1L802.3 982.1L837.4 956.0L874.5 941.0L914.6 929.9L955.7 920.9L956.7 902.9L974.7 893.9L934.6 835.7L911.6 848.7L868.4 775.6L864.4 709.4L870.5 649.2L880.5 635.2L915.6 603.1L954.7 654.3L995.8 711.4L1073.0 697.4L1122.1 679.3L1195.3 640.2L1215.3 647.2L1235.4 695.4L1244.4 716.4L1288.5 699.4L1284.5 673.3L1282.5 627.2L1271.5 617.2L1264.4 569.0L1256.4 515.9L1350.6 499.9L1443.9 483.8L1432.9 426.7L1419.8 363.5L1427.8 353.5L1457.9 351.5"/>
+          <g class="car"><circle r="24" fill="#fff"/><path d="M16 0L-11 13L-5 0L-11-13Z" fill="#4285f4"/></g>
+        </svg>
       </div>
-      <div class="hero-image-wrapper">
-        <div class="hero-frame">
-          <iframe src="hero-route.html?embed&v=3" title="Animated Tallaght driving test route on a map" scrolling="no"></iframe>
+      <header class="wrap hero-nav">
+        <a href="index.html" class="hero-logo"><img src="favicon.png" alt="" width="32" height="32">Driveflow</a>
+        <nav><a href="daily/">Daily game</a><a href="login.html" class="hero-login">Log in</a></nav>
+      </header>
+      <div class="wrap hero-copy">
+        <h1>Irish Driving Test Routes</h1>
+        <p class="display">Drive your test before your test</p>
+        <p class="hero-tagline">Train where you'll be Tested</p>
+        <p class="subtext">Practice real Irish driving test routes for your test centre and go into your test confident because you already know the tricky spots examiners use.</p>
+        <div class="hero-buttons">
+          <a href="routes.html" class="btn light" data-start>Find your test centre</a>
+          <a href="routes.html" class="btn outline">Get the Routes</a>
         </div>
       </div>
     </section>
 
-    <div class="below-hero">
+    <section class="practice" id="practice">
+      <div class="wrap">
+        <h2>Practice</h2>
+        <p class="section-sub">Everything for your test</p>
+        <ul class="rows">
+        <li><a href="routes.html" data-start><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><div><h3>Routes</h3><p>Explore common test routes around your test centre and familiarize yourself with the area.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="theory-test.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7zM10 9l1.5 1.5L14 8M10 15h4"/></svg><div><h3>Theory Test</h3><p>Practice with official-style questions that mirror the real exam format and build your confidence.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="road-signs.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9zM12 8v5M12 16v.1"/></svg><div><h3>Road signs</h3><p>Quick quizzes until you know them on sight.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="daily/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-2 4 2 4H5"/></svg><div><h3>Daily junction</h3><p>A new real junction to steer through every day.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="drivingtest-theory.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4"/></svg><div><h3>Test day theory</h3><p>Review essential theory topics and road signs to ensure you're fully prepared for test day.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="guides.html" aria-label="Browse all guides: free driving test guides"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><div><h3 id="guides-teaser-heading">Free driving test guides</h3><p>Short articles on fail spots, pass tips and local test-centre advice. Written for Irish learners preparing for the RSA test.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="daily-junction" aria-labelledby="daily-junction-heading">
+      <div class="wrap two">
+        <img src="images/home/daily-junction.jpg" alt="A car turning left at a yield junction" loading="lazy" decoding="async">
+        <div>
+          <h2 id="daily-junction-heading">A new junction every day</h2>
+          <p>Steer through a real Irish junction and see how you did. It takes a minute, and there's another one tomorrow.</p>
+          <a href="daily/" class="btn">Play today's junction</a>
+        </div>
+      </div>
+    </section>
+
     <section class="routes-cta" aria-labelledby="routes-cta-heading">
       <h2 id="routes-cta-heading">Know the roads before test day</h2>
       <p>Real driving test routes for your test centre, opened in Google Maps with turn-by-turn navigation.</p>
@@ -1293,28 +773,6 @@
       </ul>
     </section>
 
-    <section class="practice">
-      <h2>Practice</h2>
-      <div class="practice-main">
-        <a href="routes.html" tabindex="-1" aria-hidden="true"><img src="images/centres/dun-laoghaire/dun-laoghaire-rsa-driving-test-centre-building.webp" alt="Dun Laoghaire driving test centre" loading="lazy" decoding="async"></a>
-        <div>
-          <h3>Routes</h3>
-          <p>Explore common test routes around your test centre and familiarize yourself with the area.</p>
-          <a href="routes.html" class="big-btn">Get the Routes</a>
-        </div>
-      </div>
-      <div class="practice-more">
-        <a href="theory-test.html">
-          <img src="images/home/theory-test-card.webp" alt="Mock theory test" loading="lazy" decoding="async">
-          <div><h3>Theory Test</h3><p>Practice with official-style questions that mirror the real exam format and build your confidence.</p></div>
-        </a>
-        <a href="drivingtest-theory.html">
-          <img src="images/home/test-day-theory.webp" alt="Test day theory" loading="lazy" decoding="async">
-          <div><h3>Test day theory</h3><p>Review essential theory topics and road signs to ensure you're fully prepared for test day.</p></div>
-        </a>
-      </div>
-    </section>
-
     <section class="how-we-work">
       <div class="content">
         <h2>How we work</h2>
@@ -1325,6 +783,131 @@
         <p>By the time test day comes, nothing feels unfamiliar. You know the questions, you know the routes, and you know what's expected of you, so you can focus on driving with confidence.</p>
       </div>
       <img src="images/home/learner-card.webp" alt="How we work" class="image" loading="lazy" decoding="async">
+    </section>
+
+    <section class="app-cta" aria-labelledby="app-cta-heading">
+      <div class="app-cta-inner">
+        <div class="app-cta-copy">
+          <div class="app-cta-brand">
+            <img src="favicon.png" alt="" width="40" height="40">
+            <span class="app-cta-brand-name">DriveFlow</span>
+          </div>
+          <h2 id="app-cta-heading" class="app-cta-title">
+            The iPhone app is here.<br>
+            <span>Practice on the go.</span>
+          </h2>
+          <p class="app-cta-lede">Download DriveFlow Test Prep on the App Store and take routes, practice and test-day guides with you — not just on the website.</p>
+          <ul class="app-cta-features">
+            <li>Driving test routes on your iPhone</li>
+            <li>Practice tools in your pocket</li>
+            <li>Local test-centre guides</li>
+            <li>Built for Irish RSA test prep</li>
+          </ul>
+          <a class="app-cta-btn" href="https://apps.apple.com/app/driveflow-test-prep/id6797528209" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            Download on the App Store
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="app-cta-visual">
+          <img
+            src="images/driveflow-phones.jpg"
+            alt="DriveFlow iPhone app screens showing test routes, practice tools, and test-day guides"
+            width="1024"
+            height="682"
+            loading="lazy"
+            decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <h2>What our users say</h2>
+      <div class="hero-review">
+          <div class="stars" role="img" aria-label="5 out of 5 stars"><span style="--i:0">★</span><span style="--i:1">★</span><span style="--i:2">★</span><span style="--i:3">★</span><span style="--i:4">★</span></div>
+          <div class="reviewer">Abhishek</div>
+          <div class="review-location">Dun Laoghaire Test Centre</div>
+          <p class="review-quote">"Passed first time in Dun Laoghaire. DriveFlow was incredibly helpful for both theory questions and real test routes. I've already recommended it to friends — best resource in one place."</p>
+</div>
+      <div class="reviews-container">
+        <div class="reviews-scroll">
+          <div class="reviews-grid">
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Driveflow made studying for my theory test so much easier. The mock tests felt just like the real thing and I passed first time.</p>
+              <span class="author">— Sarah M.</span>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Really helpful for learning the routes around my test centre. I knew exactly what to expect on the day. Highly recommend.</p>
+              <span class="author">— James K.</span>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Clear, simple, and actually works. I tried a few apps before and this one was the one that got me through.</p>
+              <span class="author">— Emma L.</span>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>The route planning feature is brilliant. I practiced all the common test routes and felt so confident on my actual test day.</p>
+              <span class="author">— Michael R.</span>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Best investment I made for my driving test. The theory questions are spot-on and the interface is really user-friendly.</p>
+              <span class="author">— Lisa T.</span>
+            </div>
+          </div>
+          <div class="reviews-grid">
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Driveflow made studying for my theory test so much easier. The mock tests felt just like the real thing and I passed first time.</p>
+              <span class="author">— Sarah M.</span>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Really helpful for learning the routes around my test centre. I knew exactly what to expect on the day. Highly recommend.</p>
+              <span class="author">— James K.</span>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Clear, simple, and actually works. I tried a few apps before and this one was the one that got me through.</p>
+              <span class="author">— Emma L.</span>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>The route planning feature is brilliant. I practiced all the common test routes and felt so confident on my actual test day.</p>
+              <span class="author">— Michael R.</span>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Best investment I made for my driving test. The theory questions are spot-on and the interface is really user-friendly.</p>
+              <span class="author">— Lisa T.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pay" aria-labelledby="pay-heading">
+      <div class="wrap two">
+        <p class="price">€11.99</p>
+        <div>
+          <h2 id="pay-heading">One payment for your centre</h2>
+          <p>Full test routes, unlocked instantly. No monthly payments. Any extra centre after your first is half price.</p>
+          <a href="routes.html" class="btn">Go straight to your test centre</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="start" aria-labelledby="start-heading">
+      <div class="wrap">
+        <h2 id="start-heading">Got a test coming up?</h2>
+        <p>Tell us your centre and date, and we'll lay out your weeks.</p>
+        <a href="routes.html" class="btn" data-start>Start your plan</a>
+      </div>
     </section>
 
     <section class="more-about" aria-labelledby="featured-heading">
@@ -1473,117 +1056,6 @@
         </div>
       </div>
     </section>
-
-    <section class="reviews">
-      <h2>What our users say</h2>
-      <div class="reviews-container">
-        <div class="reviews-scroll">
-          <div class="reviews-grid">
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>Driveflow made studying for my theory test so much easier. The mock tests felt just like the real thing and I passed first time.</p>
-              <span class="author">— Sarah M.</span>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>Really helpful for learning the routes around my test centre. I knew exactly what to expect on the day. Highly recommend.</p>
-              <span class="author">— James K.</span>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>Clear, simple, and actually works. I tried a few apps before and this one was the one that got me through.</p>
-              <span class="author">— Emma L.</span>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>The route planning feature is brilliant. I practiced all the common test routes and felt so confident on my actual test day.</p>
-              <span class="author">— Michael R.</span>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>Best investment I made for my driving test. The theory questions are spot-on and the interface is really user-friendly.</p>
-              <span class="author">— Lisa T.</span>
-            </div>
-          </div>
-          <div class="reviews-grid">
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>Driveflow made studying for my theory test so much easier. The mock tests felt just like the real thing and I passed first time.</p>
-              <span class="author">— Sarah M.</span>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>Really helpful for learning the routes around my test centre. I knew exactly what to expect on the day. Highly recommend.</p>
-              <span class="author">— James K.</span>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>Clear, simple, and actually works. I tried a few apps before and this one was the one that got me through.</p>
-              <span class="author">— Emma L.</span>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>The route planning feature is brilliant. I practiced all the common test routes and felt so confident on my actual test day.</p>
-              <span class="author">— Michael R.</span>
-            </div>
-            <div class="review-card">
-              <div class="stars">★★★★★</div>
-              <p>Best investment I made for my driving test. The theory questions are spot-on and the interface is really user-friendly.</p>
-              <span class="author">— Lisa T.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="guides-teaser" aria-labelledby="guides-teaser-heading">
-      <div class="guides-teaser-inner">
-        <div class="guides-teaser-text">
-          <h3 id="guides-teaser-heading">Free driving test guides</h3>
-          <p>Short articles on fail spots, pass tips and local test-centre advice. Written for Irish learners preparing for the RSA test.</p>
-        </div>
-        <a href="guides.html" class="guides-teaser-link">Browse all guides</a>
-      </div>
-    </section>
-
-    <section class="app-cta" aria-labelledby="app-cta-heading">
-      <div class="app-cta-inner">
-        <div class="app-cta-copy">
-          <div class="app-cta-brand">
-            <img src="favicon.png" alt="" width="40" height="40">
-            <span class="app-cta-brand-name">DriveFlow</span>
-          </div>
-          <h2 id="app-cta-heading" class="app-cta-title">
-            The iPhone app is here.<br>
-            <span>Practice on the go.</span>
-          </h2>
-          <p class="app-cta-lede">Download DriveFlow Test Prep on the App Store and take routes, practice and test-day guides with you — not just on the website.</p>
-          <ul class="app-cta-features">
-            <li>Driving test routes on your iPhone</li>
-            <li>Practice tools in your pocket</li>
-            <li>Local test-centre guides</li>
-            <li>Built for Irish RSA test prep</li>
-          </ul>
-          <a class="app-cta-btn" href="https://apps.apple.com/app/driveflow-test-prep/id6797528209" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-            </svg>
-            Download on the App Store
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <div class="app-cta-visual">
-          <img
-            src="images/driveflow-phones.jpg"
-            alt="DriveFlow iPhone app screens showing test routes, practice tools, and test-day guides"
-            width="1024"
-            height="682"
-            loading="lazy"
-            decoding="async">
-        </div>
-      </div>
-    </section>
-    </div>
   </main>
 
   <footer>
@@ -2018,5 +1490,7 @@
     <div class="daily-card-bar" aria-hidden="true"><i id="dailyCardBar"></i></div>
   </aside>
   <script type="module" src="daily-card.js"></script>
+  <script src="test-date.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
