@@ -43,12 +43,25 @@ function tick() {
   if (shownDay && shownDay !== dayKey()) { shownDay = dayKey(); load(); }
 }
 
+// One pop-up at a time: the card waits until the cookie question is answered and the map is scrolled past
+function showWhenReady() {
+  let answered = null;
+  try { answered = localStorage.getItem('driveflow_cookie_consent'); } catch { answered = 'blocked'; }
+  if (!answered || scrollY < innerHeight * 0.8) return;
+  removeEventListener('scroll', showWhenReady);
+  removeEventListener('driveflow:cookie-consent', showWhenReady);
+  card.hidden = false;
+}
+
 // Closing it hides it until the next game
-if (read('df_daily_card_closed') === dayKey()) card.hidden = true;
-else {
+card.hidden = true;
+if (read('df_daily_card_closed') !== dayKey()) {
   load();
   tick();
   setInterval(tick, 1000);
+  addEventListener('scroll', showWhenReady, { passive: true });
+  addEventListener('driveflow:cookie-consent', showWhenReady);
+  showWhenReady();
 }
 document.getElementById('dailyCardClose').addEventListener('click', () => {
   card.hidden = true;

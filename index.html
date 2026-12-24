@@ -524,7 +524,7 @@
     .btn:hover { filter: brightness(1.1); }
 
     /* Hero: the map fills the first screen, behind the floating header */
-    .hero { position: relative; display: flex; align-items: center; min-height: max(640px, 100svh); margin-top: -82px; padding: 110px 0 56px; background: #17152c; color: #fff; overflow: hidden; }
+    .hero { position: relative; display: flex; align-items: center; min-height: max(640px, 100svh); padding: 110px 0 56px; background: #17152c; color: #fff; overflow: hidden; }
     .hero-map, .hero-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .hero-map .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .hero-map .line { stroke: #4b27e6; stroke-width: 13; }
@@ -542,8 +542,8 @@
     .app-now-card { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; }
     .app-now-card svg { width: 16px; height: 16px; }
 
-    site-header { transition: opacity .25s, transform .25s, visibility .25s; }
-    site-header.away { opacity: 0; visibility: hidden; transform: translateY(-100%); }
+    site-header { height: 0; transition: opacity .25s, transform .25s, visibility .25s; }
+    site-header.away { opacity: 0; visibility: hidden; transform: translateY(-80px); }
     .hero-nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding-top: 18px; }
     .hero-nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
     .hero-nav .hero-logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; }
@@ -692,7 +692,7 @@
       .rows a { grid-template-columns: 52px 1fr; gap: 16px; }
       .rows .ico { width: 52px; height: 52px; padding: 13px; }
       .rows .go { display: none; }
-      .hero { align-items: flex-end; margin-top: -76px; padding-bottom: 36px; }
+      .hero { align-items: flex-end; padding-bottom: 36px; }
       .hero-map { bottom: 40%; height: 60%; }
       .hero::after { background: linear-gradient(0deg, #17152c 48%, rgba(23,21,44,.82) 62%, transparent 80%); }
       .hero .display { font-size: 2.35rem; }
@@ -1481,7 +1481,7 @@
   ]
 }
 </script>
-  <aside class="daily-card" id="dailyCard" aria-label="Today's driving test game">
+  <aside class="daily-card" id="dailyCard" hidden aria-label="Today's driving test game">
     <a class="daily-card-link" href="daily/">
       <img id="dailyCardImg" src="daily/img/junction.jpg" alt="" width="64" height="64" loading="lazy">
       <span class="daily-card-text">
