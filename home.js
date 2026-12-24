@@ -40,20 +40,6 @@ const CENTRES=[["Athlone","athlone-routes.html"],["Ballina","ballina-routes.html
     requestAnimationFrame(frame);
   }
 
-  // Phone browsers resize the screen as their bars hide on scroll, which would zoom the map. Fix the
-  // hero's height once, and only measure again when the width changes (the phone is turned).
-  const hero = document.querySelector(".hero");
-  if (hero && matchMedia("(pointer: coarse)").matches) {
-    let width = 0;
-    const pin = () => {
-      if (innerWidth === width) return;
-      width = innerWidth;
-      hero.style.minHeight = Math.max(640, innerHeight) + "px";
-    };
-    addEventListener("resize", pin);
-    pin();
-  }
-
   const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const daysUntil = (v) => Math.round((new Date(v + "T00:00") - new Date().setHours(0, 0, 0, 0)) / 864e5);
   const inDays = (k) => { const d = new Date(); d.setDate(d.getDate() + k); return d.toLocaleDateString("en-IE", { day: "numeric", month: "short" }); };

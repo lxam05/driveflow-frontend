@@ -512,6 +512,8 @@
     }
 
         /* ---- Home page ---- */
+    html, body { overflow-x: visible; }
+    main, footer { overflow-x: clip; }
     body { background: #fff; color: #14122b; }
     main, footer { font-family: Sora, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     .ob { font-family: Sora, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -685,6 +687,14 @@
       .hero-nav .hero-logo { font-size: 1.1rem; gap: 8px; }
       .hero-nav nav { gap: 14px; }
       .hero-nav .hero-login { padding: 8px 13px; }
+    }
+    @media (max-width: 360px) {
+      .hero-nav nav { gap: 10px; }
+      .hero-nav a { font-size: .75rem; }
+      .hero-nav .hero-logo { font-size: .95rem; gap: 6px; }
+      .hero-nav .hero-login { padding: 7px 9px; }
+    }
+    @media (max-width: 800px) {
       .two, .how-we-work, .app-cta-inner, .more-about { grid-template-columns: 1fr; gap: 28px; }
       .practice, .daily-junction, .pay, .start, .more-about { padding-top: 56px; padding-bottom: 56px; }
       .routes-cta, .app-cta { padding-top: 56px; padding-bottom: 56px; }
@@ -692,9 +702,11 @@
       .rows a { grid-template-columns: 52px 1fr; gap: 16px; }
       .rows .ico { width: 52px; height: 52px; padding: 13px; }
       .rows .go { display: none; }
-      .hero { align-items: flex-end; padding-bottom: 36px; }
-      .hero-map { bottom: 40%; height: 60%; }
-      .hero::after { background: linear-gradient(0deg, #17152c 48%, rgba(23,21,44,.82) 62%, transparent 80%); }
+      /* Sized from the width only. Phone browsers change the screen's height as their bars move and
+         when you pull to refresh, and nothing here should move with it. */
+      .hero { display: block; min-height: 0; padding: 68vw 0 40px; }
+      .hero-map, .hero-map svg { height: 112vw; bottom: auto; }
+      .hero::after { background: linear-gradient(180deg, transparent 45vw, rgba(23,21,44,.82) 78vw, #17152c 108vw); }
       .hero .display { font-size: 2.35rem; }
     }
   </style>
