@@ -147,99 +147,179 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/athlone-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/athlone/athlone-driving-test-route-map.jpg</image:loc>
+      <image:title>Athlone driving test route map</image:title>
+      <image:caption>Satellite map of a Athlone driving test route in County Westmeath.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/ballina-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/ballina/ballina-driving-test-route-map.jpg</image:loc>
+      <image:title>Ballina driving test route map</image:title>
+      <image:caption>Satellite map of a Ballina driving test route in County Mayo.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/ballincollig-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/ballincollig/ballincollig-driving-test-route-map.jpg</image:loc>
+      <image:title>Ballincollig driving test route map</image:title>
+      <image:caption>Satellite map of a Ballincollig driving test route in County Cork.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/birr-county-arms-hotel-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/birr-county-arms-hotel/birr-county-arms-hotel-driving-test-route-map.jpg</image:loc>
+      <image:title>Birr – County Arms Hotel driving test route map</image:title>
+      <image:caption>Satellite map of a Birr – County Arms Hotel driving test route in County Arms.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/buncrana-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/buncrana/buncrana-driving-test-route-map.jpg</image:loc>
+      <image:title>Buncrana driving test route map</image:title>
+      <image:caption>Satellite map of a Buncrana driving test route in County Donegal.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/carlow-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/carlow/carlow-driving-test-route-map.jpg</image:loc>
+      <image:title>Carlow driving test route map</image:title>
+      <image:caption>Satellite map of a Carlow driving test route in County Carlow.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/carlow-talbot-hotel-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/carlow-talbot-hotel/carlow-talbot-hotel-driving-test-route-map.jpg</image:loc>
+      <image:title>Carlow – Talbot Hotel driving test route map</image:title>
+      <image:caption>Satellite map of a Carlow – Talbot Hotel driving test route in County Carlow.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/carnmore-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/carnmore/carnmore-driving-test-route-map.jpg</image:loc>
+      <image:title>Carnmore driving test route map</image:title>
+      <image:caption>Satellite map of a Carnmore driving test route in County Galway.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/carrick-on-shannon-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/carrick-on-shannon/carrick-on-shannon-driving-test-route-map.jpg</image:loc>
+      <image:title>Carrick-on-Shannon driving test route map</image:title>
+      <image:caption>Satellite map of a Carrick-on-Shannon driving test route in County Leitrim.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/castlebar-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/castlebar/castlebar-driving-test-route-map.jpg</image:loc>
+      <image:title>Castlebar driving test route map</image:title>
+      <image:caption>Satellite map of a Castlebar driving test route in County Mayo.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/cavan-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/cavan/cavan-driving-test-route-map.jpg</image:loc>
+      <image:title>Cavan driving test route map</image:title>
+      <image:caption>Satellite map of a Cavan driving test route in County Cavan.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/clifden-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/clifden/clifden-driving-test-route-map.jpg</image:loc>
+      <image:title>Clifden driving test route map</image:title>
+      <image:caption>Satellite map of a Clifden driving test route in County Galway.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/clonmel-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/clonmel/clonmel-driving-test-route-map.jpg</image:loc>
+      <image:title>Clonmel driving test route map</image:title>
+      <image:caption>Satellite map of a Clonmel driving test route in County Tipperary.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/clybaun-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/clybaun/clybaun-driving-test-route-map.jpg</image:loc>
+      <image:title>Clybaun Galway driving test route map</image:title>
+      <image:caption>Satellite map of a Clybaun Galway driving test route in County Galway.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/donegal-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/donegal/donegal-driving-test-route-map.jpg</image:loc>
+      <image:title>Donegal driving test route map</image:title>
+      <image:caption>Satellite map of a Donegal driving test route in County Donegal.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/drogheda-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/drogheda/drogheda-driving-test-route-map.jpg</image:loc>
+      <image:title>Drogheda driving test route map</image:title>
+      <image:caption>Satellite map of a Drogheda driving test route in County Louth.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/dun-laoghaire-routes.html</loc>
@@ -249,93 +329,168 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/dundalk-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/dundalk/dundalk-driving-test-route-map.jpg</image:loc>
+      <image:title>Dundalk driving test route map</image:title>
+      <image:caption>Satellite map of a Dundalk driving test route in County Louth.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/dungarvan-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/dungarvan/dungarvan-driving-test-route-map.jpg</image:loc>
+      <image:title>Dungarvan driving test route map</image:title>
+      <image:caption>Satellite map of a Dungarvan driving test route in County Waterford.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/ennis-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/ennis/ennis-driving-test-route-map.jpg</image:loc>
+      <image:title>Ennis driving test route map</image:title>
+      <image:caption>Satellite map of a Ennis driving test route in County Clare.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/finglas-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/finglas/finglas-driving-test-route-map.jpg</image:loc>
+      <image:title>Finglas driving test route map</image:title>
+      <image:caption>Satellite map of a Finglas driving test route in County Dublin.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/gorey-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/gorey/gorey-driving-test-route-map.jpg</image:loc>
+      <image:title>Gorey driving test route map</image:title>
+      <image:caption>Satellite map of a Gorey driving test route in County Wexford.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/kilkenny-government-buildings-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/kilkenny-government-buildings/kilkenny-government-buildings-driving-test-route-map.jpg</image:loc>
+      <image:title>Kilkenny – Government Buildings driving test route map</image:title>
+      <image:caption>Satellite map of a Kilkenny – Government Buildings driving test route in County Kilkenny.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/kilkenny-oloughlin-gaels-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/kilkenny-oloughlin-gaels/kilkenny-oloughlin-gaels-driving-test-route-map.jpg</image:loc>
+      <image:title>Kilkenny – O&#x27;Loughlin Gaels driving test route map</image:title>
+      <image:caption>Satellite map of a Kilkenny – O&#x27;Loughlin Gaels driving test route in County Kilkenny.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/killarney-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/killarney/killarney-driving-test-route-map.jpg</image:loc>
+      <image:title>Killarney driving test route map</image:title>
+      <image:caption>Satellite map of a Killarney driving test route in County Kerry.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/killester-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/killester/killester-driving-test-route-map.jpg</image:loc>
+      <image:title>Killester driving test route map</image:title>
+      <image:caption>Satellite map of a Killester driving test route in County Dublin.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/kilrush-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/kilrush/kilrush-driving-test-route-map.jpg</image:loc>
+      <image:title>Kilrush driving test route map</image:title>
+      <image:caption>Satellite map of a Kilrush driving test route in County Clare.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/leixlip-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/leixlip/leixlip-driving-test-route-map.jpg</image:loc>
+      <image:title>Leixlip driving test route map</image:title>
+      <image:caption>Satellite map of a Leixlip driving test route.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/letterkenny-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/letterkenny/letterkenny-driving-test-route-map.jpg</image:loc>
+      <image:title>Letterkenny driving test route map</image:title>
+      <image:caption>Satellite map of a Letterkenny driving test route in County Donegal.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/limerick-castlemungret-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/limerick-castlemungret/limerick-castlemungret-driving-test-route-map.jpg</image:loc>
+      <image:title>Limerick – Castlemungret driving test route map</image:title>
+      <image:caption>Satellite map of a Limerick – Castlemungret driving test route in County Limerick.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/longford-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/longford/longford-driving-test-route-map.jpg</image:loc>
+      <image:title>Longford driving test route map</image:title>
+      <image:caption>Satellite map of a Longford driving test route in County Longford.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/loughrea-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/loughrea/loughrea-driving-test-route-map.jpg</image:loc>
+      <image:title>Loughrea driving test route map</image:title>
+      <image:caption>Satellite map of a Loughrea driving test route in County Galway.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/maldron-hotel-routes.html</loc>
@@ -345,27 +500,47 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/mallow-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/mallow/mallow-driving-test-route-map.jpg</image:loc>
+      <image:title>Mallow driving test route map</image:title>
+      <image:caption>Satellite map of a Mallow driving test route in County Cork.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/maple-house-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/maple-house/maple-house-driving-test-route-map.jpg</image:loc>
+      <image:title>Maple House driving test route map</image:title>
+      <image:caption>Satellite map of a Maple House driving test route in County Meath.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/mitchelstown-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/mitchelstown/mitchelstown-driving-test-route-map.jpg</image:loc>
+      <image:title>Mitchelstown driving test route map</image:title>
+      <image:caption>Satellite map of a Mitchelstown driving test route in County Cork.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/monaghan-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/monaghan/monaghan-driving-test-route-map.jpg</image:loc>
+      <image:title>Monaghan driving test route map</image:title>
+      <image:caption>Satellite map of a Monaghan driving test route in County Monaghan.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/mulhuddart-routes.html</loc>
@@ -380,9 +555,14 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/mullingar-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/mullingar/mullingar-driving-test-route-map.jpg</image:loc>
+      <image:title>Mullingar driving test route map</image:title>
+      <image:caption>Satellite map of a Mullingar driving test route in County Westmeath.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/naas-routes.html</loc>
@@ -408,9 +588,14 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/nenagh-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/nenagh/nenagh-driving-test-route-map.jpg</image:loc>
+      <image:title>Nenagh driving test route map</image:title>
+      <image:caption>Satellite map of a Nenagh driving test route in County Tipperary.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/newcastle-west-longcourt-house-hotel-routes.html</loc>
@@ -420,15 +605,25 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/newcastle-west-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/newcastle-west/newcastle-west-driving-test-route-map.jpg</image:loc>
+      <image:title>Newcastle West driving test route map</image:title>
+      <image:caption>Satellite map of a Newcastle West driving test route in County Limerick.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/portlaoise-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/portlaoise/portlaoise-driving-test-route-map.jpg</image:loc>
+      <image:title>Portlaoise driving test route map</image:title>
+      <image:caption>Satellite map of a Portlaoise driving test route in County Laois.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/raheny-routes.html</loc>
@@ -443,27 +638,47 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/roscommon-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/roscommon/roscommon-driving-test-route-map.jpg</image:loc>
+      <image:title>Roscommon driving test route map</image:title>
+      <image:caption>Satellite map of a Roscommon driving test route in County Roscommon.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/shannon-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/shannon/shannon-driving-test-route-map.jpg</image:loc>
+      <image:title>Shannon driving test route map</image:title>
+      <image:caption>Satellite map of a Shannon driving test route in County Clare.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/skibbereen-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/skibbereen/skibbereen-driving-test-route-map.jpg</image:loc>
+      <image:title>Skibbereen driving test route map</image:title>
+      <image:caption>Satellite map of a Skibbereen driving test route in County Cork.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/sligo-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/sligo/sligo-driving-test-route-map.jpg</image:loc>
+      <image:title>Sligo driving test route map</image:title>
+      <image:caption>Satellite map of a Sligo driving test route in County Sligo.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/tallaght-routes.html</loc>
@@ -478,33 +693,58 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/thurles-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/thurles/thurles-driving-test-route-map.jpg</image:loc>
+      <image:title>Thurles driving test route map</image:title>
+      <image:caption>Satellite map of a Thurles driving test route in County Tipperary.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/tipperary-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/tipperary/tipperary-driving-test-route-map.jpg</image:loc>
+      <image:title>Tipperary driving test route map</image:title>
+      <image:caption>Satellite map of a Tipperary driving test route in County Tipperary.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/tralee-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/tralee/tralee-driving-test-route-map.jpg</image:loc>
+      <image:title>Tralee driving test route map</image:title>
+      <image:caption>Satellite map of a Tralee driving test route in County Kerry.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/tuam-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/tuam/tuam-driving-test-route-map.jpg</image:loc>
+      <image:title>Tuam driving test route map</image:title>
+      <image:caption>Satellite map of a Tuam driving test route in County Galway.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/tullamore-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/tullamore/tullamore-driving-test-route-map.jpg</image:loc>
+      <image:title>Tullamore driving test route map</image:title>
+      <image:caption>Satellite map of a Tullamore driving test route in County Offaly.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/waterford-routes.html</loc>
@@ -519,33 +759,58 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/westside-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/westside/westside-driving-test-route-map.jpg</image:loc>
+      <image:title>Westside Galway driving test route map</image:title>
+      <image:caption>Satellite map of a Westside Galway driving test route in County Galway.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/wexford-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/wexford/wexford-driving-test-route-map.jpg</image:loc>
+      <image:title>Wexford driving test route map</image:title>
+      <image:caption>Satellite map of a Wexford driving test route in County Wexford.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/wicklow-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/wicklow/wicklow-driving-test-route-map.jpg</image:loc>
+      <image:title>Wicklow driving test route map</image:title>
+      <image:caption>Satellite map of a Wicklow driving test route in County Wicklow.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/wilton-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/wilton/wilton-driving-test-route-map.jpg</image:loc>
+      <image:title>Wilton driving test route map</image:title>
+      <image:caption>Satellite map of a Wilton driving test route in County Cork.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/woodview-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://www.driveflow.ie/images/centres/woodview/woodview-driving-test-route-map.jpg</image:loc>
+      <image:title>Woodview driving test route map</image:title>
+      <image:caption>Satellite map of a Woodview driving test route in County Cork.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.driveflow.ie/guides/best-time-practise-driving-test-routes.html</loc>
