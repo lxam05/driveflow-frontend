@@ -526,8 +526,7 @@
     /* Hero: the map fills the first screen, behind the floating header */
     .hero { position: relative; display: flex; align-items: center; min-height: max(640px, 100svh); margin-top: -82px; padding: 110px 0 56px; background: #17152c; color: #fff; overflow: hidden; }
     .hero-map, .hero-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .hero-map .casing, .hero-map .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .hero-map .casing { stroke: #fff; stroke-opacity: .75; stroke-width: 22; }
+    .hero-map .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .hero-map .line { stroke: #4b27e6; stroke-width: 13; }
     .hero-map .car { display: none; }
     .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,12,32,.95), rgba(14,12,32,.84) 42%, transparent 70%); pointer-events: none; }
@@ -621,12 +620,19 @@
     main .faq { border-top: 1px solid #e6e5ee; max-width: 808px; }
 
     /* "Find your test centre": the whole screen, one question at a time */
-    .ob { border: 0; padding: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; background: #14122b; color: #fff; overflow: auto; }
+    .ob { position: fixed; inset: 0; margin: 0; border: 0; padding: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #14122b; color: #fff; overflow: auto; }
     .ob[open] { animation: ob-rise .35s ease; }
     @keyframes ob-rise { from { opacity: 0; transform: translateY(24px); } }
     .ob-top { display: grid; grid-template-columns: 60px 1fr 44px; gap: 18px; align-items: center; width: min(640px, 100% - 32px); margin: 0 auto; padding-top: 18px; }
     .ob-top button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; text-align: left; }
-    .ob-top .ob-x { font-size: 1.8rem; text-align: right; }
+    .ob-top .ob-x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+    .ob-x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    .ob button { -webkit-tap-highlight-color: transparent; }
+    .ob button:focus:not(:focus-visible) { outline: 0; }
+    .ob::backdrop { background: #14122b; }
+    html.ob-open { overflow: hidden; background: #14122b; }
+    html.ob-open body { background: #14122b; }
+    html.ob-open body > :not(dialog) { visibility: hidden; }
     .ob-bar { height: 6px; border-radius: 6px; background: #35325a; overflow: hidden; }
     .ob-bar i { display: block; height: 100%; background: #7a5cff; transition: width .35s; }
     .ob-body { width: min(520px, 100% - 32px); margin: 0 auto; padding: min(9vh, 48px) 0 32px; text-align: center; }
@@ -710,7 +716,6 @@
       <div class="hero-map">
         <svg viewBox="0 0 2000 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated Tallaght driving test route on a map">
           <image href="images/home/hero-map-wide.webp?v=6" width="2000" height="1200"/>
-          <path class="casing" d="M1457.9 351.5L1427.8 353.5L1419.8 363.5L1432.9 426.7L1443.9 483.8L1350.6 499.9L1256.4 515.9L1245.4 448.8L1234.4 378.6L1218.3 308.4L1204.3 265.3L1183.2 235.2L1146.1 258.3L1091.0 203.1L1058.9 173.1L1042.9 180.1L1048.9 199.1L965.7 228.2L942.6 238.2L935.6 215.2L896.5 230.2L912.6 273.3L931.6 315.4L895.5 317.4L850.4 334.5L805.3 362.5L801.3 347.5L742.1 314.4L727.1 346.5L732.1 373.6L726.1 399.6L633.9 442.7L540.6 484.8L557.7 515.9L590.8 494.9L638.9 490.9L659.9 499.9L671.0 512.9L702.0 546.0L749.1 564.0L738.1 619.2L744.1 654.3L732.1 737.5L717.1 754.5L666.9 789.6L627.8 826.7L557.7 878.8L608.8 934.0L654.9 983.1L709.0 1043.2L727.1 1050.2L748.1 1043.2L774.2 1018.2L800.3 997.1L810.3 1016.2L820.3 1007.1L802.3 982.1L837.4 956.0L874.5 941.0L914.6 929.9L955.7 920.9L956.7 902.9L974.7 893.9L934.6 835.7L911.6 848.7L868.4 775.6L864.4 709.4L870.5 649.2L880.5 635.2L915.6 603.1L954.7 654.3L995.8 711.4L1073.0 697.4L1122.1 679.3L1195.3 640.2L1215.3 647.2L1235.4 695.4L1244.4 716.4L1288.5 699.4L1284.5 673.3L1282.5 627.2L1271.5 617.2L1264.4 569.0L1256.4 515.9L1350.6 499.9L1443.9 483.8L1432.9 426.7L1419.8 363.5L1427.8 353.5L1457.9 351.5"/>
           <path class="line" d="M1457.9 351.5L1427.8 353.5L1419.8 363.5L1432.9 426.7L1443.9 483.8L1350.6 499.9L1256.4 515.9L1245.4 448.8L1234.4 378.6L1218.3 308.4L1204.3 265.3L1183.2 235.2L1146.1 258.3L1091.0 203.1L1058.9 173.1L1042.9 180.1L1048.9 199.1L965.7 228.2L942.6 238.2L935.6 215.2L896.5 230.2L912.6 273.3L931.6 315.4L895.5 317.4L850.4 334.5L805.3 362.5L801.3 347.5L742.1 314.4L727.1 346.5L732.1 373.6L726.1 399.6L633.9 442.7L540.6 484.8L557.7 515.9L590.8 494.9L638.9 490.9L659.9 499.9L671.0 512.9L702.0 546.0L749.1 564.0L738.1 619.2L744.1 654.3L732.1 737.5L717.1 754.5L666.9 789.6L627.8 826.7L557.7 878.8L608.8 934.0L654.9 983.1L709.0 1043.2L727.1 1050.2L748.1 1043.2L774.2 1018.2L800.3 997.1L810.3 1016.2L820.3 1007.1L802.3 982.1L837.4 956.0L874.5 941.0L914.6 929.9L955.7 920.9L956.7 902.9L974.7 893.9L934.6 835.7L911.6 848.7L868.4 775.6L864.4 709.4L870.5 649.2L880.5 635.2L915.6 603.1L954.7 654.3L995.8 711.4L1073.0 697.4L1122.1 679.3L1195.3 640.2L1215.3 647.2L1235.4 695.4L1244.4 716.4L1288.5 699.4L1284.5 673.3L1282.5 627.2L1271.5 617.2L1264.4 569.0L1256.4 515.9L1350.6 499.9L1443.9 483.8L1432.9 426.7L1419.8 363.5L1427.8 353.5L1457.9 351.5"/>
           <g class="car"><circle r="24" fill="#fff"/><path d="M16 0L-11 13L-5 0L-11-13Z" fill="#4285f4"/></g>
         </svg>

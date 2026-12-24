@@ -1237,6 +1237,12 @@ function gtag_report_conversion(url, transactionId) {
             selectedCentre = null;
         }
 
+        // Not signed in: go to sign-up without opening the panel first, so Back returns to this page
+        if (!localStorage.getItem('auth_token')) {
+            initializePayment();
+            return;
+        }
+
         // Slide main content left and payment panel in
         document.getElementById('mainContent').classList.add('slide-left');
         document.getElementById('paymentFormPanel').classList.add('show');
@@ -1464,6 +1470,11 @@ function gtag_report_conversion(url, transactionId) {
         if (event.key === 'Escape' && document.getElementById('paymentFormPanel').classList.contains('show')) {
             hidePaymentForm();
         }
+    });
+
+    // Restored by the Back button after signing out elsewhere: don't show a half-loaded panel
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted && !localStorage.getItem('auth_token')) hidePaymentForm();
     });
 
     // Submit button handler

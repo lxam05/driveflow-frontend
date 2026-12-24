@@ -40,6 +40,20 @@ const CENTRES=[["Athlone","athlone-routes.html"],["Ballina","ballina-routes.html
     requestAnimationFrame(frame);
   }
 
+  // Phone browsers resize the screen as their bars hide on scroll, which would zoom the map. Fix the
+  // hero's height once, and only measure again when the width changes (the phone is turned).
+  const hero = document.querySelector(".hero");
+  if (hero && matchMedia("(pointer: coarse)").matches) {
+    let width = 0;
+    const pin = () => {
+      if (innerWidth === width) return;
+      width = innerWidth;
+      hero.style.minHeight = Math.max(640, innerHeight) + "px";
+    };
+    addEventListener("resize", pin);
+    pin();
+  }
+
   const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const daysUntil = (v) => Math.round((new Date(v + "T00:00") - new Date().setHours(0, 0, 0, 0)) / 864e5);
   const inDays = (k) => { const d = new Date(); d.setDate(d.getDate() + k); return d.toLocaleDateString("en-IE", { day: "numeric", month: "short" }); };
@@ -48,7 +62,7 @@ const CENTRES=[["Athlone","athlone-routes.html"],["Ballina","ballina-routes.html
   if (!dialog.showModal) return; // very old browsers just follow the link to the routes page
   dialog.className = "ob";
   dialog.setAttribute("aria-label", "Set up your practice plan");
-  dialog.innerHTML = `<div class="ob-top"><button type="button" class="ob-back">Back</button><div class="ob-bar"><i></i></div><button type="button" class="ob-x" aria-label="Close">&times;</button></div><div class="ob-body" aria-live="polite"></div>`;
+  dialog.innerHTML = `<div class="ob-top"><button type="button" class="ob-back">Back</button><div class="ob-bar"><i></i></div><button type="button" class="ob-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ob-body" aria-live="polite"></div>`;
   document.body.append(dialog);
   const body = dialog.querySelector(".ob-body"), bar = dialog.querySelector(".ob-bar i"), back = dialog.querySelector(".ob-back");
   let step = 0, centre = null, date = "";
@@ -131,7 +145,7 @@ const CENTRES=[["Athlone","athlone-routes.html"],["Ballina","ballina-routes.html
     back.style.visibility = n ? "visible" : "hidden";
     dialog.scrollTop = 0;
     if (n === 0) {
-      body.innerHTML = `<h2>Where are you doing your test?</h2><p>Pick your test centre.</p><div class="ob-pick"></div><div class="ob-quick"></div>`;
+      body.innerHTML = `<h2 tabindex="-1">Where are you doing your test?</h2><p>Pick your test centre.</p><div class="ob-pick"></div><div class="ob-quick"></div>`;
       const choose = picker(body.querySelector(".ob-pick"));
       ["Tallaght", "Finglas", "Raheny", "Dun Laoghaire", "Naas", "Cork (Wilton)"].forEach((name) => {
         const c = CENTRES.find((x) => x[0] === name);
@@ -175,7 +189,7 @@ const CENTRES=[["Athlone","athlone-routes.html"],["Ballina","ballina-routes.html
     if (!e.persisted) return;
     dialog.classList.remove("leaving");
     if (dialog.open) dialog.close();
-    document.documentElement.style.overflow = "";
+    document.documentElement.classList.remove("ob-open");
   });
 
   document.addEventListener("click", (e) => {
@@ -183,9 +197,11 @@ const CENTRES=[["Athlone","athlone-routes.html"],["Ballina","ballina-routes.html
     e.preventDefault();
     go(centre ? 2 : 0);
     dialog.showModal();
-    document.documentElement.style.overflow = "hidden";
+    // Start on the question: otherwise the browser focuses the close button and rings it
+    body.querySelector("h2").focus({ preventScroll: true });
+    document.documentElement.classList.add("ob-open");
   });
-  dialog.onclose = () => { document.documentElement.style.overflow = ""; };
+  dialog.onclose = () => { document.documentElement.classList.remove("ob-open"); };
   dialog.querySelector(".ob-x").onclick = () => dialog.close();
   back.onclick = () => go(step - 1);
 })();
