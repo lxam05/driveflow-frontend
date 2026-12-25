@@ -8,6 +8,8 @@
 //   z   -6 .. -16.5   R113 northbound (traffic heads +x): three lanes + cycle lane
 //   z > 7.5           Airton Road, the arm the player starts on.  z < -16.5: Monarch Avenue, the arm opposite.
 import { makeScenery } from '../engine/scenery.js';
+import { drawSurroundings } from '../engine/surroundings.js';
+import scenery from './scenery/airton.js';
 import { HEADING, approach, boxCorners, wrapAngle, distToPath, sideOfPath, centred, clamp } from '../engine/math.js';
 
 // ---- the road ----
@@ -228,58 +230,81 @@ export default {
     walkBox(ARM_L - 0.8, HEADING.E); walkBox(ARM_R + 0.8, HEADING.W);
 
     // ================= sign furniture =================
-    // keep left bollards on the island nose, lamps and trees
+    // keep left bollards on the island nose, lamps
     sc.bollard(scene, 0.6, 33.5, 0); sc.bollard(scene, 0.6, 9.2, 0);
     for (const x of [-60, -30, 24, 46, 70]) sc.lampPost(scene, x, -3, 0);
     for (const x of [-72, -40, 36, 58]) sc.lampPost(scene, x, SB_KERB + 1.2, Math.PI);
     for (const x of [-60, -30, 30, 55]) sc.lampPost(scene, x, NB_KERB - 1.2, 0);
-    sc.treeLine(scene, [-85, -3], [-12, -3], 9, seed + 1, { scale: 0.9 });
-    sc.treeLine(scene, [14, -3], [85, -3], 10, seed + 2, { scale: 0.9 });
 
-    // ================= the buildings =================
-    const brick = (x0, z0, x1, z1, floors, color, trim = 0x8a4636) => {
-      const H = floors * 3.1, w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-      kit.box(scene, w, H, d, color, cx, 0, cz);
-      kit.box(scene, w + 0.4, 0.4, d + 0.4, trim, cx, H, cz);
-      for (let f = 0; f < floors; f++) {
-        const y = 0.9 + f * 3.1;
-        kit.box(scene, w - 2, 1.5, 0.12, 0x2d3a4a, cx, y, z0 - 0.04, { cast: false });
-        kit.box(scene, w - 2, 1.5, 0.12, 0x2d3a4a, cx, y, z1 + 0.04, { cast: false });
-        kit.box(scene, 0.12, 1.5, d - 2, 0x2d3a4a, x0 - 0.04, y, cz, { cast: false });
-        kit.box(scene, 0.12, 1.5, d - 2, 0x2d3a4a, x1 + 0.04, y, cz, { cast: false });
-        if (f > 0) kit.box(scene, w - 4, 0.12, 1.2, 0x3a3d42, cx, y - 0.1, z0 - 0.6, { cast: false }); // balcony slab
+    // ================= the surroundings =================
+    // on any tarmac, widened by `wider` metres
+    const onTarmac = (x, z, wider = 0) => {
+      const inBox = (x0, z0, x1, z1) => x > x0 - wider && x < x1 + wider && z > z0 - wider && z < z1 + wider;
+      const inCorner = (cx, cz, sx, sz, R) => { // the rounded tarmac between two kerbs
+        const u = (x - cx) * sx, v = (z - cz) * sz;
+        return u >= 0 && v >= 0 && u <= R && v <= R && Math.hypot(R - u, R - v) >= R - wider;
+      };
+      const narrow = clamp((z - TAPER_A) / (TAPER_B - TAPER_A), 0, 1);
+      return inBox(-90, 0, 90, SB_KERB) || inBox(-90, NB_KERB, 90, -6)
+        || inBox(ARM_L - 0.4, -6, MON_R + 0.4, 0)
+        || inBox(ARM_L + (-3.6 - ARM_L) * narrow, SB_KERB, ARM_R + (3.6 - ARM_R) * narrow, 95)
+        || inBox(MON_L, -95, MON_R, NB_KERB)
+        || inCorner(ARM_L, SB_KERB, -1, 1, R_LEFT) || inCorner(ARM_R, SB_KERB, 1, 1, R_RIGHT)
+        || inCorner(MON_L, NB_KERB, -1, -1, R_RIGHT) || inCorner(MON_R, NB_KERB, 1, -1, R_RIGHT);
+    };
+    const roads = [
+      { pts: [[-110, -4.5], [110, -4.5]], w: 24 },
+      { pts: [[-0.8, 7], [-0.8, 95]], w: 9 },
+      { pts: [[0.8, -16], [0.8, -95]], w: 11 },
+    ];
+    drawSurroundings({ THREE, kit, scene, spec: { ...scenery, route: drivingLine(startZ), roads }, seed, isRoad: onTarmac });
+
+    // many boxes that end up as one mesh
+    const together = (make) => { const g = new THREE.Group(); make(g); kit.bake(g); scene.add(g); };
+    // white balconies up the brick walls of the apartments
+    const balconies = (spots, floors) => together((g) => {
+      for (const [x, z, side] of spots) for (let f = 1; f < floors; f++) {
+        const y = f * 2.75, ends = side === 'x';
+        kit.box(g, ends ? 1.4 : 2.8, 0.2, ends ? 2.8 : 1.4, 0xf4f2ec, x, y, z);
+        kit.box(g, ends ? 0.06 : 2.8, 0.1, ends ? 2.8 : 0.06, 0xf4f2ec, ends ? x + 0.66 : x, y + 1.05, ends ? z : z - 0.66, { cast: false });
+        for (const e of [-1.37, 0, 1.37]) kit.box(g, 0.06, 0.9, 0.06, 0xf4f2ec, ends ? x + 0.66 : x + e, y + 0.2, ends ? z + e : z - 0.66, { cast: false });
       }
-    };
-    // south-east corner of the real junction (left of the player): the Airton Plaza apartments behind white hoarding
-    brick(-68, 22, -14, 38, 8, 0xa5614a);
-    brick(-34, 38, -16, 72, 8, 0xa5614a);
-    brick(-70, 44, -40, 60, 5, 0xb8734f);
-    kit.box(scene, 54, 2.3, 0.1, 0xf2f1ee, -41, 0, 15.5);
-    kit.box(scene, 0.1, 2.3, 30, 0xf2f1ee, -12.6, 0, 31);
-    for (let x = -68; x < -14; x += 3.2) kit.box(scene, 2.2, 0.8, 0.5, 0xd8503c, x, 0, 14.6);
-    for (let z = 20; z < 50; z += 3.2) kit.box(scene, 0.5, 0.8, 2.2, 0xd8503c, -11.6, 0, z);
-    // north-east corner (right of the player): grass verge, black railings, the green-glass energy centre and a warehouse
-    kit.verge(scene, { x0: ARM_R + PW + 0.1, z0: 22, x1: 14, z1: 70 }, { lift: 0.012 });
-    kit.verge(scene, { x0: 12, z0: SB_KERB + PW, x1: 60, z1: 20 }, { lift: 0.012 });
-    const fence = (x0, z0, x1, z1) => {
-      const len = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(len / 2.2)), a = Math.atan2(x1 - x0, z1 - z0);
-      for (const y of [0.2, 1.5]) kit.box(scene, 0.05, 0.05, len, 0x23262b, (x0 + x1) / 2, y, (z0 + z1) / 2, { cast: false }).rotation.y = a;
-      for (let i = 0; i <= n; i++) kit.box(scene, 0.05, 1.7, 0.05, 0x23262b, x0 + ((x1 - x0) * i) / n, 0, z0 + ((z1 - z0) * i) / n, { cast: false });
-    };
-    fence(13.5, 22, 13.5, 92);
-    fence(14, 20.5, 62, 20.5);
-    kit.box(scene, 30, 9, 16, 0x8fb7a3, 33, 0, 36);
-    kit.box(scene, 30.4, 0.3, 16.4, 0x5c7f70, 33, 9, 36);
-    kit.box(scene, 30, 4.2, 0.1, 0x3d5a6b, 33, 1.2, 27.9, { cast: false });
-    kit.box(scene, 44, 11, 30, 0xaeb3b8, 40, 0, 74);
-    for (const z of [58, 66, 74]) sc.treeLine(scene, [16, z], [16, z + 6], 2, seed + z, { scale: 0.8 });
-    sc.treeLine(scene, [14.8, 24], [14.8, 90], 8, seed + 3, { scale: 0.7 });
-    // north-west and north-east corners across R113: retail units and a car park
-    sc.townRow(scene, { from: [-80, NB_KERB - PW], to: [-9, NB_KERB - PW], side: 'left', seed: seed + 4, depth: 9 });
-    sc.townRow(scene, { from: [11, NB_KERB - PW], to: [80, NB_KERB - PW], side: 'left', seed: seed + 5, depth: 9 });
-    sc.treeLine(scene, [-90, -34], [90, -34], 12, seed + 6, { scale: 1.3 });
-    sc.treeLine(scene, [-70, 100], [-8, 100], 8, seed + 7);
-    sc.treeLine(scene, [8, 100], [70, 100], 8, seed + 8);
+    });
+    balconies([-66, -57.5, -49, -40.5].map((x) => [x, 18.3]), 8);
+    balconies([[-31.8, 24, 'x'], [-31.8, 32.5, 'x']], 8);
+    balconies([[-10.8, 47, 'x'], [-10.8, 57, 'x'], [-17, 41.3], [-25.5, 41.3]], 8);
+    balconies([[-11.8, 78, 'x'], [-11.8, 88, 'x'], [-11.8, 98, 'x']], 8);
+    balconies([-120, -110, -100, -90, -80].map((x) => [x, 18.3]), 7);
+    // factory yard: trailers backed onto the loading doors
+    together((g) => {
+      for (const z of [-95, -90.5, -86.5, -82.5, -75.5]) {
+        kit.box(g, 11.5, 2.7, 2.5, 0xc4ccd2, -49.6, 1.1, z);
+        kit.box(g, 2.6, 0.9, 2.2, 0x24272c, -52, 0.1, z, { cast: false });
+        kit.box(g, 0.4, 1.1, 1.8, 0x24272c, -45.4, 0, z, { cast: false });
+      }
+    });
+    // yard of the green-roofed unit: something long and blue, and a dark red stack beside it
+    together((g) => {
+      kit.box(g, 6.6, 1.5, 2.6, 0x2f4f9a, 29, 0, 66.4);
+      kit.box(g, 9, 1.1, 2.4, 0x6b3a30, 27.5, 0, 70.6);
+    });
+    sc.cabinet(scene, 11.6, 27, -Math.PI / 2); // utility cabinet on the verge
+    // tall sign where the retail park meets Belgard Road (plain board)
+    together((g) => {
+      kit.box(g, 0.3, 7, 0.3, 0x555b63, 56.6, 0, -22); kit.box(g, 0.3, 7, 0.3, 0x555b63, 59.4, 0, -22);
+      kit.box(g, 3.6, 4, 0.4, 0xf2f1ee, 58, 3.2, -22); kit.box(g, 3.7, 0.9, 0.46, 0x2d4a6b, 58, 6.3, -22);
+    });
+    // white lines of the car parks, and the crossing in the yard
+    const bays = [];
+    const bar = (x0, z0, x1, z1) => bays.push({ p: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], c: 0xe6e4dc, y: 0.008 });
+    const column = (x, z0, z1, step = 2.6) => { for (let z = z0; z <= z1 + 0.01; z += step) bar(x - 2.3, z - 0.05, x + 2.3, z + 0.05); };
+    const row = (z, x0, x1, step = 2.6) => { for (let x = x0; x <= x1 + 0.01; x += step) bar(x - 0.05, z - 2.3, x + 0.05, z + 2.3); };
+    column(48.8, 23.7, 66, 2.52); column(62, 37.7, 57.9, 2.52);
+    column(52.8, -51, -36); column(67.2, -66, -38); column(62.4, -52, -38); column(78.4, -66, -38); column(90, -68, -50);
+    column(-46.4, -48, -30); column(-52, -48, -30); column(-36.6, -48, -30);
+    row(-51, 10.5, 37); row(-30.4, 62, 80); row(83.4, 15.2, 28.2);
+    for (let z = 55; z < 70; z += 1.2) bar(14.2, z, 16.8, z + 0.6);
+    kit.flat(scene, bays);
     sc.skyline(scene, { radius: 220, seed });
 
     // ================= people =================

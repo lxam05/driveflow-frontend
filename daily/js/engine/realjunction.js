@@ -3,6 +3,7 @@
 // Frame: the player starts heading north (-z); x is to their right. Road points come from OpenStreetMap,
 // rotated so the approach points up the screen.
 import { makeScenery } from './scenery.js';
+import { drawSurroundings } from './surroundings.js';
 import { HEADING, approach, boxCorners, distToPath, sideOfPath, centred, clamp, wrapAngle } from './math.js';
 
 const RED = 0xff3b2a, AMBER = 0xffb020, GREEN = 0x37e87a;
@@ -67,6 +68,17 @@ export function arc(cx, cz, r, from, to) {
   });
 }
 
+// is the point anywhere near this road? A cheap look before measuring to every piece of it
+const boxes = new WeakMap();
+function nearRoad(road, x, z, reach) {
+  let b = boxes.get(road);
+  if (!b) {
+    const xs = road.pts.map((p) => p[0]), zs = road.pts.map((p) => p[1]);
+    boxes.set(road, b = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)]);
+  }
+  return x >= b[0] - reach && x <= b[1] + reach && z >= b[2] - reach && z <= b[3] + reach;
+}
+
 export function onRoad(spec, x, z, margin = 0, except = null) {
   if ((spec.islands ?? []).some((p) => inPoly(x, z, p))) return false;
   const ring = spec.ring;
@@ -76,7 +88,7 @@ export function onRoad(spec, x, z, margin = 0, except = null) {
     if (d <= ring.R - margin && except !== ring) return true;
   }
   if ((spec.aprons ?? []).some((p) => p !== except && inPoly(x, z, p))) return true;
-  return spec.roads.some((road) => road !== except && road.pts.some((p, i) => i && segDist(x, z, road.pts[i - 1], p) <= road.w / 2 - margin));
+  return spec.roads.some((road) => road !== except && nearRoad(road, x, z, road.w / 2 - margin) && road.pts.some((p, i) => i && segDist(x, z, road.pts[i - 1], p) <= road.w / 2 - margin));
 }
 
 // ---- drawing ----
@@ -89,13 +101,35 @@ function pieces(spec, road, off, step = 1) {
   };
   for (let s = 0; s < m.length; s += step) {
     const a = at(s), b = at(Math.min(m.length, s + step));
+    if (distToPath(spec.route, ...a) > 135) continue; // lost in the haze
     if (onRoad(spec, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.25, road)) continue;
     out.push({ a, b, s });
   }
   return out;
 }
 
-function drawRoads(kit, scene, spec) {
+// Kerbs and painted lines are laid a metre at a time. Joined into one mesh they cost a phone one draw instead of hundreds.
+function joined(THREE, scene, make) {
+  const group = new THREE.Group(), data = { position: [], normal: [], color: [] };
+  make(group);
+  group.updateMatrixWorld(true);
+  let material = null;
+  group.traverse((m) => {
+    if (!m.isMesh) return;
+    material = m.material;
+    const geo = m.geometry.applyMatrix4(m.matrixWorld);
+    for (const name in data) for (const v of geo.attributes[name].array) data[name].push(v);
+    geo.dispose();
+  });
+  if (!material) return;
+  const geo = new THREE.BufferGeometry();
+  for (const name in data) geo.setAttribute(name, new THREE.Float32BufferAttribute(data[name], 3));
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+}
+
+function drawRoads(THREE, kit, scene, spec) {
   const C = kit.C;
   const ribbon = (pts, w, color, lift) => {
     for (let i = 1; i < pts.length; i++) {
@@ -105,65 +139,60 @@ function drawRoads(kit, scene, spec) {
     }
     for (const [x, z] of pts.slice(1, -1)) kit.poly(scene, arc(x, z, w / 2, 0, Math.PI * 2), color, lift);
   };
-  for (const r of spec.roads) if (r.path !== false) ribbon(r.pts, r.w + 5.4, C.path, 0.004);
+  // two roads that end at the same spot meet at an angle: a disc there fills the wedge between them
+  const joints = (roads, extra, colorOf, lift) => {
+    const ends = roads.flatMap((r) => [r.pts[0], r.pts[r.pts.length - 1]].map((at) => ({ r, at })));
+    ends.forEach(({ r, at }, i) => {
+      const other = ends.find((e, j) => j > i && e.r !== r && Math.hypot(e.at[0] - at[0], e.at[1] - at[1]) < 0.3);
+      if (other) kit.poly(scene, arc(...at, (Math.min(r.w, other.r.w) + extra) / 2, 0, Math.PI * 2), colorOf(r), lift);
+    });
+  };
+  const paths = spec.roads.filter((r) => r.path !== false);
+  for (const r of paths) ribbon(r.pts, r.w + 5.4, C.path, 0.004);
+  joints(paths, 5.4, () => C.path, 0.004);
   const ring = spec.ring;
   if (ring) {
     kit.poly(scene, arc(ring.x, ring.z, ring.R + 2.7, 0, Math.PI * 2), C.path, 0.005);
     kit.poly(scene, arc(ring.x, ring.z, ring.R, 0, Math.PI * 2), C.road, 0.012);
   }
   for (const r of spec.roads) ribbon(r.pts, r.w, r.color ?? C.road, 0.012);
+  joints(spec.roads, 0, (r) => r.color ?? C.road, 0.012);
   for (const p of spec.aprons ?? []) kit.poly(scene, p, C.road, 0.013);
   if (ring) {
     kit.poly(scene, arc(ring.x, ring.z, ring.r, 0, Math.PI * 2), C.grass, 0.03);
     kit.kerb(scene, arc(ring.x, ring.z, ring.r, 0, Math.PI * 2));
-    for (let i = 0; i < 90; i++) {
-      const a = (i / 90) * Math.PI * 2, x = ring.x + Math.sin(a) * ring.R, z = ring.z - Math.cos(a) * ring.R;
-      if (onRoad(spec, x, z, 0.25, ring)) continue;
-      const x1 = ring.x + Math.sin(a + 0.07) * ring.R, z1 = ring.z - Math.cos(a + 0.07) * ring.R;
-      kit.kerb(scene, [[x, z], [x1, z1]]);
-    }
-  }
-  for (const r of spec.roads) {
-    for (const side of [-1, 1]) {
-      if (r.path !== false) for (const p of pieces(spec, r, side * (r.w / 2 + 0.09))) kit.kerb(scene, [p.a, p.b]);
-      if (r.cycle) {
-        const inner = r.w / 2 - r.cycle;
-        for (const p of pieces(spec, r, side * (r.w / 2 - r.cycle / 2))) kit.line(scene, p.a, p.b, { color: CYCLE_RED, width: r.cycle, lift: 0.016 });
-        for (const p of pieces(spec, r, side * inner)) kit.line(scene, p.a, p.b, { width: 0.1, lift: 0.024 });
+    joined(THREE, scene, (group) => {
+      for (let i = 0; i < 90; i++) {
+        const a = (i / 90) * Math.PI * 2, x = ring.x + Math.sin(a) * ring.R, z = ring.z - Math.cos(a) * ring.R;
+        if (onRoad(spec, x, z, 0.25, ring)) continue;
+        const x1 = ring.x + Math.sin(a + 0.07) * ring.R, z1 = ring.z - Math.cos(a + 0.07) * ring.R;
+        kit.kerb(group, [[x, z], [x1, z1]]);
       }
-      if (r.yellow) for (const p of pieces(spec, r, side * (r.w / 2 - 0.35))) kit.line(scene, p.a, p.b, { color: C.yellow, double: true, width: 0.08 });
-    }
-    if (r.centre) {
-      for (const p of pieces(spec, r, r.centreAt ?? 0)) {
-        if (r.centre === 'dash' && p.s % 6 >= 2.4) continue;
-        kit.line(scene, p.a, p.b, { lift: 0.024 });
+    });
+  }
+  joined(THREE, scene, (group) => {
+    for (const r of spec.roads) {
+      for (const side of [-1, 1]) {
+        if (r.path !== false) for (const p of pieces(spec, r, side * (r.w / 2 + 0.09))) kit.kerb(group, [p.a, p.b]);
+        if (r.cycle) {
+          const inner = r.w / 2 - r.cycle;
+          for (const p of pieces(spec, r, side * (r.w / 2 - r.cycle / 2))) kit.line(group, p.a, p.b, { color: CYCLE_RED, width: r.cycle, lift: 0.016 });
+          for (const p of pieces(spec, r, side * inner)) kit.line(group, p.a, p.b, { width: 0.1, lift: 0.024 });
+        }
+        if (r.yellow) for (const p of pieces(spec, r, side * (r.w / 2 - 0.35))) kit.line(group, p.a, p.b, { color: C.yellow, double: true, width: 0.08 });
+      }
+      if (r.centre) {
+        for (const p of pieces(spec, r, r.centreAt ?? 0)) {
+          if (r.centre === 'dash' && p.s % 6 >= 2.4) continue;
+          kit.line(group, p.a, p.b, { lift: 0.024 });
+        }
       }
     }
-  }
+  });
   for (const p of spec.islands ?? []) {
     kit.poly(scene, p, 0xbdb9b0, 0.032);
     kit.kerb(scene, [...p, p[0]]);
   }
-}
-
-// what OpenStreetMap has around the junction: building footprints, car parks and greens, single trees
-const WALLS = { house: [0xeee8da, 0xe6dccb, 0xd9cfc0, 0xc9b9a3, 0xa9634b], shop: [0xd9d6cf, 0xc9ccd1, 0xb9b4a8], shed: [0xaeb3b8, 0x9fb2c4, 0xc9ccd1] };
-const ROOFS = { house: [0x4a515c, 0x5b4a44, 0x3f454e], shop: [0x6b6f77, 0x5c6066], shed: [0x7d8590, 0x6b6f77] };
-function drawSurroundings(THREE, kit, scene, sc, spec, seed) {
-  for (const a of spec.areas ?? []) kit.poly(scene, a.pts, a.kind === 'paved' ? 0x8a8782 : a.kind === 'path' ? kit.C.path : kit.C.grassDark, a.kind === 'paved' ? 0.008 : 0.006);
-  const box = new THREE.Group();
-  for (const [i, b] of (spec.buildings ?? []).entries()) {
-    const kind = WALLS[b.kind] ? b.kind : 'house', n = (seed + i * 7) % 97;
-    const shape = new THREE.Shape(b.pts.map(([x, z]) => new THREE.Vector2(x, -z)));
-    const walls = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: b.h, bevelEnabled: false }).rotateX(-Math.PI / 2), kit.mat(WALLS[kind][n % WALLS[kind].length]));
-    const roof = new THREE.Mesh(new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2), kit.mat(ROOFS[kind][n % ROOFS[kind].length]));
-    roof.position.y = b.h + 0.02;
-    box.add(walls, roof);
-  }
-  kit.bake(box);
-  for (const m of box.children) m.castShadow = m.receiveShadow = true;
-  scene.add(box);
-  for (const [i, [x, z]] of (spec.trees ?? []).entries()) sc.tree(scene, x, z, 0, { kind: i % 3 ? 'round' : 'tall', s: 0.9 + ((seed + i) % 5) * 0.1, seed: seed + i });
 }
 
 function makeSignals(THREE, kit, scene, spec) {
@@ -218,9 +247,9 @@ export function realJunction(spec) {
       const obstacles = [];
 
       // ---------- the place ----------
-      kit.ground(scene);
-      drawRoads(kit, scene, spec);
-      drawSurroundings(THREE, kit, scene, sc, spec, seed);
+      kit.ground(scene, spec.ground);
+      drawRoads(THREE, kit, scene, spec);
+      drawSurroundings({ THREE, kit, scene, spec, seed, isRoad: (x, z, wider = 0) => onRoad(spec, x, z, -wider) });
       spec.decorate?.({ THREE, kit, scene, sc, seed });
       sc.skyline(scene, { radius: 220, seed });
       const showLights = makeSignals(THREE, kit, scene, spec);

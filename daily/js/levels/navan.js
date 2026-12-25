@@ -1,9 +1,10 @@
 // Real junction: Metges Road turning right onto the Dublin Road (R147), Navan. Signalised.
 // The Navan test routes all pass through it. Layout from OpenStreetMap and Google Street View (Aug 2024):
 // two approach lanes on Metges Road, mast-arm traffic lights, the Dublin Road splitting into two carriageways,
-// Mill Lane straight across with oncoming traffic, hedges and trees on the corners.
+// Mill Lane straight across with oncoming traffic, hedges and trees on the corners. What stands around it is in scenery/navan.js.
 // Lane arrows and signal timings are inferred. The left-turn slip lane is left out.
 import { realJunction } from '../engine/realjunction.js';
+import scenery from './scenery/navan.js';
 import { HEADING } from '../engine/math.js';
 
 export default realJunction({
@@ -66,7 +67,8 @@ export default realJunction({
     line: 'Stop behind the white line, wheels straight',
     turn: 'Finish in the left lane of the Dublin Road',
   },
-  decorate({ kit, scene, sc, seed }) {
+  ...scenery,
+  decorate({ kit, scene, sc }) {
     const C = kit.C;
     kit.line(scene, [-6, 14.8], [0.5, 14.8], { width: 0.4 });
     kit.line(scene, [-2.75, 15], [-2.75, 30], { dash: [2, 2.5] });
@@ -77,19 +79,9 @@ export default realJunction({
     // mast arm over the approach
     kit.box(scene, 0.18, 5.6, 0.18, 0x8d9199, -7, 0, 14.4);
     kit.box(scene, 7, 0.14, 0.14, 0x8d9199, -3.5, 5.5, 14.4, { cast: false });
-    // hedged garden and a house on the far left, grass and trees on the other corners
-    kit.verge(scene, { x0: 7, z0: -40, x1: 46, z1: -8 }, { lift: 0.008 });
-    kit.verge(scene, { x0: -46, z0: 16, x1: -10, z1: 60 }, { lift: 0.008 });
-    sc.hedge(scene, [-34, -13], [-12, -9], { height: 1.3, seed });
-    sc.houseRow(scene, { from: [-58, -22], to: [-24, -14], side: 'left', seed: seed + 1 });
-    sc.treeLine(scene, [10, -10], [60, -8], 6, seed + 2, { scale: 1.3 });
-    sc.treeLine(scene, [9, 16], [9, 34], 5, seed + 3);
-    sc.treeLine(scene, [20, 22], [70, 22], 6, seed + 4, { scale: 1.2 });
-    sc.treeLine(scene, [-11, 18], [-11, 60], 6, seed + 5, { scale: 1.2 });
-    sc.treeLine(scene, [-90, -50], [-50, -50], 9, seed + 6);
-    sc.hedge(scene, [6, 16], [6, 34], { height: 1.2, seed: seed + 7 });
+    // blue sign on the far right corner
     kit.box(scene, 0.12, 2.2, 0.12, C.hub, 9, 0, -7);
     kit.box(scene, 2.2, 1.6, 0.08, 0x2557a7, 9, 2, -7);
-    for (const [x, z] of [[-18, 14], [24, -6], [6, 40]]) sc.lampPost(scene, x, z, 0);
+    for (const [x, z] of [[-18, 14], [24, -6], [11.5, 40]]) sc.lampPost(scene, x, z, 0);
   },
 });

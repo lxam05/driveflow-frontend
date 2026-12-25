@@ -3,6 +3,7 @@
 // by scratch tooling, then tuned by hand. Lane positions, signal timings and traffic are inferred, not measured.
 // Turned so the approach runs straight up the screen. Do not hand-edit the big arrays: regenerate instead.
 import { realJunction } from '../engine/realjunction.js';
+import scenery from './scenery/mallow.js';
 import { HEADING } from '../engine/math.js';
 
 export default realJunction({
@@ -66,18 +67,87 @@ export default realJunction({
   ],
   text: {approach: 'Hold {D} down Kennel Hill to the give way line.', check: 'Press {CHECK}: look right, left, then right again.', wait: 'Give way: wait for traffic from the right.', go: 'All clear. Turn left.'},
   tips: {signal: 'Good: signal early on the way down the hill', line: 'Keep your speed down coming down the hill to the line', hazard: 'Judge the speed of traffic, not just how far away it is', turn: 'Keep left as you turn: do not swing out'},
-  areas: [{pts: [[-67.4, -22.9], [-67.8, -19.7], [-69.1, -16.9], [-71.4, -14.6], [-74.1, -13.3], [-77.1, -12.9], [-80.1, -13.5], [-82.8, -15.0], [-84.8, -17.2], [-86.1, -20.0], [-86.4, -23.0], [-85.7, -26.0], [-84.1, -28.6], [-81.7, -30.6], [-78.7, -31.7], [-75.5, -31.7], [-72.4, -30.7], [-69.9, -28.7], [-68.2, -26.0]], kind: 'grass'}, {pts: [[-105.6, 64.7], [-94.9, 47.2], [-93.0, 44.6], [-71.6, 22.8], [-61.9, 25.7], [-55.7, 30.2], [-64.4, 40.9], [-66.0, 42.4], [-71.8, 47.9], [-74.7, 48.1], [-82.5, 58.1], [-93.2, 72.4]], kind: 'paved'}, {pts: [[37.8, -144.8], [33.3, -131.4], [29.3, -122.2], [4.6, -92.0], [-5.9, -98.4], [-16.2, -80.9], [-3.3, -72.3], [-26.6, -33.3], [-16.7, -27.6], [9.9, -67.8], [36.9, -105.4], [49.2, -119.4], [53.5, -125.4], [58.1, -131.8], [45.3, -142.3], [40.8, -145.2]], kind: 'paved'}],
-  buildings: [{pts: [[-96.3, -143.4], [-64.6, -196.7], [-32.2, -177.3], [-63.9, -124.1]], h: 7.5, kind: 'shop'}, {pts: [[-4.7, -71.9], [-16.4, -53.8], [-23.1, -42.9], [-30.5, -29.6], [-40.1, -33.5], [-35.4, -46.7], [-14.6, -78.8]], h: 7.5, kind: 'shop'}, {pts: [[62.9, -26.4], [46.7, -8.4], [34.4, -19.5], [40.5, -26.3], [46.9, -20.5], [57.0, -31.7]], h: 6.2, kind: 'house'}, {pts: [[102.3, 2.1], [98.2, 12.4], [83.4, 6.6], [87.5, -3.8]], h: 6.2, kind: 'house'}, {pts: [[73.9, -11.0], [67.3, -3.2], [64.3, -5.8], [63.0, -4.2], [59.7, -7.0], [61.1, -8.6], [58.0, -11.2], [61.6, -15.4], [58.7, -17.9], [64.0, -24.1], [68.7, -20.1], [66.4, -17.4]], h: 6.2, kind: 'house'}, {pts: [[174.0, 25.6], [170.0, 36.0], [155.2, 30.1], [159.2, 19.8]], h: 6.2, kind: 'house'}, {pts: [[136.6, 13.8], [132.6, 24.2], [117.8, 18.3], [121.8, 8.0]], h: 6.2, kind: 'house'}, {pts: [[-6.6, 59.4], [-4.4, 75.9], [-6.7, 76.1], [-5.8, 83.1], [-15.9, 84.4], [-16.8, 77.9], [-18.7, 78.1], [-20.2, 66.6], [-17.6, 66.3], [-18.4, 60.8]], h: 6.2, kind: 'house'}, {pts: [[61.9, 189.3], [54.1, 194.2], [47.3, 183.5], [55.1, 178.6]], h: 6.2, kind: 'house'}, {pts: [[83.2, 128.4], [106.5, 137.1], [101.4, 150.7], [78.2, 142.1]], h: 7.5, kind: 'shop'}, {pts: [[42.3, 91.0], [23.8, 84.1], [24.3, 80.4], [23.4, 79.6], [24.1, 77.6], [25.6, 77.2], [27.8, 78.0], [28.1, 77.1], [43.2, 82.7], [42.2, 85.7], [44.1, 86.4]], h: 6.2, kind: 'house'}, {pts: [[2.8, 163.3], [-13.3, 175.3], [-18.7, 168.1], [-2.6, 156.1]], h: 6.2, kind: 'house'}, {pts: [[-113.2, -25.3], [-117.2, -19.8], [-127.7, -27.5], [-123.7, -32.9]], h: 6.2, kind: 'house'}, {pts: [[-171.0, -71.5], [-166.0, -68.0], [-171.6, -60.2], [-176.5, -63.7]], h: 3.4, kind: 'house'}, {pts: [[-166.0, -68.0], [-161.1, -64.5], [-166.7, -56.7], [-171.6, -60.2]], h: 3.4, kind: 'house'}, {pts: [[-161.1, -64.5], [-156.2, -61.0], [-161.8, -53.2], [-166.7, -56.7]], h: 3.4, kind: 'house'}, {pts: [[-156.2, -61.0], [-151.3, -57.4], [-156.9, -49.7], [-161.8, -53.2]], h: 3.4, kind: 'house'}, {pts: [[-151.3, -57.4], [-146.4, -53.9], [-152.0, -46.1], [-156.9, -49.7]], h: 3.4, kind: 'house'}, {pts: [[-146.4, -53.9], [-141.5, -50.4], [-147.0, -42.6], [-152.0, -46.1]], h: 3.4, kind: 'house'}, {pts: [[-140.2, -48.3], [-134.4, -44.1], [-139.1, -37.6], [-144.9, -41.8]], h: 3.4, kind: 'house'}, {pts: [[-134.4, -44.1], [-128.6, -39.8], [-133.4, -33.3], [-139.1, -37.6]], h: 3.4, kind: 'house'}, {pts: [[-107.9, -75.3], [-104.8, -80.2], [-106.8, -81.5], [-104.9, -84.5], [-117.9, -92.7], [-118.7, -91.6], [-121.3, -93.2], [-125.4, -86.7], [-122.2, -84.8], [-124.2, -81.6], [-112.2, -74.1], [-110.5, -76.9]], h: 6.2, kind: 'house'}, {pts: [[44.7, -28.8], [50.1, -34.5], [46.0, -38.3], [40.7, -32.6]], h: 2.7, kind: 'shed'}],
-  trees: [[-71.5, 20.0], [-156.0, 59.8], [-152.7, 57.6], [-147.2, 51.8], [-138.9, 44.5], [-135.6, 40.8], [-131.1, 35.9], [-161.6, -25.9], [-151.1, -22.1], [-105.9, -30.4], [-103.3, -27.0], [-108.2, -21.5], [-147.2, -17.6], [-150.9, -12.0], [-156.1, -15.6], [-160.4, -9.9], [-157.2, -6.3], [-161.8, -1.7], [-166.3, -0.6], [-164.3, 4.0], [-167.1, 9.5], [-164.0, 17.6], [-160.9, 13.0], [-156.9, 9.7], [-154.3, 7.3], [-156.5, 17.0], [-160.8, 21.6], [-167.0, 29.6], [-66.7, -76.8], [-60.6, -82.5], [-62.8, -95.9], [-69.2, -108.2], [-84.1, -110.2], [-87.2, -77.9], [-83.5, -70.7], [-76.7, -73.3], [-76.6, -65.9], [-84.4, -59.6], [-73.7, -55.8], [-68.6, -59.4], [-63.4, -66.8], [-93.1, -122.7], [-81.9, -124.6], [-75.4, -120.8], [-71.0, -117.6], [-46.8, -108.6], [-149.0, 76.9], [-152.7, 72.9], [-145.6, 70.9], [-147.6, 67.6], [-140.7, 68.1], [-142.8, 63.9], [-131.8, 59.2], [-128.9, 55.2], [-135.1, 55.1], [-95.7, 4.7], [-92.6, 10.3], [-98.8, 13.7], [-105.3, 10.3], [-111.3, 18.7], [-108.9, 23.7], [-100.4, 22.7], [-96.2, 30.7], [-91.2, 18.6], [-86.0, 5.2], [-78.1, 2.2], [-80.2, 14.8], [-80.4, 22.1], [-88.0, 35.9], [-155.4, -35.8], [-141.8, -32.9], [-144.3, -29.3], [-147.2, -25.4], [-137.5, -27.9], [-114.6, -40.9], [-95.1, -56.9], [-89.1, -53.9], [-97.0, -80.5], [-79.3, -81.2], [-86.3, -94.7], [-79.5, -88.8], [-71.6, -86.9], [-72.1, -92.1], [-79.0, -97.0], [-108.1, -104.0], [-93.7, -104.7], [-95.6, -97.1], [9.4, -165.7], [5.8, -157.4], [1.9, -151.7], [-4.4, -142.3], [-14.2, -144.7], [-12.9, -154.2], [-6.5, -163.9], [-1.9, -170.0], [-44.7, -36.6], [-45.2, -45.0], [-40.9, -50.1], [-34.4, -58.3], [-30.9, -63.1], [-25.7, -70.8], [11.9, -13.3], [17.5, -18.0], [23.3, -24.0], [28.4, -29.0], [32.7, -35.3], [38.8, -42.9], [44.7, -46.6], [44.3, -53.1], [49.3, -55.3], [54.0, -58.3], [27.2, 61.2], [13.1, 74.6], [13.8, 80.8], [13.2, 87.4], [14.2, 95.1], [13.1, 101.1], [20.0, 109.7], [14.1, 115.3], [20.3, 121.7]],
-  decorate({ kit, scene, sc }) {
+  ...scenery,
+  decorate({ THREE, kit, scene, sc }) {
     kit.line(scene, [-4.8, 3.4], [-1.2, 3.4], { width: 0.18, dash: [0.6, 0.35] });
     kit.line(scene, [-4.8, 3.0], [-1.2, 3.0], { width: 0.18, dash: [0.6, 0.35] });
     kit.sign(scene, -6.2, 4.4, 0, 'yield');
     kit.paint(scene, 'arrowLeft', -3.1, 13.0, Math.PI);
-    sc.lampPost(scene, -9.9, -12.3, 0);
+    sc.lampPost(scene, -18.4, -16.6, 0);
     sc.lampPost(scene, -45.1, -10.1, 0);
     sc.lampPost(scene, 12.7, 9.5, 0);
     sc.lampPost(scene, 48.5, 7.3, 0);
     sc.lampPost(scene, 78.0, 28.4, 0);
+
+    // strip where cars park along the south side of Navigation Road
+    kit.poly(scene, [[24, 11.0], [35.1, 14.1], [53.1, 19.4], [105, 34.7], [104.3, 37.2], [52.4, 21.9], [34.4, 16.6], [23.3, 13.5]], 0x77736d, 0.008);
+    for (const [x, color] of [[27, 0x24272c], [34.5, 0xaeb4bb], [41, 0xb04a3f], [48, 0x24272c], [60, 0x5c6570], [67, 0xe9e8e3], [81, 0xaeb4bb]]) {
+      kit.parkedCar(scene, x, x < 35 ? 12.4 + (x - 24) * 0.276 : 15.5 + (x - 35.1) * 0.295, 1.28, { color, seed: x });
+    }
+
+    // The railway. Measured from the middle of the bridge: `along` runs north-east up the line, `out` is to its right.
+    const RAIL = 5.4; // height of the track bed over the road
+    const at = (along, out, y) => [-12.1 + 0.664 * along + 0.748 * out, y, -6.8 - 0.748 * along + 0.664 * out];
+    const height = (along) => (along > -14 ? RAIL : Math.max(0.12, RAIL * (1 + (along + 14) / 50))); // down to the station
+    const skew = (out) => out * 0.22; // the bridge ends run with the road, not square to the tracks
+    const position = [], color = [], tint = new THREE.Color();
+    const face = (a, b, c, d, hex) => {
+      tint.setHex(hex);
+      for (const p of [a, b, c, a, c, d]) { position.push(...p); color.push(tint.r, tint.g, tint.b); }
+    };
+    // a strip along the line from s0 to s1, from (o0, y0) to (o1, y1), heights measured down from the track bed
+    const strip = (s0, s1, o0, y0, o1, y1, hex) => {
+      const y = (s, drop) => (drop === null ? 0 : height(s) + drop);
+      face(at(s0, o0, y(s0, y0)), at(s0, o1, y(s0, y1)), at(s1, o1, y(s1, y1)), at(s1, o0, y(s1, y0)), hex);
+    };
+    const finish = (material) => {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(color, 3));
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, material);
+      mesh.castShadow = mesh.receiveShadow = true;
+      scene.add(mesh);
+      position.length = color.length = 0;
+    };
+    const tracks = (s0, s1) => {
+      for (const mid of [-2.5, 1.3]) {
+        if (s0 > -70 && s1 < 60) for (let s = s0 + 0.5; s < s1; s += 1.1) strip(s, s + 0.35, mid - 1.3, 0.05, mid + 1.3, 0.05, 0x6f665c);
+        for (const side of [-0.8, 0.8]) strip(s0, s1, mid + side - 0.08, 0.14, mid + side + 0.08, 0.14, 0x4d4440);
+      }
+    };
+    // north-east of the road: a grass bank on both sides
+    for (const [s0, s1] of [[7.6, 55], [55, 150]]) {
+      const a = s0 === 7.6 ? 1 : 0, end = (out, y) => at(s0 + a * skew(out), out, y);
+      face(end(-5.5, RAIL), end(4.2, RAIL), at(s1, 4.2, RAIL), at(s1, -5.5, RAIL), 0x8f877c);
+      face(a ? end(-8.5, 0) : end(-11, 0), end(-5.5, RAIL), at(s1, -5.5, RAIL), at(s1, -11, 0), 0x6f9a4d);
+      face(end(4.2, RAIL), end(9.2, 0), at(s1, 9.2, 0), at(s1, 4.2, RAIL), 0x678f49);
+      tracks(s0 + 1, s1);
+    }
+    // south-west: a bank on the roundabout side and a stone wall on the Kennel Hill side, both lower as the ground climbs to the station
+    for (const [s0, s1] of [[-14, -7.6], [-64, -14], [-150, -64]]) {
+      const a = s1 === -7.6 ? 1 : 0, end = (out, y) => at(s1 + a * skew(out), out, y), foot = s0 < -64 ? 0 : height(s0);
+      face(at(s0, -5.5, height(s0)), at(s0, 4.2, height(s0)), end(4.2, height(s1)), end(-5.5, height(s1)), 0x8f877c);
+      if (foot) face(at(s0, -5.5 - foot, 0), at(s0, -5.5, foot), end(-5.5, height(s1)), end(a ? -8.5 : -5.5 - height(s1), 0), 0x6f9a4d);
+      if (foot) {
+        face(at(s0, 4.4, 0), at(s0, 4.4, foot + 0.5), end(4.4, height(s1) + 0.5), end(4.4, 0), 0x9a968c);
+        face(at(s0, 4.1, foot + 0.5), at(s0, 4.6, foot + 0.5), end(4.6, height(s1) + 0.5), end(4.1, height(s1) + 0.5), 0xb8b3a6);
+      }
+      tracks(s0, s1 - 1);
+    }
+    // stone ends of the bridge, facing the road, with short walls holding back the bank
+    for (const s of [7.6, -7.6]) {
+      const p = (out, y) => at(s + skew(out), out, y);
+      face(p(-5.5, 0), p(4.2, 0), p(4.2, RAIL), p(-5.5, RAIL), 0x9a968c);
+      face(p(-8.5, 0), p(-5.5, 0), p(-5.5, RAIL + 0.3), p(-8.5, 0.4), 0x8f8b81);
+      if (s > 0) face(p(4.2, 0), p(9.2, 0), p(9.2, 0.4), p(4.2, RAIL + 0.3), 0x8f8b81);
+    }
+    finish(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+    // the span itself is see-through, so the road, the traffic and the finish box under it can always be read
+    const span = (o0, y0, o1, y1, hex) => face(at(-7.6 + skew(o0), o0, y0), at(-7.6 + skew(o1), o1, y1), at(7.6 + skew(o1), o1, y1), at(7.6 + skew(o0), o0, y0), hex);
+    span(-5.5, RAIL, 4.2, RAIL, 0x8f877c);
+    for (const out of [-5.5, 4.2]) span(out, RAIL - 0.7, out, RAIL + 1, 0x5f6f66);
+    tracks(-7.6, 8.6);
+    finish(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: true, opacity: 0.4, depthWrite: false }));
   },
 });

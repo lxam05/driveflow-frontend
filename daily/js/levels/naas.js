@@ -1,8 +1,10 @@
 // Real junction: the roundabout on John Devoy Road at Devoy Quarter, Naas. Straight on, the 2nd exit.
 // The Naas test routes all pass through it. Layout from OpenStreetMap and Google Street View (2019 and 2024):
 // a small one-lane roundabout with a grass centre, a splitter island on the approach, John Devoy Road leaving
-// to the left (1st exit) and ahead (2nd exit), a residential road to the right, and green glass offices beyond.
+// to the left (1st exit) and ahead (2nd exit), a residential road to the right, and beyond it the green glass county
+// offices, Áras Chill Dara. The Osprey Hotel is on the right of the approach and a wood is on the left.
 import { realJunction, arc } from '../engine/realjunction.js';
+import scenery from './scenery/naas.js';
 
 const C0 = { x: 2.6, z: -10.6 };                    // centre of the roundabout
 const deg = (d) => (d * Math.PI) / 180;             // 0 = north of the centre, clockwise
@@ -63,23 +65,50 @@ export default realJunction({
     hazard: 'Traffic already on the roundabout has priority',
     turn: 'Stay in your lane round the island. Watch your mirrors',
   },
-  decorate({ kit, scene, sc, seed }) {
+  ...scenery,
+  decorate({ kit, scene, sc }) {
     for (let a = 0; a < 6; a++) kit.line(scene, [-2 + a * 0.6, 3.8 - a * 0.03], [-1.6 + a * 0.6, 3.78 - a * 0.03], { width: 0.22 });
     kit.paint(scene, 'arrow', 0, 20, Math.PI);
     sc.bollard(scene, 2.4, 6, 0);
-    // the green glass county offices across the roundabout
-    for (const [x, z, w, d] of [[-30, -40, 24, 16], [-44, -18, 14, 18], [-8, -58, 18, 12]]) {
-      kit.box(scene, w, 11, d, 0x8fb7a3, x, 0, z);
-      kit.box(scene, w + 0.4, 0.4, d + 0.4, 0x5c7f70, x, 11, z);
-      for (const y of [2.4, 5.4, 8.4]) kit.box(scene, w + 0.1, 0.14, d + 0.1, 0x3d5a6b, x, y, z, { cast: false });
+    // the county offices' leaning glass walls: each runs from the ground up to the roof edge
+    const { THREE } = kit;
+    const face = (parent, color, ...points) => {
+      const geo = new THREE.BufferGeometry().setFromPoints([0, 1, 2, 0, 2, 3].map((i) => new THREE.Vector3(...points[i])));
+      geo.computeVertexNormals();
+      parent.add(new THREE.Mesh(geo, kit.mat(color)));
+    };
+    const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    const TOP = 12.2;
+    for (const [g0, g1, r0, r1] of [
+      [[-30.5, 0, -31], [-24, 0, -56.8], [-20.5, TOP, -28.5], [-9, TOP, -61]],
+      [[-6, 0, -92], [14, 0, -129], [3, TOP, -89], [23, TOP, -127]],
+    ]) {
+      const wall = new THREE.Group(), at = (along, up) => mix(mix(g0, g1, along), mix(r0, r1, along), up);
+      for (let i = 0; i < 10; i++) for (let j = 0; j < 4; j++) {
+        const [a0, a1, u0, u1] = [i / 10 + 0.006, (i + 1) / 10 - 0.006, j / 4 + 0.012, (j + 1) / 4 - 0.012];
+        face(wall, (i + j) % 2 ? 0x6fa08c : 0x7fae9b, at(a0, u0), at(a0, u1), at(a1, u1), at(a1, u0));
+      }
+      const back = (p) => [p[0] + 0.15, p[1], p[2]];
+      face(wall, 0xd5dfd8, back(g0), back(r0), back(r1), back(g1)); // glazing bars show in the gaps
+      const foot = [r0[0], 0, r0[2]];
+      const behind = (p) => [p[0], p[1], p[2] - 0.2];
+      face(wall, 0xd5dfd8, behind(g0), behind(foot), behind(r0), behind(r0));
+      for (let j = 0; j < 4; j++) {                                 // the end that faces the roundabout, a band to each floor
+        const y0 = j / 4 + 0.012, y1 = (j + 1) / 4 - 0.012;
+        face(wall, j % 2 ? 0x8fbfa9 : 0x9ccab5, mix(g0, r0, y0), mix(foot, r0, y0), mix(foot, r0, y1), mix(g0, r0, y1));
+      }
+      scene.add(kit.bake(wall));
     }
-    kit.verge(scene, { x0: 8, z0: 30, x1: 40, z1: 70 }, { lift: 0.008 });
-    sc.treeLine(scene, [-9, 14], [-9, 60], 7, seed, { scale: 0.85 });
-    sc.treeLine(scene, [11, 30], [11, 60], 7, seed + 1, { scale: 0.85 });
-    sc.houseRow(scene, { from: [-24, 30], to: [-24, 70], side: 'right', seed: seed + 2 });
-    sc.treeLine(scene, [24, -30], [60, -20], 8, seed + 3);
-    sc.treeLine(scene, [-80, -80], [10, -100], 10, seed + 4, { scale: 1.2 });
-    for (const [x, z] of [[-13, -28], [20, -12], [-16, 8], [8, 14]]) sc.lampPost(scene, x, z, 0);
+    // the hotel's round tower with its pointed metal roof
+    const tower = new THREE.Group();
+    kit.box(tower, 6.4, 10, 6.4, 0xe4dccb, 38.5, 0, 79.5);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(5, 3.5, 12), kit.mat(0xb9c0c6));
+    cone.position.set(38.5, 11.75, 79.5);
+    tower.add(cone);
+    scene.add(kit.bake(tower));
+    // low gate into the field
+    sc.railings(scene, [20.2, -14.2], [20.6, -8.4]);
+    for (const [x, z] of [[-13, -28], [20, -12], [-16, 8], [8, 14], [17, -74]]) sc.lampPost(scene, x, z, 0);
     kit.paint(scene, 'manhole', 3.8, 30, 0);
   },
 });

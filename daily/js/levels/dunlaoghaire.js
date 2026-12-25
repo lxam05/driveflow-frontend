@@ -1,8 +1,10 @@
 // Real junction: Bakers Point turning right onto Pottery Road, Dún Laoghaire. Stop sign.
 // The Dún Laoghaire test routes all pass through it. Layout from OpenStreetMap and Google Street View (Jul 2026):
 // a STOP sign and line, double yellow lines on both kerbs, the black Bakers Point sign and white hoarding on the
-// right, red cycle lanes on both sides of Pottery Road and a fenced field opposite.
+// right, red cycle lanes on both sides of Pottery Road and a fenced field opposite. The lawn, trees and supermarket
+// car park behind the hoarding come from an undated aerial photo, which does not show the hoarding.
 import { realJunction } from '../engine/realjunction.js';
+import scenery from './scenery/dunlaoghaire.js';
 
 export default realJunction({
   id: 'dunlaoghaire',
@@ -49,29 +51,62 @@ export default realJunction({
     hazard: 'Turning right needs both lanes clear, not just one',
     turn: 'Cross into the left lane of Pottery Road, clear of the cycle lane',
   },
-  decorate({ kit, scene, sc, seed }) {
-    const C = kit.C;
+  ...scenery,
+  decorate({ kit, scene, sc, THREE, seed }) {
     kit.line(scene, [-3.5, 5.6], [0, 5.6], { width: 0.35 });
     kit.sign(scene, -4.7, 6.8, 0, 'stop');
-    // the Bakers Point sign, the pharmacy board and the white hoarding on the right
-    kit.box(scene, 0.35, 3.6, 1.4, 0x17191d, 5.6, 0, 9);
-    kit.box(scene, 0.12, 2.6, 1.8, 0xf4f4f0, 5.8, 0.7, 14);
-    kit.box(scene, 0.14, 0.7, 0.24, 0x1d9a52, 5.72, 2.2, 14);
-    kit.box(scene, 0.14, 0.24, 0.7, 0x1d9a52, 5.72, 2.43, 14);
-    kit.box(scene, 0.2, 2.4, 42, 0xf2f1ee, 7.4, 0, 33);
-    kit.box(scene, 34, 2.4, 0.2, 0xf2f1ee, 24.4, 0, 12);
-    kit.box(scene, 20, 5, 14, 0xd9d6cf, 26, 0, 28);
-    // the grass corner and hedge on the left
-    kit.verge(scene, { x0: -40, z0: 9, x1: -7, z1: 40 }, { lift: 0.008 });
-    sc.hedge(scene, [-40, 11], [-9, 11], { height: 1.1, seed });
-    // the field across the road, behind a wall and railings
-    kit.verge(scene, { x0: -70, z0: -40, x1: 80, z1: -10 }, { lift: 0.008 });
-    kit.box(scene, 150, 0.7, 0.3, 0xbfbab0, 5, 0, -10.2);
-    for (let x = -68; x < 80; x += 1.6) kit.box(scene, 0.08, 1.2, 0.08, 0x8d9199, x, 0.7, -10.2, { cast: false });
-    sc.treeLine(scene, [-80, -42], [90, -42], 12, seed + 1, { scale: 1.2 });
-    sc.treeLine(scene, [-60, 46], [-14, 46], 9, seed + 2);
     for (const [x, z] of [[-30, -7.6], [20, -7], [48, -6]]) sc.lampPost(scene, x, z, 0);
     sc.lampPost(scene, -5.5, 24, Math.PI / 2); sc.lampPost(scene, 5.4, 6.8, -Math.PI / 2);
     kit.paint(scene, 'drain', 3.1, 17, 0);
+    const props = new THREE.Group();
+    scene.add(props);
+    // the white hoarding on the right, with the black Bakers Point sign in front and the pharmacy board on it
+    kit.box(props, 0.2, 2.4, 42, 0xf2f1ee, 7.4, 0, 33);
+    kit.box(props, 34, 2.4, 0.2, 0xf2f1ee, 24.4, 0, 12);
+    kit.box(props, 0.35, 3.6, 1.4, 0x17191d, 6.8, 0, 10.4);
+    kit.box(props, 0.12, 2.6, 1.8, 0xf4f4f0, 7.22, 0.7, 14);
+    kit.box(props, 0.14, 0.7, 0.24, 0x1d9a52, 7.14, 2.2, 14);
+    kit.box(props, 0.14, 0.24, 0.7, 0x1d9a52, 7.14, 2.43, 14);
+    // two lorries parked at an angle on the left, and a third across the yard
+    const lorry = (x, z, h, length) => {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.rotation.y = h;
+      kit.box(g, 2.5, 2.8, length, 0xb9c1c6, 0, 1.1, 0);
+      kit.box(g, 1.1, 0.6, length, 0x2b2e33, 0, 0.5, 0);
+      kit.box(g, 2.4, 2.6, 2.1, 0xeef0ee, 0, 0.6, length / 2 + 1.4);
+      kit.box(g, 2.2, 0.9, 0.06, 0x40566b, 0, 1.9, length / 2 + 2.46);
+      for (const d of [-length / 2 + 1, -length / 2 + 2.2, length / 2 + 1.4]) kit.box(g, 2.5, 0.95, 0.95, 0x1d2127, 0, 0, d);
+      props.add(g);
+    };
+    lorry(-38.8, 22.4, 0.52, 8);
+    lorry(-24, 24, 0.62, 7);
+    lorry(-64, 26, -Math.PI / 2, 8);
+    // the coloured containers in the fenced yard
+    [0x2f7f86, 0x8fa0a6, 0xb4bcc0, 0x3d4a78, 0xc06a4c].forEach((colour, i) => kit.box(props, 2.6, 2.6, 6.4, colour, -42.6 + i * 3.4, 0, 46));
+    kit.box(props, 6, 2.6, 2.5, 0x8d99a3, -15.4, 0, 47.6);
+    // clumps of long grass and weeds in the field, thickest near the wall
+    const clump = new THREE.ConeGeometry(0.5, 0.45, 6);
+    const greens = [0x5f8a3e, 0x86a552, 0x9a9d5c].map((color) => new THREE.MeshLambertMaterial({ color }));
+    const mixed = (n) => { const v = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
+    for (let i = 0; i < 260; i++) {
+      const patch = i % 40, size = 0.5 + mixed(i) * 0.9;
+      const x = -48 + mixed(patch + 300) * 134 + (mixed(i + 600) - 0.5) * 7;
+      const back = mixed(patch + 400) ** 1.7 * 36 + mixed(i + 900) * 4;
+      const m = new THREE.Mesh(clump, greens[patch % 3]);
+      m.scale.set(size, size * (0.8 + mixed(i + 50) * 0.5), size);
+      m.position.set(x, 0.2 * size, -12 + x * 0.035 - back);
+      m.rotation.set(0, i, (mixed(i + 70) - 0.5) * 0.5);
+      props.add(m);
+    }
+    // white lines between the parking bays
+    for (let z = 36; z < 71; z += 2.6) kit.box(props, 5, 0.02, 0.1, 0xe4ddd2, 16.4, 0, z, { cast: false });
+    for (let x = 20.5; x < 72; x += 2.6) kit.box(props, 0.1, 0.02, 4.4, 0xe4ddd2, x, 0, 28.4, { cast: false });
+    for (let x = -70; x < -10; x += 2.6) kit.box(props, 0.1, 0.02, 4.6, 0xd9d6cf, x, 0, 35, { cast: false });
+    // tarmac entrances across the footpath: lorry park, works yard, supermarket
+    for (const [x, z0, z1] of [[-5, 27.2, 31.8], [-5, 51, 56], [5, 73.4, 78.6]]) kit.poly(scene, [[x - 1.5, z0], [x + 1.3, z0], [x + 1.3, z1], [x - 1.5, z1]], 0x77746f, 0.014);
+    // car park lights on the lawn
+    sc.lampPost(scene, 27.8, 23, 0, { height: 4.5 }); sc.lampPost(scene, 11.8, 36.8, Math.PI / 2, { height: 4.5 });
+    kit.bake(props);
   },
 });
