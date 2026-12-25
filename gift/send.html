@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/cookie-consent.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Gift a test centre | DriveFlow</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/gift/gift.css">
+<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
+
+<main>
+    <div class="wrap top" aria-live="polite">
+        <h1 id="title">Wrap up a test centre for a friend</h1>
+        <p class="lead" id="lead">They pick the centre and get 3 months of its routes.</p>
+    </div>
+
+    <div class="scene" id="scene">
+        <div class="hills"></div>
+        <div class="car" id="car"></div>
+        <div class="road"></div>
+    </div>
+
+    <div class="wrap under">
+        <form id="form" hidden>
+            <div class="names">
+                <label class="field">Their name<input id="to" maxlength="20" autocomplete="off" required></label>
+                <label class="field">Your name<input id="from" maxlength="20" autocomplete="given-name" required></label>
+            </div>
+            <label class="field">Message <span>(optional)</span><textarea id="message" maxlength="140" placeholder="You've got this. Mind the roundabouts."></textarea></label>
+            <fieldset class="papers" id="papers"><legend>Wrapping paper</legend></fieldset>
+            <div id="payment-element" hidden></div>
+            <button class="btn" id="pay">Continue to payment</button>
+            <p class="error" id="error" role="alert"></p>
+            <p class="small">You get a link to send them. Their 3 months start when they open it, any time in the next 12 months. Payment by Stripe.</p>
+        </form>
+
+        <div id="share" hidden>
+            <button type="button" class="btn" id="send" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Send it</button>
+            <a class="btn" id="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <button type="button" class="btn quiet" id="copy">Copy the link</button>
+            <p class="small"><a id="peek" target="_blank" rel="noopener">See what they’ll see</a>. The link is also on your <a href="/dashboard.html?view=user">dashboard</a>.</p>
+        </div>
+
+        <a class="btn" id="action" hidden></a>
+    </div>
+</main>
+
+<script src="/gift/car.js"></script>
+<script src="/gift/gift.js"></script>
+<script>
+(async function () {
+    const params = new URLSearchParams(location.search);
+    const signIn = () => location.replace('/login.html?redirect=gift-send');
+    if (!token()) return signIn();
+
+    const say = (title, lead) => { $('title').textContent = title; $('lead').textContent = lead; };
+    const stop = (title, lead, label, href) => {
+        say(title, lead);
+        $('form').hidden = $('share').hidden = true;
+        $('action').textContent = label;
+        $('action').href = href;
+        $('action').hidden = false;
+    };
+    const tint = () => document.documentElement.style.setProperty('--tint', car.style.tint);
+
+    const car = giftCar($('car'), { wrap: 'learner', to: '', from: '' });
+    car.tag('…', '…');
+    tint();
+
+    // The gift is paid for: hand over the link
+    function ready(gift, celebrate) {
+        history.replaceState({}, '', `/gift/send.html?gift=${gift.code}`); // a refresh shows this again
+        car.wrap(gift.wrap);
+        car.tag(gift.to, gift.from);
+        tint();
+        const link = `${location.origin}/gift/?g=${gift.code}`;
+        const text = `I got you something for your driving test 🎁 Unwrap it here:`;
+        say(`${gift.to}’s gift is wrapped`, 'Send the link and let them unwrap it.');
+        $('form').hidden = true;
+        $('share').hidden = false;
+        $('share').classList.add('rise');
+        $('whatsapp').href = `https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`;
+        $('peek').href = link;
+        $('copy').onclick = async () => {
+            try { await navigator.clipboard.writeText(link); $('copy').textContent = 'Copied'; }
+            catch (_) { prompt('Copy this link', link); }
+            setTimeout(() => { $('copy').textContent = 'Copy the link'; }, 2000);
+        };
+        // Phones get their own share sheet; WhatsApp steps back to second place
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+            $('send').hidden = false;
+            $('whatsapp').classList.add('quiet');
+            $('send').onclick = () => navigator.share({ text, url: link }).catch(() => {});
+        }
+        scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+        if (celebrate) { car.shake(); scraps([...car.style.confetti, '#3b82f6', '#f472b6'], 110); }
+    }
+
+    async function confirmPaid(intent) {
+        for (let i = 0; i < 10; i++) {
+            const result = await api('/gifts/confirm', { paymentIntentId: intent });
+            if (result.gift) return ready(result.gift, true);
+            if (result.status !== 'processing') return false;
+            say('Payment going through', 'Your bank is still processing it.');
+            await new Promise((r) => setTimeout(r, 3000));
+        }
+        stop('Payment still going through', 'Your gift will be on your dashboard and in your email once it clears. There is no need to pay again.', 'Go to your dashboard', '/dashboard.html?view=user');
+        return true;
+    }
+
+    let mine;
+    try {
+        // Some banks send the buyer away and back again
+        if (params.get('payment_intent') && await confirmPaid(params.get('payment_intent')) !== false) return;
+        mine = await api('/gifts/mine');
+    } catch (err) {
+        if (err.signedOut) return signIn();
+        return stop('That didn’t load', 'If you were charged, your gift is safe and will be on your dashboard.', 'Try again', location.href);
+    }
+
+    const asked = params.get('gift') && mine.gifts.find((g) => g.code === params.get('gift'));
+    if (asked && asked.status !== 'ready') return stop(asked.status === 'claimed' ? `${asked.to} opened your gift` : 'This gift has expired', asked.status === 'claimed' ? 'Good friend.' : 'Gifts can be opened for 12 months after they are bought.', 'Go to your dashboard', '/dashboard.html?view=user');
+    if (asked) return ready(asked, false);
+    if (mine.ended) return stop('Gifts have finished for this year', 'Links already sent still work for 12 months.', 'Go to your dashboard', '/dashboard.html?view=user');
+    if (!mine.available) {
+        return mine.gifts.length
+            ? stop('You’ve sent all your gifts', 'You get one with every purchase. Unlock another centre to send another.', 'Go to your dashboard', '/dashboard.html?view=user')
+            : stop('Gifts come with your first centre', 'Unlock a test centre for yourself, then you can gift one to a friend for half price.', 'Unlock a test centre', '/payment.html');
+    }
+
+    const price = `€${(mine.price / 100).toFixed(2)}`;
+    say('Wrap up a test centre for a friend', `They pick the centre and get 3 months of its routes. ${price}, half the usual price, until New Year’s Eve.`);
+
+    $('papers').append(...Object.entries(giftWraps).map(([key, w], i) => {
+        const label = document.createElement('label');
+        label.innerHTML = `<input type="radio" name="wrap" value="${key}"${i ? '' : ' checked'}><span class="swatch"><svg aria-hidden="true"><pattern id="sw${key}" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(${w.upright ? 0 : -14}) scale(.6)">${w.paper}</pattern><rect width="100%" height="100%" fill="url(#sw${key})"/></svg></span><b>${w.name}</b>`;
+        return label;
+    }));
+    const wrap = () => document.querySelector('[name=wrap]:checked').value;
+    $('papers').onchange = () => { car.wrap(wrap()); tint(); car.shake(); };
+    const retag = () => car.tag($('to').value.trim() || '…', $('from').value.trim() || '…');
+    $('to').oninput = $('from').oninput = retag;
+    $('form').hidden = false;
+    arrive(car);
+
+    api('/auth/protected').then(({ user }) => {
+        if ($('from').value || !user.username) return;
+        $('from').value = user.username.trim().split(/\s+/)[0].slice(0, 20);
+        retag();
+    }).catch(() => {});
+
+    let stripe, elements, intent;
+    const save = () => api('/gifts', { to: $('to').value, from: $('from').value, message: $('message').value, wrap: wrap() });
+
+    // First press loads the card form, second press pays
+    $('form').onsubmit = async (e) => {
+        e.preventDefault();
+        const button = $('pay'), label = button.textContent;
+        button.disabled = true;
+        button.textContent = elements ? 'Paying…' : 'One second…';
+        $('error').textContent = '';
+        try {
+            // Saved again when paying, in case a name changed since the card form opened
+            const payment = await save();
+            if (!elements || payment.paymentIntentId !== intent) {
+                stripe ||= Stripe((await api('/routes/publishable-key')).publishableKey);
+                intent = payment.paymentIntentId;
+                elements = stripe.elements({
+                    clientSecret: payment.clientSecret,
+                    fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap' }],
+                    appearance: { theme: 'stripe', variables: { colorPrimary: '#1a1a1a', colorText: '#1a1a1a', fontFamily: 'Inter, system-ui, sans-serif', borderRadius: '12px' } }
+                });
+                $('payment-element').hidden = false;
+                const card = elements.create('payment');
+                // Wait until it has its full height, or the scroll stops short
+                card.on('ready', () => $('payment-element').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }));
+                card.mount('#payment-element');
+                button.textContent = `Pay ${price}`;
+                button.disabled = false;
+                return;
+            }
+            const { error } = await stripe.confirmPayment({
+                elements, redirect: 'if_required',
+                confirmParams: { return_url: `${location.origin}/gift/send.html` }
+            });
+            if (error) throw error;
+            if (await confirmPaid(intent) === false) throw new Error('The payment did not go through. You have not been charged.');
+        } catch (err) {
+            if (err.signedOut) return signIn();
+            $('error').textContent = err.message || 'Something went wrong. Please try again.';
+            button.disabled = false;
+            button.textContent = label;
+        }
+    };
+})();
+</script>
+</body>
+</html>

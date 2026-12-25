@@ -96,6 +96,13 @@
     .track { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #ececea; overflow: hidden; }
     .track i { display: block; height: 100%; border-radius: 4px; background: var(--ink); }
 
+    .gift { display: grid; grid-template-columns: 15rem minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center; padding: 1.75rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .gifts { list-style: none; }
+    .gift[hidden] + .gifts { border-top: 1px solid var(--line); }
+    .gifts li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; border-bottom: 1px solid var(--line); }
+    .gifts strong, .gifts span { display: block; overflow-wrap: anywhere; }
+    .gifts span { font-size: 0.85rem; color: var(--muted); }
+
     /* Every unlocked centre, ruled rows in as many columns as fit */
     .mine { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); column-gap: 2rem; border-top: 1px solid var(--line); }
     .mine a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
@@ -116,7 +123,8 @@
       .stat { border-left: 0; border-top: 1px solid var(--line); padding: 1.1rem 0; }
       .stat:first-child { border-top: 0; }
       .stats.tests .stat:nth-child(2) { border-top: 0; }
-      .pair, .practise { grid-template-columns: 1fr; }
+      .pair, .practise, .gift { grid-template-columns: 1fr; }
+      #giftCar { max-width: 15rem; }
       .panel { padding: 1.1rem; }
       section { margin-top: 2.5rem; }
     }
@@ -192,6 +200,19 @@
       </div>
     </section>
 
+    <!-- Only for people with a gift to give, or who have given one -->
+    <section id="gifts" hidden aria-labelledby="giftTitle">
+      <div class="gift" id="giftOffer">
+        <div id="giftCar"></div>
+        <div>
+          <h2 id="giftTitle">Know someone else learning?</h2>
+          <p class="muted">Gift them any test centre for <span id="giftPrice"></span>, half the usual price. Until New Year’s Eve.</p>
+        </div>
+        <a class="button" href="/gift/send.html">Wrap a gift</a>
+      </div>
+      <ul class="gifts" id="giftList" aria-label="Gifts you've bought"></ul>
+    </section>
+
     <!-- Only filled in once a theory test has been taken -->
     <section id="tests" hidden aria-labelledby="testsTitle">
       <div class="section-head">
@@ -219,6 +240,7 @@
   </div>
 </main>
 
+<script src="/gift/car.js"></script>
 <script>
 const API = ["localhost", "127.0.0.1"].includes(location.hostname)
   ? "http://localhost:8080"
@@ -260,7 +282,7 @@ async function load() {
   try {
     // The centre figures are essential; anything about the account can be missing without breaking the page
     const optional = (path, empty) => get(API + path, token).catch(err => { console.error(err); return empty; });
-    const [now, before, addresses, licence, mine, mock, example] = await Promise.all([
+    const [now, before, addresses, licence, mine, mock, example, gifts] = await Promise.all([
       get("data/centre-stats.json"),
       get("data/cso-driving-test-stats-2026-09.json").catch(() => null),
       get("data/centre-addresses.json").catch(() => ({ centres: {} })),
@@ -268,6 +290,7 @@ async function load() {
       optional("/routes/my-centres", { centres: [] }),
       optional("/mock-tests/results?limit=500", { results: [] }),
       optional("/mock-tests/example/results?limit=500", { results: [] }),
+      optional("/gifts/mine", { available: 0, gifts: [] }),
     ]);
     const centres = Object.values(now.centres).sort((a, b) => a.displayName.localeCompare(b.displayName));
     const owned = (mine.centres || []).map(c => ({ slug: slugify(c.name), until: new Date(c.expiresAt) })).filter(c => now.centres[c.slug]);
@@ -287,6 +310,7 @@ async function load() {
     $("dashboard").hidden = false;
     render();
     renderTests(mock.results || [], example.results || []);
+    renderGifts(gifts);
   } catch (err) {
     console.error(err);
     fail();
@@ -314,6 +338,17 @@ function renderMine() {
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   $("mineList").innerHTML = list.map(({ centre, until }) =>
     `<li><a href="${centre.url}#routes"><span><strong>${esc(centre.displayName)}</strong>${until && until.getFullYear() < 2090 ? `<span>Until ${day(until)}</span>` : ""}</span>${arrow}</a></li>`).join("");
+}
+
+function renderGifts({ available, price, gifts }) {
+  $("gifts").hidden = !available && !gifts.length;
+  $("giftOffer").hidden = !available;
+  if (available) {
+    giftCar($("giftCar"), { wrap: "learner" });
+    $("giftPrice").textContent = `€${(price / 100).toFixed(2)}`;
+  }
+  const status = { ready: "Not opened yet", claimed: "Opened", expired: "Expired" };
+  $("giftList").innerHTML = gifts.map(g => `<li><div><strong>Gift for ${esc(g.to)}</strong><span>${status[g.status]}</span></div>${g.status === "ready" ? `<a class="button quiet" href="/gift/send.html?gift=${g.code}">Get the link</a>` : ""}</li>`).join("");
 }
 
 function choose(slug) {

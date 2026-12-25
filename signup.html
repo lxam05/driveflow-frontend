@@ -436,14 +436,19 @@
     const urlParams = new URLSearchParams(window.location.search);
     const redirectToPayment = urlParams.get('redirect') === 'payment';
     const centreParam = urlParams.get('centre');
+    // On the way to open a gift, or to send one
+    const giftUrl = {
+        'gift': '/gift/?g=' + encodeURIComponent(urlParams.get('g') || ''),
+        'gift-send': '/gift/send.html'
+    }[urlParams.get('redirect')];
     const paymentUrl = redirectToPayment
         ? (centreParam ? 'payment.html?centre=' + encodeURIComponent(centreParam) : 'payment.html')
-        : 'index.html';
+        : giftUrl || 'index.html';
 
     // Admins land on the admin dashboard, unless they were on their way to pay
     async function goAfterSignIn() {
         let url = paymentUrl;
-        if (!redirectToPayment) {
+        if (!redirectToPayment && !giftUrl) {
             try {
                 const res = await fetch(`${API_URL}/auth/protected`, { headers: { Authorization: 'Bearer ' + localStorage.getItem('auth_token') } });
                 if (res.ok && (await res.json()).isAdmin) url = 'admin.html';
@@ -469,6 +474,11 @@
     const loginLink = document.getElementById('loginLink');
     if (loginLink && redirectToPayment) {
         loginLink.href = centreParam ? 'login.html?redirect=payment&centre=' + encodeURIComponent(centreParam) : 'login.html?redirect=payment';
+    }
+
+    if (giftUrl) {
+        if (loginLink) loginLink.href = 'login.html' + location.search;
+        if (signupIntro) signupIntro.textContent = 'Create your free account and we’ll put your gift on it';
     }
 
     const signupForm = document.getElementById('signupForm');

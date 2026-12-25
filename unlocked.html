@@ -88,6 +88,12 @@ function gtag_report_conversion(url, transactionId) {
     .app strong { display: block; color: var(--ink); font-size: 15px; }
     .app a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 
+    .gift { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 8px 24px; margin-top: 48px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; }
+    .gift h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .gift p { margin: 6px 0 14px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .gift a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+    .gift a:hover { background: #333; }
+
     .tips { margin: 48px 0 0; padding: 0; list-style: none; text-align: left; }
     .tips li { display: flex; gap: 14px; padding: 12px 0; font-size: 15px; line-height: 1.55; }
     .tips svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
@@ -96,6 +102,8 @@ function gtag_report_conversion(url, transactionId) {
     .foot { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.7; }
 
     @media (max-width: 420px) {
+        .gift { grid-template-columns: 1fr; }
+        .gift #giftCar { width: 210px; }
         .routes li { flex-wrap: wrap; gap: 10px; padding: 12px 0; }
         .routes a { padding: 0 14px; }
         .app { flex-wrap: wrap; }
@@ -134,6 +142,15 @@ function gtag_report_conversion(url, transactionId) {
             <a href="https://apps.apple.com/app/driveflow-test-prep/id6797528209">Get the app</a>
         </div>
 
+        <section class="gift" id="gift" hidden>
+            <div id="giftCar"></div>
+            <div>
+                <h2>Know someone else learning?</h2>
+                <p>Gift them any test centre for <span id="giftPrice"></span>, half the usual price. Until New Year’s Eve.</p>
+                <a href="/gift/send.html">Wrap a gift</a>
+            </div>
+        </section>
+
         <h2 class="tips-title">Before you head out</h2>
         <ul class="tips">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3.5 3.5 0 0 1 0 6.6M18 14.5c1.9.8 3 2.9 3 5.5"/></svg><span>On a learner permit, have your fully licensed driver beside you.</span></li>
@@ -144,6 +161,7 @@ function gtag_report_conversion(url, transactionId) {
     </div>
 </main>
 
+<script src="/gift/car.js"></script>
 <script>
 (async function () {
     const API = ["localhost", "127.0.0.1"].includes(location.hostname)
@@ -304,6 +322,14 @@ function gtag_report_conversion(url, transactionId) {
 
     if (purchase) $('receipt').textContent = `You paid €${(purchase.total / 100).toFixed(2)}. `;
     $('after').hidden = false;
+
+    // One gift comes with every purchase. If this can't load, the page is fine without it
+    api('/gifts/mine').then(({ available, price }) => {
+        if (!available) return;
+        giftCar($('giftCar'), { wrap: 'learner' });
+        $('giftPrice').textContent = `€${(price / 100).toFixed(2)}`;
+        $('gift').hidden = false;
+    }).catch((err) => console.warn('Gift offer:', err));
 
     // A light burst from both sides of the screen; never blocks clicks
     function celebrate() {

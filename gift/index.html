@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/cookie-consent.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>You've got a gift | DriveFlow</title>
+<meta property="og:title" content="You've got a gift 🎁">
+<meta property="og:description" content="Tap to unwrap it.">
+<meta property="og:image" content="https://www.driveflow.ie/gift/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/gift/gift.css">
+</head>
+<body>
+<script src="/site-header.js?v=2"></script>
+<site-header></site-header>
+
+<main>
+    <div class="wrap top" aria-live="polite">
+        <h1 id="title">Fetching your gift</h1>
+        <p class="lead" id="lead">One second.</p>
+    </div>
+
+    <button type="button" class="scene" id="scene" aria-label="Unwrap your gift" disabled>
+        <div class="hills"></div>
+        <div class="car" id="car"></div>
+        <div class="road"></div>
+    </button>
+
+    <div class="wrap under">
+        <button type="button" class="btn" id="unwrap" hidden>Unwrap it</button>
+
+        <div id="pick" hidden>
+            <p class="note" id="note" hidden></p>
+            <h2><label for="search">Where is your driving test?</label></h2>
+            <input class="search" id="search" type="search" placeholder="Search test centres" autocomplete="off">
+            <div class="centres" id="centres"></div>
+            <button type="button" class="btn" id="claim" disabled>Pick your test centre</button>
+            <p class="error" id="error" role="alert"></p>
+            <p class="small">Not sure yet? Keep the link and come back. Your 3 months start when you unlock a centre.</p>
+        </div>
+
+        <div id="done" hidden>
+            <a class="btn" id="action"></a>
+            <p class="small" id="after"></p>
+        </div>
+    </div>
+</main>
+
+<script src="/gift/car.js"></script>
+<script src="/gift/gift.js"></script>
+<script>
+(async function () {
+    const code = new URLSearchParams(location.search).get('g') || '';
+    const PENDING = 'driveflow_gift_claim'; // the centre picked before going off to sign up
+    const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    let car, gift, chosen = null;
+
+    const say = (title, lead) => {
+        $('title').textContent = title;
+        $('lead').textContent = lead;
+        for (const id of ['title', 'lead']) { $(id).classList.remove('rise'); void $(id).offsetWidth; $(id).classList.add('rise'); }
+    };
+    const finish = (label, href, after = '') => {
+        $('unwrap').hidden = $('pick').hidden = true;
+        $('action').textContent = label;
+        $('action').href = href;
+        $('after').innerHTML = after;
+        $('done').hidden = false;
+    };
+    const stop = (title, lead, label = 'See the test routes', href = '/routes.html') => {
+        car.unwrap();
+        say(title, lead);
+        finish(label, href);
+    };
+
+    const show = (wrap, to, from) => {
+        car = giftCar($('car'), { wrap, to, from });
+        document.documentElement.style.setProperty('--tint', car.style.tint);
+    };
+
+    try {
+        gift = await api(`/gifts/${encodeURIComponent(code)}`);
+    } catch (err) {
+        show('learner');
+        if (err.status === 404) return stop('We can’t find that gift', 'Check you opened the whole link, or ask your friend to send it again.');
+        return stop('Your gift didn’t load', 'Check your connection and try again.', 'Try again', location.href);
+    }
+    show(gift.wrap, gift.to, gift.from);
+
+    if (gift.status === 'claimed') {
+        return stop('This gift has been opened', 'If it was you, your routes are on your dashboard.', 'Go to your dashboard', '/dashboard.html');
+    }
+    if (gift.status === 'expired') return stop('This gift has expired', 'Gifts can be opened for 12 months after they are bought.');
+
+    // Back from signing up: carry straight on with the centre they picked
+    let pending = null;
+    try { pending = JSON.parse(sessionStorage.getItem(PENDING)); } catch (_) {}
+    sessionStorage.removeItem(PENDING);
+    if (pending && pending.code === code && token()) {
+        car.unwrap();
+        await openPicker();
+        choose(pending.centre);
+        return claim();
+    }
+
+    say(`${gift.to}, this is for you`, `${gift.from} got you something.`);
+    arrive(car);
+    $('scene').disabled = false;
+    $('unwrap').hidden = false;
+    const prompts = ['', 'One more rip', 'Keep going'];
+    const rip = () => {
+        const left = car.tear();
+        navigator.vibrate?.(left ? 20 : [30, 40, 60]);
+        scraps(car.style.confetti, left ? 16 : 90);
+        $('unwrap').textContent = prompts[left];
+        if (left) return;
+        $('scene').disabled = true;
+        $('unwrap').hidden = true;
+        car.lights(true);
+        setTimeout(openPicker, calm ? 0 : 500);
+    };
+    $('scene').onclick = $('unwrap').onclick = rip;
+
+    async function openPicker() {
+        say('It’s your driving test routes', `${gift.from} got you 3 months of practice routes for your test centre. Pick yours below.`);
+        if (gift.message) {
+            $('note').textContent = `“${gift.message}”`;
+            $('note').append(Object.assign(document.createElement('span'), { textContent: gift.from }));
+            $('note').hidden = false;
+        }
+        $('pick').hidden = false;
+        $('pick').classList.add('rise');
+        let centres = [];
+        const list = () => {
+            const q = slugify($('search').value);
+            const found = centres.filter((c) => slugify(c).includes(q));
+            $('centres').replaceChildren(...found.map((c) => {
+                const b = Object.assign(document.createElement('button'), { type: 'button', textContent: c, onclick: () => choose(c) });
+                b.setAttribute('aria-pressed', c === chosen);
+                return b;
+            }));
+            if (!found.length && centres.length) $('centres').innerHTML = '<p>No test centre by that name.</p>';
+        };
+        $('search').oninput = list;
+        $('claim').onclick = claim;
+        try {
+            centres = (await api('/routes/centres-list')).centres.sort((a, b) => a.localeCompare(b));
+            list();
+        } catch (err) {
+            $('error').textContent = 'The test centres didn’t load. Refresh the page to try again.';
+        }
+    }
+
+    function choose(centre) {
+        chosen = centre;
+        for (const b of $('centres').children) b.setAttribute('aria-pressed', b.textContent === centre);
+        $('claim').disabled = false;
+        $('claim').textContent = `Unlock ${centre}`;
+        $('error').textContent = '';
+    }
+
+    function signUp() {
+        sessionStorage.setItem(PENDING, JSON.stringify({ code, centre: chosen }));
+        location.href = `/signup.html?redirect=gift&g=${encodeURIComponent(code)}`;
+    }
+
+    async function claim() {
+        if (!token()) return signUp();
+        $('claim').disabled = true;
+        $('claim').textContent = `Driving to ${chosen}…`;
+        $('error').textContent = '';
+        $('scene').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+        car.lights(true);
+        drive(car, true);
+        try {
+            // Long enough to enjoy the drive
+            const [result] = await Promise.all([api(`/gifts/${encodeURIComponent(code)}/claim`, { centreName: chosen }), new Promise((r) => setTimeout(r, calm ? 0 : 1800))]);
+            drive(car, false);
+            car.novice();
+            scraps(['#f2c94c', '#2b8a3e', '#3b82f6', '#f472b6', '#fb923c'], 120);
+            const until = result.expiresAt ? `The routes are yours until ${new Date(result.expiresAt).toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' })}. ` : '';
+            say(`${result.centreName} is unlocked`, `${until}Next stop, swapping that L for an N.`);
+            finish(`Open the ${result.centreName} routes`, `/${slugify(result.centreName)}-routes.html#routes`,
+                'On an iPhone? <a href="https://apps.apple.com/app/driveflow-test-prep/id6797528209">Get the DriveFlow app</a> and log in with the same account.');
+            scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+        } catch (err) {
+            drive(car, false);
+            if (err.signedOut) return signUp();
+            if (err.reason === 'claimed' || err.reason === 'expired') return stop(err.message, 'Ask your friend if they sent you the right link.');
+            $('error').textContent = err.reason ? err.message : 'That didn’t go through. Your gift is safe, so try again.';
+            $('claim').disabled = false;
+            $('claim').textContent = `Unlock ${chosen}`;
+        }
+    }
+})();
+</script>
+</body>
+</html>
