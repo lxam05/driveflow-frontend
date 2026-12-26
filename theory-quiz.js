@@ -181,7 +181,7 @@
     stage.innerHTML = '<div class="results"><p class="big">' + score + '<span>/' + questions.length + '</span></p>' +
       '<h2>' + (!mock ? 'Practice Complete!' : pass ? 'Pass' : 'Fail') + '</h2>' +
       '<p class="muted">' + (!mock ? Math.round(score / questions.length * 100) + '% Correct' : pass ? 'That would get you through the real thing.' : (35 - score) + ' more to pass.') + '</p>' +
-      '<div class="actions">' + again + '<a class="btn ghost" href="' + (mock ? 'practice-theory-questions.html' : 'theory-test.html') + '">' + (mock ? 'Practise a topic' : 'Theory test home') + '</a></div>' +
+      '<div class="actions">' + again + '<a class="btn ghost" href="' + (mock ? 'practice-theory-questions.html' : 'theory-test.html') + '">' + (mock ? 'Practice a topic' : 'Theory test home') + '</a></div>' +
       (mock ? '<div class="part"><h2>Your Test Scores</h2><div id="history"></div></div>' : '') +
       (mock && missed.length ? '<div class="more" id="review"><h2><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="review-panel"><span>Review the ' + missed.length + ' you missed</span>' +
         '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>' +

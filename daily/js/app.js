@@ -707,7 +707,7 @@ function renderPractice() {
   $('#practiceMsg').textContent = practiceMessage;
   practiceMessage = '';
   $('#practiceList').replaceChildren(...schedule.practice.filter((id) => CLASSICS.includes(id)).map((id) => {
-    const button = h('button', { type: 'button', className: 'd-card', onclick: () => practise(id) });
+    const button = h('button', { type: 'button', className: 'd-card', onclick: () => practice(id) });
     button.append(picture(id), h('span', { textContent: NAMES[id] }));
     return h('li', {}, button);
   }));
@@ -791,7 +791,7 @@ async function playDaily(day = dayKey()) {
   leaveGame('results');
 }
 
-async function practise(id) {
+async function practice(id) {
   if (playing) return;
   playing = true;
   const level = await loadLevel(id);

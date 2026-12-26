@@ -212,7 +212,7 @@ Many fail here by relaxing too early.
 
 Local Preparation Tips That Actually Work
 
-Practise repeatedly:
+Practice repeatedly:
 
 Cruiserath Road roundabouts
 Damastown junction exits
@@ -243,7 +243,7 @@ Usually 35–40 minutes including manoeuvres and questions.
 Are Maple House routes fixed?
 No. They vary, but stay within the same core areas.
 
-Can I practise realistic Maple House routes?
+Can I practice realistic Maple House routes?
 Yes. DriveFlow provides realistic route layouts based on real test experiences.
 
 Is Maple House considered a hard test centre?

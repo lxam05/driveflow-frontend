@@ -362,7 +362,7 @@ Usually 35–40 minutes including vehicle checks and manoeuvres.
 Are Nenagh test routes fixed?
 No. There are multiple route families, but they reuse the same core road networks.
 
-Can I practise realistic Nenagh routes?
+Can I practice realistic Nenagh routes?
 Yes. DriveFlow provides realistic route layouts based on real local test patterns.
 
 Is Nenagh considered a hard test centre?

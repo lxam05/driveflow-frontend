@@ -608,7 +608,7 @@ const VIEWS = {
       section("To do") + needsPanel("two-thirds") +
       panel("From visit to purchase", funnel, { size: "third", sub: `Last ${days} days` }) +
       section("Learners") + metric("signups") +
-      panel("Most opened routes", from("overview", "Routes", o => ranked("topRoutes", o.routes.top, { top: 7, empty: "No routes opened yet. Counting has just started." })), { sub: "Which routes people practise", side: goto("routes", "All routes") }) +
+      panel("Most opened routes", from("overview", "Routes", o => ranked("topRoutes", o.routes.top, { top: 7, empty: "No routes opened yet. Counting has just started." })), { sub: "Which routes people practice", side: goto("routes", "All routes") }) +
       section("Money") + metric("sales") +
       panel("Revenue", revenue + byCentre, { sub: `Last ${days} days`, side: goto("money", "Money page") });
   },

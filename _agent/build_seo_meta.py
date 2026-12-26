@@ -225,14 +225,14 @@ DESC_TEMPLATES = [
     ),
     (
         "{name} driving test routes for County {county} learners. "
-        "Practise realistic Google Maps navigation covering junctions, estates and speed-limit changes."
+        "Practice realistic Google Maps navigation covering junctions, estates and speed-limit changes."
     ),
     (
         "Learn how {name} driving test routes typically run around County {county}. "
         "Build confidence with local tips and structured route practice on DriveFlow."
     ),
     (
-        "County {county} learners: practise {name} driving test centre routes with Google Maps. "
+        "County {county} learners: practice {name} driving test centre routes with Google Maps. "
         "Focus on trickier junctions and the areas examiners reuse most often."
     ),
 ]

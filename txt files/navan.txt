@@ -370,7 +370,7 @@ Usually 35–40 minutes including vehicle checks and manoeuvres.
 Are Navan test routes fixed?
 No. There are multiple route families, but they reuse the same core road networks.
 
-Can I practise realistic Navan routes?
+Can I practice realistic Navan routes?
 Yes. DriveFlow provides realistic route layouts based on real local test patterns.
 
 Is Navan considered a hard test centre?

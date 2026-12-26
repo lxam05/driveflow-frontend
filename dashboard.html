@@ -494,7 +494,7 @@ function renderTrends(c, national) {
 function renderPractise(c) {
   const licence = data.licence, mine = data.owned.find(o => o.slug === c.slug);
   const unlocked = licence.isPermanent || !!mine;
-  $("practiseTitle").textContent = `Practise the ${c.displayName} routes`;
+  $("practiseTitle").textContent = `Practice the ${c.displayName} routes`;
   $("practiseText").textContent = licence.isPermanent ? "Every route is unlocked on your account."
     : mine ? `Unlocked on your account until ${day(mine.until)}.`
     : "Drive the roads examiners use before your test day.";

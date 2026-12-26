@@ -368,7 +368,7 @@ Usually 35–40 minutes including checks and manoeuvres.
 Are Ballincollig test routes fixed?
 No. There are multiple route families, but they reuse the same core road networks.
 
-Can I practise realistic Ballincollig routes?
+Can I practice realistic Ballincollig routes?
 Yes. DriveFlow provides realistic route layouts that mirror actual test patterns.
 
 Is Ballincollig considered a hard centre?

@@ -1,6 +1,6 @@
 # DriveFlow
 
-> DriveFlow is an Irish learner-driver website (https://www.driveflow.ie) that helps people preparing for the RSA driving test practise real test-centre routes in Google Maps and study theory questions. It is independent of the RSA.
+> DriveFlow is an Irish learner-driver website (https://www.driveflow.ie) that helps people preparing for the RSA driving test practice real test-centre routes in Google Maps and study theory questions. It is independent of the RSA.
 
 DriveFlow is for learner drivers in Ireland preparing for the Category B RSA driving test and theory test. Founder: Liam O'Connor. Contact: liam@driveflow.ie.
 
@@ -79,10 +79,10 @@ A longer catalogue of every centre and guide is at https://www.driveflow.ie/llms
 - [Hill start mistakes](https://www.driveflow.ie/guides/hill-start-mistakes.html): Hill start faults that fail learners
 - [Mirror checks](https://www.driveflow.ie/guides/mirror-checks-driving-test.html): When and how to check mirrors on test
 - [Why local practice matters](https://www.driveflow.ie/guides/why-local-driving-test-practice-matters.html): Why local test-area practice beats generic hours
-- [Best time to practise routes](https://www.driveflow.ie/guides/best-time-practise-driving-test-routes.html): Best times to practise Dublin test routes
+- [Best time to practice routes](https://www.driveflow.ie/guides/best-time-practise-driving-test-routes.html): Best times to practice Dublin test routes
 - [How many lessons](https://www.driveflow.ie/guides/how-many-driving-lessons-needed.html): EDT and lesson guidance for Ireland
 - [Fail for nerves](https://www.driveflow.ie/guides/fail-driving-test-for-nerves.html): Whether nerves alone cause a fail
-- [Practise routes alone](https://www.driveflow.ie/guides/practise-driving-test-routes-alone.html): Practising test routes without an instructor
+- [Practice routes alone](https://www.driveflow.ie/guides/practise-driving-test-routes-alone.html): Practicing test routes without an instructor
 - [Road signs](https://www.driveflow.ie/road-signs.html): Irish road signs reference
 - [Hand signals](https://www.driveflow.ie/hand-signals.html): Hand signals for the Irish test
 - [Bonnet check](https://www.driveflow.ie/bonnet-check.html): Show-me tell-me / bonnet check prep

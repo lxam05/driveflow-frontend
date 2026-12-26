@@ -324,7 +324,7 @@ Relaxing too early is one of the biggest causes of late-test faults.
 
 Local Preparation Tips That Actually Work
 
-Practise repeatedly:
+Practice repeatedly:
 
 Childers Road lane discipline
 
@@ -368,7 +368,7 @@ Usually 35–40 minutes including vehicle checks and manoeuvres.
 Are Woodview test routes fixed?
 No. There are multiple route families, but they reuse the same core road networks.
 
-Can I practise realistic Woodview routes?
+Can I practice realistic Woodview routes?
 Yes. DriveFlow provides realistic route layouts based on real local test patterns.
 
 Is Woodview considered a hard test centre?

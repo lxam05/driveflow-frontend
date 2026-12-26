@@ -356,7 +356,7 @@ Relaxation here causes last-minute faults.
 
 Local Preparation Strategy (What Actually Works)
 
-Practise:
+Practice:
 
 Carraroe roundabout repeatedly
 
@@ -400,7 +400,7 @@ How long is the Sligo test?
 Are Sligo routes fixed?
 No — but route families repeat consistently.
 
-Can I practise real routes?
+Can I practice real routes?
 Yes — DriveFlow provides realistic route mapping based on these patterns.
 
 Is Sligo considered difficult?

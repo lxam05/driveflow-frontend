@@ -290,7 +290,7 @@ def nearby_html(meta: dict, slug_to_name: dict[str, str]) -> str:
         )
     return f"""<aside class="nearby-centres" aria-label="Nearby driving test centres">
   <h2>Nearby driving test centres</h2>
-  <p>Also useful if you are practising around County {esc(meta["county"])}.</p>
+  <p>Also useful if you are practicing around County {esc(meta["county"])}.</p>
   <ul>
 {chr(10).join(items)}
   </ul>
