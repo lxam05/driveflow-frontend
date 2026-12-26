@@ -516,12 +516,11 @@
     main, footer { overflow-x: clip; }
     body { background: #fff; color: #14122b; }
     main, footer { font-family: Sora, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    .ob { font-family: Sora, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     main h1, main h2, main h3, main .display { letter-spacing: -0.03em; line-height: 1.12; }
     main h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; }
     .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-    .two p, .pay p, .start p { color: #5c5a70; margin: 14px 0 24px; }
+    .two p, .pay p { color: #5c5a70; margin: 14px 0 24px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 12px; background: #4b27e6; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
     .btn:hover { filter: brightness(1.1); }
 
@@ -541,7 +540,6 @@
     .subtext { color: #e4e2f5; margin-bottom: 28px; }
     .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
     .btn.light { background: #fff; color: #14122b; }
-    .btn.outline { background: transparent; box-shadow: inset 0 0 0 1.5px #fff; }
     .app-now-card { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; }
     .app-now-card svg { width: 16px; height: 16px; }
 
@@ -565,7 +563,7 @@
     .rows .ico { width: 72px; height: 72px; padding: 19px; border-radius: 50%; background: #eeebfd; }
     .rows .go { width: 52px; height: 52px; padding: 14px; border-radius: 50%; border: 2px solid #e6e5ee; stroke: currentColor; stroke-width: 2; }
     .rows a:hover .go { background: #4b27e6; border-color: #4b27e6; color: #fff; }
-    .daily-junction, .routes-cta, .how-we-work, .pay, .start, .more-about, .reviews { border-top: 1px solid #e6e5ee; }
+    .daily-junction, .routes-cta, .how-we-work, .pay, .more-about, .reviews { border-top: 1px solid #e6e5ee; }
     .daily-junction, .pay { padding: 84px 0; }
     .daily-junction img { width: 100%; height: auto; border-radius: 18px; }
 
@@ -608,7 +606,6 @@
     main .review-card { background: none; box-shadow: none; border: 0; border-left: 2px solid #e6e5ee; border-radius: 0; }
 
     .pay .price { font-size: clamp(4rem, 10vw, 7rem); font-weight: 800; letter-spacing: -0.04em; color: #4b27e6; margin: 0; line-height: 1; text-align: center; }
-    .start { padding: 84px 0; text-align: center; }
 
     /* Featured guide and About us, side by side */
     .more-about { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "head ." "guide about"; column-gap: 56px; align-items: start; width: min(1120px, 100% - 40px); margin: 0 auto; padding: 84px 0; }
@@ -622,64 +619,6 @@
 
     main .faq { border-top: 1px solid #e6e5ee; max-width: 808px; }
 
-    /* "Find your test centre": the whole screen, one question at a time */
-    .ob { position: fixed; inset: 0; margin: 0; border: 0; padding: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #14122b; color: #fff; overflow: auto; }
-    .ob[open] { animation: ob-rise .35s ease; }
-    @keyframes ob-rise { from { opacity: 0; transform: translateY(24px); } }
-    .ob-top { display: grid; grid-template-columns: 60px 1fr 44px; gap: 18px; align-items: center; width: min(640px, 100% - 32px); margin: 0 auto; padding-top: 18px; }
-    .ob-top button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; text-align: left; }
-    .ob-top .ob-x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
-    .ob-x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-    .ob button { -webkit-tap-highlight-color: transparent; }
-    .ob button:focus:not(:focus-visible) { outline: 0; }
-    .ob::backdrop { background: #14122b; }
-    html.ob-open { overflow: hidden; background: #14122b; }
-    html.ob-open body { background: #14122b; }
-    html.ob-open body > :not(dialog) { visibility: hidden; }
-    .ob-bar { height: 6px; border-radius: 6px; background: #35325a; overflow: hidden; }
-    .ob-bar i { display: block; height: 100%; background: #7a5cff; transition: width .35s; }
-    .ob-body { width: min(520px, 100% - 32px); margin: 0 auto; padding: min(9vh, 48px) 0 32px; text-align: center; }
-    .ob-body h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; outline: 0; }
-    .ob-body > p { color: #c4c2dc; margin: 12px 0 28px; }
-    .ob-pick { position: relative; text-align: left; }
-    .ob input[type=search] { width: 100%; height: 62px; padding: 0 20px; border: 0; border-radius: 12px; background: #fff; color: #14122b; font: inherit; font-size: 1.05rem; }
-    .ob-pick ul { position: absolute; z-index: 2; left: 0; right: 0; top: 68px; max-height: 300px; overflow: auto; list-style: none; background: #fff; color: #14122b; border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-    .ob-pick li button { width: 100%; padding: 12px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-    .ob-pick li button:hover, .ob-pick li.on button { background: #eeebfd; }
-    .ob-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
-    .ob-quick button { border: 1.5px solid #35325a; background: none; color: inherit; font: inherit; border-radius: 99px; padding: 10px 16px; cursor: pointer; }
-    .ob-quick button:hover { border-color: #7a5cff; }
-    .cal { background: #fff; color: #14122b; border-radius: 18px; padding: 14px; }
-    .cal button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-    .cal-months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid #e6e5ee; }
-    .cal .cal-months button { min-height: 48px; border-radius: 10px; background: #f4f3fa; font-weight: 700; line-height: 1.2; }
-    .cal-months small { display: block; font-size: .68rem; font-weight: 400; color: #5c5a70; }
-    .cal .cal-months button[aria-pressed=true] { background: #14122b; color: #fff; }
-    .cal-months [aria-pressed=true] small { color: #c4c2dc; }
-    .cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
-    .cal-week { font-size: .75rem; color: #5c5a70; padding-bottom: 4px; }
-    .cal-days { grid-auto-rows: 44px; min-height: 274px; align-content: start; }
-    .cal .cal-days button { border-radius: 10px; font-weight: 600; }
-    .cal .cal-days button:hover:enabled:not([aria-pressed=true]) { background: #eeebfd; }
-    .cal .cal-days button[aria-current=date] { box-shadow: inset 0 0 0 1.5px #4b27e6; }
-    .cal .cal-days button[aria-pressed=true] { background: #4b27e6; color: #fff; }
-    .cal .cal-days button:disabled { color: #c5c3d0; cursor: default; }
-    .ob .ob-next:disabled { background: #35325a; color: #c4c2dc; cursor: default; filter: none; }
-    .ob .ob-next { width: 100%; margin-top: 14px; min-height: 56px; background: #fff; color: #14122b; }
-    .ob-skip { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; margin-top: 18px; cursor: pointer; }
-    .ob-n { font-size: clamp(5rem, 20vw, 8rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
-    .ob-road { list-style: none; text-align: left; margin: 30px 0 14px; position: relative; }
-    .ob-road::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 4px; border-radius: 4px; background: #7a5cff; }
-    .ob-road li { position: relative; padding: 12px 0 18px 46px; }
-    .ob-road li::before { content: ""; position: absolute; left: 3px; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #7a5cff; }
-    .ob-road time, .ob-road span { display: block; color: #c4c2dc; font-size: .9rem; }
-    .ob-road b { display: block; margin: 2px 0; }
-    .ob-also { font-size: .9rem; color: #c4c2dc; margin-top: 18px; }
-    .ob-also a { color: #fff; }
-    .ob { transition: background-color .4s ease; }
-    .ob.leaving { background: #fafafa; }
-    .ob.leaving > * { opacity: 0; transform: translateY(-28px); transition: opacity .3s ease, transform .4s ease; }
-    @media (prefers-reduced-motion: reduce) { .ob[open] { animation: none; } .ob-bar i { transition: none; } }
 
     @media (max-width: 800px) {
       .more-about { grid-template-areas: "head" "guide" "about"; }
@@ -697,7 +636,7 @@
     }
     @media (max-width: 800px) {
       .two, .how-we-work, .app-cta-inner, .more-about { grid-template-columns: 1fr; gap: 28px; }
-      .practice, .daily-junction, .pay, .start, .more-about { padding-top: 56px; padding-bottom: 56px; }
+      .practice, .daily-junction, .pay, .more-about { padding-top: 56px; padding-bottom: 56px; }
       .routes-cta, .app-cta { padding-top: 56px; padding-bottom: 56px; }
       main .how-we-work, main .reviews { padding-top: 56px; padding-bottom: 56px; }
       .rows a { grid-template-columns: 52px 1fr; gap: 16px; }
@@ -750,8 +689,7 @@
         <p class="hero-tagline">Train where you'll be Tested</p>
         <p class="subtext">Practice real Irish driving test routes for your test centre and go into your test confident because you already know the tricky spots examiners use.</p>
         <div class="hero-buttons">
-          <a href="routes.html" class="btn light" data-start>Find your test centre</a>
-          <a href="routes.html" class="btn outline">Get the Routes</a>
+          <a href="routes.html" class="btn light">Find your test centre</a>
         </div>
       </div>
     </section>
@@ -761,7 +699,7 @@
         <h2>Practice</h2>
         <p class="section-sub">Everything for your test</p>
         <ul class="rows">
-        <li><a href="routes.html" data-start><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><div><h3>Routes</h3><p>Explore common test routes around your test centre and familiarize yourself with the area.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="routes.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><div><h3>Routes</h3><p>Explore common test routes around your test centre and familiarize yourself with the area.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="theory-test.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7zM10 9l1.5 1.5L14 8M10 15h4"/></svg><div><h3>Theory Test</h3><p>Practice with official-style questions that mirror the real exam format and build your confidence.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="road-signs.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9zM12 8v5M12 16v.1"/></svg><div><h3>Road signs</h3><p>Quick quizzes until you know them on sight.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="daily/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-2 4 2 4H5"/></svg><div><h3>Daily junction</h3><p>A new real junction to steer through every day.</p></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -924,14 +862,6 @@
           <p>Full test routes, unlocked instantly. No monthly payments. Any extra centre after your first is half price.</p>
           <a href="routes.html" class="btn">Go straight to your test centre</a>
         </div>
-      </div>
-    </section>
-
-    <section class="start" aria-labelledby="start-heading">
-      <div class="wrap">
-        <h2 id="start-heading">Got a test coming up?</h2>
-        <p>Tell us your centre and date, and we'll lay out your weeks.</p>
-        <a href="routes.html" class="btn" data-start>Start your plan</a>
       </div>
     </section>
 
