@@ -4,6 +4,11 @@
   const PAUSE = 1100; // how long a right answer is celebrated before moving on
   let timer;
 
+  // Reward: three rounds at 8 or more earn 10% off. payment.html reads the same key and gets the account's own code.
+  const PASS = 8, NEEDED = 3, KEY = 'signs_good_rounds';
+  let good = 0, used = false;
+  try { good = Math.min(NEEDED, parseInt(localStorage.getItem(KEY), 10) || 0); used = !!localStorage.getItem('signs_code_used'); } catch (e) { /* storage off: count this visit only */ }
+
   // Same numbering as the live page: there is no sign 69, and 79 duplicates 75.
   const lines = (await (await fetch('signs.txt')).text()).split('\n').map(l => l.trim().replace(/^\d+\.\s*/, '')).filter(Boolean);
   const nameOf = n => lines[n <= 68 ? n - 1 : n - 2];
@@ -80,15 +85,38 @@
     else { results(); scrollTo(0, 0); }
   }
 
+  function goal() {
+    $('goal').hidden = used;
+    $('goal').innerHTML = good >= NEEDED
+      ? `You've earned <b>10% off</b> your driving test routes`
+      : `Score ${PASS} or more in three rounds to get <b>10% off</b> your driving test routes. <b>${good} of ${NEEDED}</b> done`;
+  }
+
+  function reward(got) {
+    if (good >= NEEDED && !used) return `<div class="reward"><h3>You've earned 10% off your test routes</h3>
+      <p>We'll add it at checkout. It works once, on your own account.</p>
+      <a class="btn" href="payment.html">Choose your test centre</a></div>`;
+    const left = NEEDED - good;
+    return `<div class="reward"><h3>Practice your driving test routes too</h3>
+      <p>Drive the roads around your test centre before the day.${used ? '' : ` ${got >= PASS ? 'That round counts. ' : ''}Score ${PASS} or more in ${left} ${good ? 'more ' : ''}${left === 1 ? 'round' : 'rounds'} to get 10% off.`}</p>
+      <a class="btn ghost" href="routes.html">Find your test routes</a></div>`;
+  }
+
   function results() {
     clearTimeout(timer);
     const missed = round.filter(q => q.pick !== q.n);
     const got = ROUND - missed.length;
+    if (got >= PASS && good < NEEDED) {
+      good++;
+      try { localStorage.setItem(KEY, good); } catch (e) { /* storage off */ }
+    }
+    goal();
     progress(true);
     $('stage').innerHTML = `
       <div class="results"><p class="big">${got}<span>/${ROUND}</span></p>
         <h2>${got === ROUND ? 'Full marks' : got >= 8 ? 'Nearly there' : got >= 5 ? 'Good start' : 'Keep practicing'}</h2>
         <button class="btn" id="again">Try another round</button></div>
+      ${reward(got)}
       ${missed.length ? `<div class="missed"><h3>${missed.length === 1 ? 'One to look at again' : 'Look at these again'}</h3>
         ${missed.map(q => `<div class="row"><img src="${img(q.n)}" alt="">${nameOf(q.n)}</div>`).join('')}</div>` : ''}`;
   }
@@ -114,6 +142,7 @@
   trigger.addEventListener('click', () => trigger.setAttribute('aria-expanded', learn.classList.toggle('open')));
   tabs.addEventListener('click', e => { if (e.target.matches('button')) show(e.target.textContent); });
 
+  goal();
   newRound();
   question();
 })();

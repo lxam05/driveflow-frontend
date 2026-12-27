@@ -64,6 +64,9 @@ h3{font-size:16px;font-weight:600;line-height:1.35}
 .results{text-align:center;padding:44px 0;border-top:1px solid var(--line);margin-top:22px}
 .big{font-size:104px;letter-spacing:-.05em;line-height:1;font-weight:800}.big span{color:#b5b5b0}
 .results h2{margin:8px 0 8px}.results p+.btn,.results h2+.btn{margin-top:20px}
+.goal{margin-top:12px;font-size:14px;color:var(--soft)}
+.reward{text-align:center;padding:36px 0;border-top:1px solid var(--line)}
+.reward p{color:var(--soft);max-width:32rem;margin:8px auto 20px}
 .missed{padding:32px 0;border-top:1px solid var(--line)}.missed h3{margin-bottom:8px}
 .row{display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
 .row img{width:64px;height:64px;object-fit:contain;flex:none}

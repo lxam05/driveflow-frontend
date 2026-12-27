@@ -965,9 +965,38 @@ function gtag_report_conversion(url, transactionId) {
         document.getElementById('centreList').replaceChildren(...(options.length ? options : [empty]));
     }
 
+    // The code belongs to this account and works once
+    async function getQuizCode() {
+        try {
+            const response = await fetch(`${API_URL}/routes/signs-quiz-code`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${localStorage.getItem('auth_token')}` }
+            });
+            if (!response.ok) return null;
+            const data = await response.json();
+            if (data.used) localStorage.setItem('signs_code_used', '1');
+            return data.used ? null : data.code;
+        } catch (err) {
+            console.error('Error getting quiz code:', err);
+            return null;
+        }
+    }
+
     // Load centres when page loads
     window.addEventListener('DOMContentLoaded', () => {
-        loadTestCentres();
+        // Three good road signs quiz rounds earn a code (road-signs-quiz.js): fill it in for them
+        let earned = false;
+        try { earned = Number(localStorage.getItem('signs_good_rounds')) >= 3 && !localStorage.getItem('signs_code_used'); } catch (e) { /* storage off */ }
+        const signedIn = !!localStorage.getItem('auth_token');
+        const quizCode = earned && signedIn ? getQuizCode() : null;
+        if (earned && !signedIn) setDiscountCodeMessage('success', 'Your 10% off will be added once you sign in.');
+        loadTestCentres().then(async () => {
+            const code = await quizCode;
+            const input = document.getElementById('discountCodeInput');
+            if (!code || input.value) return; // leave a code they typed themselves
+            input.value = code;
+            applyDiscountCode();
+        });
         
         // Add event listener to check discount when centre is selected (single only)
         const discountInput = document.getElementById('discountCodeInput');
@@ -1018,6 +1047,7 @@ function gtag_report_conversion(url, transactionId) {
             
             if (response.ok) {
                 const data = await response.json();
+                if (appliedDiscountCode) return; // a code went on while this was loading
                 if (data.eligible) {
                     appliedDiscountSource = 'returning';
                     appliedDiscountPercent = data.discountPercent || 50;
