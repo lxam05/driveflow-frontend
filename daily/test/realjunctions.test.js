@@ -88,3 +88,29 @@ test('signal faults', () => {
   for (const id of ['finglas', 'dunlaoghaire', 'wilton', 'navan', 'dundalk', 'raheny', 'waterford', 'mulhuddart', 'mallow', 'wexford', 'woodview', 'castlemungret', 'gorey']) assert.ok(ids(follow(id, { skip: ['signal'] })).includes('signal'), id);
   for (const id of ['naas', 'clybaun']) assert.ok(ids(follow(id, { skip: ['signal'] })).includes('exit-signal'), id);
 });
+
+// pulls out the moment `when(car)` is true of some car, and says whether that was a failure to give way
+function pullOut(id, when) {
+  const { lineZ, ring } = { waterford: { lineZ: 14.3, ring: [-0.2, 0.7] } }[id];
+  const r = makeRound(levels[id], 'a');
+  const wheel = driver(r);
+  r.setIndicator('left');
+  const bearing = (o) => Math.atan2(o.x - ring[0], ring[1] - o.z); // 0 = north of the centre, clockwise
+  let waiting = true;
+  run(r, 90, {
+    each: () => {
+      if (r.car.z - lineZ < 6 && waiting) waiting = !r.instance.obstacles.some((o) => Math.hypot(o.x - ring[0], o.z - ring[1]) < 19 && when(bearing(o)));
+      r.input.drive = r.car.z - lineZ < 6 && waiting ? 0 : 1;
+      r.input.wheel = wheel();
+    },
+    until: () => r.car.z < lineZ - 3,
+  });
+  assert.ok(!waiting, 'a car came round');
+  return ids(r).includes('yield');
+}
+
+test('waterford: pulling out behind a car that has gone past is fine, pulling out in front of one is not', () => {
+  // the way in joins the roundabout at a bearing of about -2.1 (south west)
+  assert.equal(pullOut('waterford', (b) => b > -2.0 && b < -1.8), false);
+  assert.equal(pullOut('waterford', (b) => b > -3.1 && b < -2.9), true);
+});

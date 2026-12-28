@@ -310,12 +310,35 @@ export function realJunction(spec) {
       const atLine = () => front() < spec.lineZ + 1.2;
       const inZone = (x, z) => spec.zones.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1);
 
+      // How far along its path each stream is out of the player's way. A car that joins the player's line going the same
+      // way is out of it once past the joining point: it is in front and driving away, and pulling out behind it is giving
+      // way properly. A car that cuts across is out of it once its back end is clear of the line.
+      const mine = measure(path);
+      const ours = [];
+      for (let d = 0; d < mine.length; d += 0.5) { const q = mine.point(d); if (q.z < spec.lineZ) ours.push(q); }
+      const gone = new Map(spec.traffic.map((stream) => {
+        const theirs = measure(stream.pts);
+        let across = Infinity;
+        for (let s = 0; s < theirs.length; s += 0.5) {
+          const p = theirs.point(s);
+          if (!inZone(p.x, p.z)) continue;
+          for (const q of ours) {
+            const d = Math.hypot(p.x - q.x, p.z - q.z);
+            if (d < 1.5 && Math.abs(wrapAngle(p.h - q.h)) < 0.8) return [stream, { at: s, rear: false }];
+            if (d < 2) across = s;
+          }
+        }
+        return [stream, { at: across, rear: true }];
+      }));
+      const isGone = (m, middle) => { const g = gone.get(m.stream); return middle - (g.rear ? m.len / 2 : 0) > g.at; };
+
       // will anything be in the way in the next `spec.gap` seconds? The glow asks for a second more,
       // so a driver who goes the moment it says go is never caught out by a car arriving while they move off
       function clear(spare = 0) {
         for (let t = 0; t <= (spec.gap ?? 3.5) + spare; t += 0.25) {
           for (const m of movers) {
             const s = (m.s + m.v * t) % m.path.length;
+            if (isGone(m, s + m.nose / 2)) continue;
             const p = m.path.point(s + m.nose / 2);
             if (inZone(p.x, p.z)) return false;
           }
