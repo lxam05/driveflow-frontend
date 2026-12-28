@@ -68,6 +68,17 @@
 .centre-page .free-route-panel { padding: 0 0 28px 36px; }
 .centre-page .free-route-cta a { border-radius: 999px; }
 
+/* Route video: player beside its list of junctions; a tap on one plays from there */
+.centre-page .route-video__row { display: grid; grid-template-columns: 1.75fr 1fr; gap: 40px; align-items: center; margin-top: 28px; }
+.centre-page .route-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #14102e; }
+.centre-page .route-video ol { list-style: none; margin: 0; padding: 0; }
+.centre-page .route-video li { margin: 0; font-size: 15px; line-height: 1.45; }
+.centre-page .route-video li + li { border-top: 1px solid var(--line); }
+.centre-page .route-video li a { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; text-decoration: none; }
+.centre-page .route-video li a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.centre-page .route-video time { color: var(--soft); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .centre-page .route-video__row { grid-template-columns: 1fr; gap: 20px; } }
+
 /* Routes and purchase */
 .centre-page .answer { margin-top: 0; }
 .centre-page #routes-preview ul { list-style: none; padding: 0; columns: 2; column-gap: 48px; }
