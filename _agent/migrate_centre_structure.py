@@ -254,7 +254,7 @@ def update_pass_waiting_section(html: str, display: str, rate, wait) -> str:
 def update_stamp(html: str) -> str:
     # Only touch explicit "Updated MONTH YEAR" stamps, not phrases like "last updated".
     html = re.sub(
-        r"(?<![A-Za-z])Updated (January|February|March|April|May|June|July|August|September|October|November|December)\s+2026",
+        r"(?<![A-Za-z])Updated (January|February|March|April|May|June|July|August|September|October|November|December)\s+20\d\d",
         f"Updated {LABEL}",
         html,
         flags=re.I,

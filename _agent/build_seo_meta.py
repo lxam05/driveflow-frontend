@@ -169,23 +169,23 @@ CENTRES: dict[str, tuple[str, str, str]] = {
 
 CUSTOM_META = {
     "killester": {
-        "title": "Killester Driving Test Routes (2026) – Maps, Tips & Common Fail Areas | DriveFlow",
+        "title": "Killester Driving Test Routes (2027) – Maps, Tips & Common Fail Areas | DriveFlow",
         "description": (
             "Practice real Killester driving test routes with Google Maps, examiner tips, "
-            "fail hotspots, roundabout guidance, and local junction walkthroughs used by Dublin learners in 2026."
+            "fail hotspots, roundabout guidance, and local junction walkthroughs used by Dublin learners in 2027."
         ),
     },
     "raheny": {
-        "title": "Raheny Driving Test Routes (2026) – Maps, Tips & Common Fail Areas | DriveFlow",
+        "title": "Raheny Driving Test Routes (2027) – Maps, Tips & Common Fail Areas | DriveFlow",
         "description": (
             "Practice real Raheny driving test routes with Google Maps, local fail hotspots, "
-            "examiner tips, and junction walkthroughs used by Dublin learners in 2026."
+            "examiner tips, and junction walkthroughs used by Dublin learners in 2027."
         ),
     },
     "mulhuddart": {
-        "title": "Mulhuddart Driving Test Routes (2026) + Tips to Pass First Time | DriveFlow",
+        "title": "Mulhuddart Driving Test Routes (2027) + Tips to Pass First Time | DriveFlow",
         "description": (
-            "Mulhuddart driving test routes (2026): real RSA-style practice routes, key roads, "
+            "Mulhuddart driving test routes (2027): real RSA-style practice routes, key roads, "
             "pass tips and common mistakes to help you pass your Mulhuddart driving test first time."
         ),
     },

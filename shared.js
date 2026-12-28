@@ -104,7 +104,7 @@
             p.textContent.includes('Used by thousands')
         );
         const updateStamp = Array.from(document.querySelectorAll('.page-header p')).find(p =>
-            /Updated\s+\w+\s+2026/i.test(p.textContent || '')
+            /Updated\s+\w+\s+20\d\d/i.test(p.textContent || '')
         );
         // Place blurred preview AFTER the July stamp so the stamp stays above the fold.
         // Skip if the page already provides a centre-specific hero image.

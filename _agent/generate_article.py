@@ -98,7 +98,7 @@ TYPE_INSTRUCTIONS = {
     "checklist": """
 **Article type: checklist**
 - Use a scannable checklist format (before test day, day of test, during test).
-- Mention 2026 where appropriate for the title/intro (Irish RSA context).
+- Mention 2027 where appropriate for the title/intro (Irish RSA context).
 - Link to /routes.html and relevant preparation guides.
 """,
     "comparison": """
