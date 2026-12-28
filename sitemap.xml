@@ -697,7 +697,7 @@
   </url>
   <url>
     <loc>https://www.driveflow.ie/tallaght-routes.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -705,6 +705,14 @@
       <image:title>Tallaght driving test route map</image:title>
       <image:caption>Satellite map of a Tallaght driving test route from Broomhill Industrial Estate, Dublin.</image:caption>
     </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.driveflow.ie/images/centres/tallaght/tallaght-driving-test-route-1-video.jpg</video:thumbnail_loc>
+      <video:title>Tallaght driving test Route 1: the 5 hardest parts</video:title>
+      <video:description>The five hardest parts of DriveFlow’s Tallaght practice Route 1, shown from above and in the app: Belgard Road, Cookstown Way and the Luas tracks, the Tallaght Bypass, the reverse in Killinarden, and Katharine Tynan Road to Belgard Road.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/MiCMwxaDxyM</video:player_loc>
+      <video:duration>135</video:duration>
+      <video:publication_date>2026-12-28T06:41:16-08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.driveflow.ie/thurles-routes.html</loc>
